@@ -24,6 +24,15 @@ const STATUTS = { "a-tester": "À tester", confirme: "Ça se confirme", faiblit:
 
 // ---------- Accueil ----------
 
+// Lettre de mission type d'une TPE en cabinet (fourchettes publiques, total ≈ 3 000 € HT/an).
+const LIGNES = [
+  ["Tenue comptable", "1 320 €"],
+  ["Déclarations de TVA", "420 €"],
+  ["Bilan et liasse fiscale", "960 €"],
+  ["Approbation des comptes", "300 €"],
+  ["Conseil", "inclus ?"],
+];
+
 function accueil() {
   const n = interviews.length;
   const etapes = [
@@ -38,27 +47,23 @@ function accueil() {
   <section class="ecran hero">
     <div class="hero-texte">
       <p class="surtitre"><span class="pastille-live"></span>Startup Weekend Nantes · en direct</p>
-      <h1>250 € par mois.<br><span class="serif">Pour quoi, au juste&nbsp;?</span></h1>
+      <h1>3&nbsp;000 € par an.<br><span class="serif">Pour quoi, au juste&nbsp;?</span></h1>
       <p class="chapeau">On enquête sur la dépense que tout le monde paie et que personne ne comprend&nbsp;: son&nbsp;comptable.</p>
       <div class="actions">
         <a class="bouton primaire" href="/interviews" data-lien>Écouter les interviews</a>
         <a class="bouton" href="/carnet" data-lien>Lire le carnet</a>
       </div>
-      <p class="compteur">Depuis que tu es sur cette page, tu as payé <strong id="compteur">0,00000 €</strong> d'honoraires.</p>
+      <p class="compteur">Ce que paie en moyenne une petite SARL ou SAS à son cabinet : de 2&nbsp;000 à 5&nbsp;000&nbsp;€&nbsp;HT par an. <a href="https://www.legalplace.fr/guides/tarif-expert-comptable/">Source</a></p>
     </div>
     <div class="ticket-scene" aria-hidden="true">
       <div class="ticket">
-        <p class="t-titre">Note d'honoraires</p>
-        <p class="t-sous">Votre cabinet · novembre</p>
+        <p class="t-titre">Lettre de mission</p>
+        <p class="t-sous">Honoraires annuels · votre TPE</p>
         <hr>
-        <p class="t-ligne"><span>Tenue comptable</span><b>?</b></p>
-        <p class="t-ligne"><span>Déclarations</span><b>?</b></p>
-        <p class="t-ligne"><span>Conseil</span><b>?</b></p>
-        <p class="t-ligne"><span>Coups de fil</span><b>0</b></p>
+        ${LIGNES.map(([l, v], k) => `<p class="t-ligne" style="--k:${k}"><span>${l}</span><b>${v}</b></p>`).join("")}
         <hr>
-        <p class="t-ligne t-total"><span>Total TTC</span><b>250,00 €</b></p>
-        <p class="t-pied">Détail sur demande.<br>Personne ne demande.</p>
-        <div class="tampon">Payé<br><small>quand même</small></div>
+        <p class="t-ligne t-total" style="--k:${LIGNES.length}"><span>Total HT</span><b>3 000 €</b></p>
+        <p class="t-pied" style="--k:${LIGNES.length + 1}">Soit 250 € par mois, prélevés.<br>Le détail ? Personne ne le lit.</p>
       </div>
     </div>
     <div class="defile" aria-hidden="true"><div>${"On ne parle pas de notre idée ✦ On demande la dernière fois ✦ On creuse chaque émotion ✦ On cherche ce qu'ils ont déjà tenté ✦ On finit par un engagement ✦ ".repeat(3)}</div></div>
@@ -72,7 +77,7 @@ function accueil() {
       <div><span class="num">02</span><p>On a peur de s'en passer.</p></div>
       <div><span class="num">03</span><p>On n'arrive pas à juger si le prix est juste.</p></div>
     </div>
-    <p class="gros-chiffre"><b>3 000 €</b> par an pour une boîte noire.</p>
+    <p class="gros-chiffre">Sur dix ans : <b>30 000 €</b>. Pour une boîte noire.</p>
   </section>
 
   <section class="ecran chiffres">
@@ -127,16 +132,7 @@ function accueil() {
     </footer>
   </section>`;
 
-  // Compteur d'honoraires : 250 € / mois, à la seconde.
-  const debut = performance.now();
-  const parSeconde = 250 / (30 * 86400);
-  const el = document.getElementById("compteur");
-  const tic = setInterval(() => {
-    if (!el.isConnected) return clearInterval(tic);
-    el.textContent = (((performance.now() - debut) / 1000) * parSeconde).toFixed(5).replace(".", ",") + " €";
-  }, 80);
-
-  // Les chiffres comptent quand ils arrivent à l'écran.
+    // Les chiffres comptent quand ils arrivent à l'écran.
   const obs = new IntersectionObserver((entrees) => {
     for (const e of entrees) {
       if (!e.isIntersecting) continue;

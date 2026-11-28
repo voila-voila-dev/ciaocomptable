@@ -146,7 +146,9 @@ body.pitch .ecran { scroll-snap-align: start; height: 100svh; }
 .hero h1 .serif { display: inline-block; color: var(--citron); margin-top: 0.05em; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 .compteur { margin: 36px 0 0; font: 400 13px var(--mono); color: var(--gris); }
-.compteur strong { color: var(--blanc); font-weight: 500; font-variant-numeric: tabular-nums; }
+.compteur { max-width: 52ch; line-height: 1.6; }
+.compteur a { color: var(--blanc); text-underline-offset: 3px; }
+.compteur a:hover { color: var(--citron); }
 
 .hero-texte > * { animation: monte 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .hero-texte > :nth-child(2) { animation-delay: 0.08s; }
@@ -159,7 +161,7 @@ body.pitch .ecran { scroll-snap-align: start; height: 100svh; }
 .ticket-scene { display: flex; justify-content: center; perspective: 1200px; }
 .ticket {
   position: relative;
-  width: min(360px, 100%);
+  width: min(400px, 100%);
   padding: 30px 28px 44px;
   background: var(--papier);
   color: #232220;
@@ -177,32 +179,15 @@ body.pitch .ecran { scroll-snap-align: start; height: 100svh; }
 .t-titre { font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; }
 .t-sous { text-align: center; color: #8a857a; font-size: 12px; margin-top: 4px !important; }
 .ticket hr { border: 0; border-top: 1.5px dashed #c9c2b2; margin: 18px 0; }
-.t-ligne { display: flex; align-items: baseline; gap: 8px; }
+.t-ligne { display: flex; align-items: baseline; gap: 8px; margin-top: 4px !important; }
+.ticket [style*="--k"] { animation: ligne 0.45s calc(1.2s + var(--k) * 0.28s) cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes ligne { from { opacity: 0; transform: translateX(-10px); } }
 .t-ligne span { display: contents; }
 .t-ligne span::after { content: ""; flex: 1; border-bottom: 1.5px dotted #c9c2b2; }
 .t-ligne b { font-weight: 700; }
 .t-total { font-size: 17px; }
 .t-total b { background: var(--citron); padding: 0 4px; }
 .t-pied { margin-top: 22px !important; text-align: left; font-size: 12px; color: #8a857a; }
-.tampon {
-  position: absolute;
-  right: 16px; bottom: 26px;
-  padding: 6px 14px 4px;
-  border: 3px solid var(--rose);
-  border-radius: 8px;
-  color: var(--rose);
-  font: 800 22px/1 var(--sans);
-  text-transform: uppercase;
-  text-align: center;
-  letter-spacing: 0.04em;
-  transform: rotate(-14deg);
-  opacity: 0.85;
-  mix-blend-mode: multiply;
-  animation: tamponne 0.35s 1.9s cubic-bezier(0.3, 1.8, 0.5, 1) both;
-}
-.tampon small { font: 600 10px var(--mono); letter-spacing: 0.1em; }
-@keyframes tamponne { from { opacity: 0; transform: rotate(-14deg) scale(2.4); } }
-
 .defile {
   position: absolute;
   inset: auto 0 0;
