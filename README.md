@@ -24,6 +24,24 @@ On se retrouve donc avec une dépense dont on ne voit pas l'utilité, et la peur
 - D'où vient la peur : le contrôle fiscal, les pénalités, le manque de temps ?
 - Combien ça coûte vraiment, temps et argent compris ?
 
-## Notes de l'équipe
+## Organisation du repo
 
-Les notes prises pendant le week-end seront ajoutées dans le dossier [`notes/`](notes/).
+| Dossier | Contenu |
+|---|---|
+| [`notes/`](notes/) | Notes prises pendant le week-end |
+| [`interviews/guide-entretien.md`](interviews/guide-entretien.md) | Questions à poser en interview |
+| `interviews/audio/` | Enregistrements faits au téléphone (restent en local, jamais publiés) |
+| `interviews/transcriptions/` | Transcriptions brutes (restent en local, jamais publiées) |
+| [`interviews/syntheses/`](interviews/syntheses/) | Synthèse anonymisée de chaque interview |
+| [`analyses/`](analyses/) | Signaux faibles et thèmes qui ressortent de l'ensemble des interviews |
+| [`prompts/signaux-faibles.md`](prompts/signaux-faibles.md) | Grille d'analyse appliquée à chaque interview |
+| [`scripts/transcrire.py`](scripts/transcrire.py) | Transcription des audios avec ElevenLabs |
+
+## De l'interview aux signaux faibles
+
+1. Enregistrer l'interview au téléphone, après avoir demandé l'accord de la personne.
+2. Copier l'audio (AirDrop par exemple) dans `interviews/audio/`.
+3. Transcrire : `python3 scripts/transcrire.py`. Il faut une clé ElevenLabs dans un fichier `.env` : `ELEVENLABS_API_KEY=...`.
+4. Analyser la transcription avec [la grille](prompts/signaux-faibles.md) : on obtient une synthèse anonymisée dans `interviews/syntheses/`, et `analyses/signaux-faibles.md` est mis à jour.
+
+Les audios et les transcriptions contiennent des données personnelles. Ils sont exclus du repo par le `.gitignore`. Seules les synthèses anonymisées sont publiées.

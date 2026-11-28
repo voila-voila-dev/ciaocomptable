@@ -1,0 +1,12 @@
+# Clé API
+.env
+
+# Les audios et les transcriptions brutes contiennent des données personnelles :
+# ils restent sur l'ordinateur et ne vont jamais dans le repo public.
+interviews/audio/*
+!interviews/audio/.gitkeep
+interviews/transcriptions/*
+!interviews/transcriptions/.gitkeep
+
+.DS_Store
+__pycache__/
