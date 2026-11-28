@@ -9,5 +9,12 @@ declare module "cloudflare:workers" {
   }
   export const env: {
     DB: { prepare(query: string): D1PreparedStatement };
+    // Envoi des emails (src/email.ts) : secrets Cloudflare, ou .dev.vars en local.
+    GMAIL_ADRESSE?: string;
+    GMAIL_MOT_DE_PASSE_APP?: string;
+    SENDGRID_API_KEY?: string;
+    EMAIL_EXPEDITEUR?: string;
+    EMAIL_NOM_EXPEDITEUR?: string;
+    SITE_URL?: string;
   };
 }

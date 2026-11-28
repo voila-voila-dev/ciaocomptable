@@ -4,13 +4,16 @@ import { lireExpert, tailleCabinet } from "../experts";
 import { CLIENTELES, type Clientele, EXPERTISES, type Expertise } from "../taxonomie";
 
 export const Route = createFileRoute("/experts/$id")({
+  // ?depuis=shortlist : on arrive de la shortlist du questionnaire, le lien retour y ramène.
+  validateSearch: (s: Record<string, unknown>): { depuis?: "shortlist" } =>
+    s.depuis === "shortlist" ? { depuis: "shortlist" } : {},
   loader: async ({ params }) => {
     const expert = await lireExpert({ data: Number(params.id) });
     if (!expert) throw notFound();
     return expert;
   },
   head: ({ loaderData: e }) => ({
-    meta: [{ title: e ? `${e.prenom} ${e.nom}, expert-comptable, Ciao Comptable` : "Ciao Comptable" }],
+    meta: [{ title: e ? `${e.prenom} ${e.nom}, expert-comptable, HelloCompta` : "HelloCompta" }],
   }),
   notFoundComponent: () => (
     <>
@@ -27,15 +30,22 @@ export const Route = createFileRoute("/experts/$id")({
 
 function Fiche() {
   const e = Route.useLoaderData();
+  const { depuis } = Route.useSearch();
   const taille = tailleCabinet(e.effectif);
   return (
     <>
       <main className="mx-auto max-w-3xl px-5 pt-26 pb-20">
-        <Link to="/" className="text-sm font-bold text-basilic">
-          ← Tous les experts-comptables
-        </Link>
+        {depuis === "shortlist" ? (
+          <Link to="/trouver" className="text-sm font-bold text-basilic">
+            ← Retour à ma shortlist
+          </Link>
+        ) : (
+          <Link to="/" className="text-sm font-bold text-basilic">
+            ← Tous les experts-comptables
+          </Link>
+        )}
 
-        <article className="mt-6 rounded-[36px] bg-papier p-6 shadow-carte sm:p-10">
+        <article className="mt-6 rounded-xl bg-papier p-6 shadow-carte sm:p-10">
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
             <Portrait expert={e} taille="l" />
             <div>
@@ -84,7 +94,7 @@ function Fiche() {
               <ul className="grid gap-2 sm:grid-cols-2">
                 {e.expertises.map((x) => (
                   <li key={x}>
-                    <Link to="/" search={{ expertise: x }} className="flex items-center gap-2 rounded-2xl bg-creme px-4 py-2.5">
+                    <Link to="/" search={{ expertise: x }} className="flex items-center gap-2 rounded-lg bg-creme px-4 py-2.5">
                       <span>{EXPERTISES[x as Expertise]}</span>
                       <span className="font-medium">{x}</span>
                     </Link>

@@ -7,3 +7,6 @@ dist
 .seed
 public/photos
 public/cabinets
+
+# Secrets locaux (clé SendGrid…), jamais dans le dépôt
+.dev.vars

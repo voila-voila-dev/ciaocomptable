@@ -20,7 +20,7 @@ export type Expert = {
   generaliste: boolean;
 };
 
-type Ligne = Omit<Expert, "specialites" | "expertises" | "expertises_deduites" | "clienteles" | "generaliste"> & {
+export type Ligne = Omit<Expert, "specialites" | "expertises" | "expertises_deduites" | "clienteles" | "generaliste"> & {
   specialites: string;
   expertises: string;
   expertises_deduites: string;
@@ -28,7 +28,7 @@ type Ligne = Omit<Expert, "specialites" | "expertises" | "expertises_deduites" |
   generaliste: number;
 };
 
-const versExpert = (l: Ligne): Expert => ({
+export const versExpert = (l: Ligne): Expert => ({
   ...l,
   specialites: JSON.parse(l.specialites),
   expertises: JSON.parse(l.expertises),
@@ -37,11 +37,11 @@ const versExpert = (l: Ligne): Expert => ({
   generaliste: l.generaliste === 1,
 });
 
+export const SQL_EXPERTS = "SELECT * FROM experts ORDER BY generaliste, photo IS NULL, nom";
+
 export const listerExperts = createServerFn({ method: "GET" }).handler(async () => {
-  const { results } = await env.DB.prepare(
-    // Les profils avec une spécialité d'abord, puis ceux avec photo.
-    "SELECT * FROM experts ORDER BY generaliste, photo IS NULL, nom",
-  ).all<Ligne>();
+  // Les profils avec une spécialité d'abord, puis ceux avec photo.
+  const { results } = await env.DB.prepare(SQL_EXPERTS).all<Ligne>();
   return results.map(versExpert);
 });
 

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/$rubrique/$slug")({
     return { cle: r.cle, nom };
   },
   head: ({ loaderData: d }) => ({
-    meta: [{ title: d ? `${d.nom} : les experts-comptables, Ciao Comptable` : "Ciao Comptable" }],
+    meta: [{ title: d ? `${d.nom} : les experts-comptables, HelloCompta` : "HelloCompta" }],
   }),
   notFoundComponent: () => (
     <main className="mx-auto max-w-3xl px-5 pt-40 pb-20 text-center">
@@ -59,7 +59,7 @@ function PageSection() {
           </nav>
           <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="apparait max-w-3xl" style={{ animationDelay: "80ms" }}>
-              <span className="flotte inline-flex size-20 items-center justify-center rounded-[24px] bg-papier text-5xl shadow-carte">
+              <span className="flotte inline-flex size-20 items-center justify-center rounded-xl bg-papier text-5xl shadow-carte">
                 {r.sections[nom]}
               </span>
               <h1 className="mt-6 font-serif text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-6xl">
@@ -109,7 +109,7 @@ function PageSection() {
         )}
 
         {voisines.length > 0 && (
-          <section className="mt-16 rounded-[28px] bg-papier p-6 shadow-carte sm:p-8">
+          <section className="mt-16 rounded-xl bg-papier p-6 shadow-carte sm:p-8">
             <h2 className="text-xs font-extrabold tracking-widest text-encre-douce uppercase">Autres {r.libelle.toLowerCase()}</h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {voisines.map((v) => (
@@ -132,7 +132,7 @@ function PageSection() {
 
 function Chiffre({ valeur, libelle }: { valeur: number; libelle: string }) {
   return (
-    <div className="rounded-[20px] bg-papier/80 px-5 py-3 text-center shadow-sm backdrop-blur">
+    <div className="rounded-lg bg-papier/80 px-5 py-3 text-center shadow-sm backdrop-blur">
       <dt className="sr-only">{libelle}</dt>
       <dd>
         <span className="block font-serif text-3xl font-bold">{valeur}</span>
@@ -147,14 +147,14 @@ function CarteUne({ expert: e }: { expert: Expert }) {
   const taille = tailleCabinet(e.effectif);
   const badges = roles(e.titre);
   return (
-    <article className="bordure-une group relative h-full rounded-[30px] p-[2px] shadow-[0_24px_48px_-20px_rgba(238,106,140,0.45)] transition duration-300 hover:-translate-y-1">
+    <article className="bordure-une group relative h-full rounded-xl p-[2px] shadow-carte transition duration-300 hover:-translate-y-1">
       {/* Toute la carte est le lien (le nom est dans un bloc positionné : un lien étiré y resterait coincé). */}
       <Link
         to="/experts/$id"
         params={{ id: String(e.id) }}
-        className="relative flex h-full flex-col overflow-hidden rounded-[28px] bg-papier p-2 outline-none focus-visible:ring-2 focus-visible:ring-basilic"
+        className="relative flex h-full flex-col overflow-hidden rounded-xl bg-papier p-2 outline-none focus-visible:ring-2 focus-visible:ring-basilic"
       >
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[22px]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
           {e.photo && (
             <img src={e.photo} alt="" className="size-full object-cover transition duration-500 group-hover:scale-105" />
           )}

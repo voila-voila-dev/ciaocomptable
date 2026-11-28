@@ -1,39 +1,43 @@
 @import "tailwindcss";
 
-/* Polices et couleurs du design system Ciao Comptable (design-system/tokens.css). */
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/fonts/figtree-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/fonts/figtree-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/fonts/figtree-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/fonts/figtree-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+/* Polices et couleurs HelloCompta : thème sobre inspiré de langfuse.com
+   (fond papier chaud, encre presque noire, filets gris, accent violet, surlignage jaune). */
+@font-face { font-family: "Inter"; src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-600-normal.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-700-normal.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-600-italic.woff2") format("woff2"); font-weight: 500 800; font-style: italic; font-display: swap; }
 
+/* Les noms des couleurs (creme, encre, basilic…) restent ceux du code ; seules les valeurs changent. */
 @theme {
   --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
-  --color-creme: #fbf6ec;
-  --color-papier: #ffffff;
-  --color-trait: #e6dfcf;
-  --color-encre: #1a2620;
-  --color-encre-douce: #55635b;
-  --color-pistache: #b5e8a3;
-  --color-pistache-clair: #e3f5d8;
-  --color-basilic: #1e5b3f;
-  --color-framboise: #ee6a8c;
-  --color-framboise-clair: #fce0e7;
-  --color-abricot: #f6a65a;
-  --color-abricot-clair: #fdead5;
-  --color-citron: #f5d565;
-  --color-citron-clair: #fbf1c8;
-  --color-lavande: #dccff7;
-  --color-ciel: #9fd0f0;
-  --shadow-carte: 0 10px 30px rgba(26, 38, 32, 0.1);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-creme: #f6f6f3; /* fond de page */
+  --color-papier: #ffffff; /* cartes */
+  --color-trait: #cfcfc9; /* filets */
+  --color-encre: #222220; /* texte */
+  --color-encre-douce: #6b6b66; /* texte secondaire */
+  --color-pistache: #fbff81; /* surlignage jaune (badges, mise en avant) */
+  --color-pistache-clair: #f1ede1; /* beige (puces, fonds doux) */
+  --color-basilic: #4f39f6; /* accent violet (liens, boutons au survol) */
+  --color-framboise: #d05376;
+  --color-framboise-clair: #f6e6ea;
+  --color-abricot: #c17e2e;
+  --color-abricot-clair: #f3eadc;
+  --color-citron: #fbff81;
+  --color-citron-clair: #fbfcd9;
+  --color-lavande: #e5e1fb;
+  --color-ciel: #dcebf0;
+  --shadow-carte: 0 1px 2px rgba(34, 34, 32, 0.05), 0 0 0 1px rgba(34, 34, 32, 0.07);
 }
 
 body {
   @apply bg-creme font-sans text-encre antialiased;
 }
+h1, h2, h3, .font-serif { letter-spacing: -0.015em; }
+.uppercase.tracking-wider, .uppercase.tracking-widest { font-family: var(--font-mono); font-weight: 500; }
 
 :focus-visible {
   outline: 2px solid var(--color-basilic);
@@ -43,12 +47,13 @@ body {
 /* Hero : grille, taches, apparitions, mot qui tourne, pastilles flottantes. */
 .grille {
   background-image:
-    linear-gradient(to right, rgb(26 38 32 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(26 38 32 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(34 34 32 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(34 34 32 / 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
 }
-.tache { animation: derive 18s ease-in-out infinite alternate; }
+/* Thème sobre : plus de taches de couleur floues en arrière-plan. */
+.tache { display: none; }
 @keyframes derive {
   0% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(6%, 8%) scale(1.12); }
@@ -83,13 +88,8 @@ body {
 .fondu { animation: fondu 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes fondu { from { opacity: 0; transform: translateX(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 
-/* Experts à la une : bordure dégradée qui tourne lentement. */
-@property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.bordure-une {
-  background: conic-gradient(from var(--angle), var(--color-framboise), var(--color-abricot), var(--color-citron), var(--color-pistache), var(--color-ciel), var(--color-lavande), var(--color-framboise));
-  animation: tourne 6s linear infinite;
-}
-@keyframes tourne { to { --angle: 360deg; } }
+/* Experts à la une : cadre net couleur encre (à la place de l'ancienne bordure arc-en-ciel animée). */
+.bordure-une { background: var(--color-encre); }
 
 @media (prefers-reduced-motion: reduce) {
   .cascade, .fondu, .bordure-une { animation: none; }

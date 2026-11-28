@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
     expertise: texte(s.expertise),
     ville: texte(s.ville),
   }),
-  head: () => ({ meta: [{ title: "Annuaire des experts-comptables, Ciao Comptable" }] }),
+  head: () => ({ meta: [{ title: "Annuaire des experts-comptables, HelloCompta" }] }),
   component: Annuaire,
 });
 
@@ -73,7 +73,7 @@ function Annuaire() {
     <>
       <Hero experts={experts} filtrer={filtrer} />
       <main id="annuaire" className="mx-auto max-w-7xl scroll-mt-6 px-5 pb-20">
-        <div className="rounded-[20px] bg-papier p-5 shadow-carte">
+        <div className="rounded-lg bg-papier p-5 shadow-carte">
           <div>
             <label className="relative block">
               <span className="sr-only">Rechercher</span>
@@ -143,7 +143,7 @@ function Annuaire() {
           ))}
         </ul>
         {resultats.length === 0 && (
-          <p className="rounded-[20px] bg-papier p-10 text-center text-encre-douce">
+          <p className="rounded-lg bg-papier p-10 text-center text-encre-douce">
             Aucun expert-comptable ne correspond. Essaie un autre mot ou enlève un filtre.
           </p>
         )}

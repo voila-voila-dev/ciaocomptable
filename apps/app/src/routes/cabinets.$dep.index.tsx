@@ -18,7 +18,7 @@ export const Route = createFileRoute("/cabinets/$dep/")({
     expertise: texte(s.expertise),
     ville: texte(s.ville),
   }),
-  head: () => ({ meta: [{ title: "Tous les cabinets d'expertise comptable de France, Ciao Comptable" }] }),
+  head: () => ({ meta: [{ title: "Tous les cabinets d'expertise comptable de France, HelloCompta" }] }),
   component: Cabinets,
 });
 
@@ -90,7 +90,7 @@ function Cabinets() {
         </p>
       </section>
 
-      <div className="rounded-[20px] bg-papier p-5 shadow-carte">
+      <div className="rounded-lg bg-papier p-5 shadow-carte">
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <Choix
             libelle="Département"
@@ -166,7 +166,7 @@ function Cabinets() {
         </div>
       )}
       {cabinets !== null && resultats.length === 0 && (
-        <p className="rounded-[20px] bg-papier p-10 text-center text-encre-douce">
+        <p className="rounded-lg bg-papier p-10 text-center text-encre-douce">
           Aucun cabinet ne correspond. Essaie un autre mot ou enlève un filtre.
         </p>
       )}
@@ -184,11 +184,11 @@ export function Vignette({ cabinet: c, taille = "size-16" }: { cabinet: Cabinet;
         alt=""
         loading="lazy"
         onError={() => setRate(true)}
-        className={`${taille} shrink-0 rounded-2xl border border-trait bg-papier object-contain p-1`}
+        className={`${taille} shrink-0 rounded-lg border border-trait bg-papier object-contain p-1`}
       />
     );
   return (
-    <div aria-hidden className={`${taille} flex shrink-0 items-center justify-center rounded-2xl bg-pistache-clair font-serif text-xl font-bold italic`}>
+    <div aria-hidden className={`${taille} flex shrink-0 items-center justify-center rounded-lg bg-pistache-clair font-serif text-xl font-bold italic`}>
       {c.nom.replace(/^(cabinet|sarl|sas|scp|selarl|soci[ée]t[ée])\s+/i, "")[0]}
     </div>
   );
@@ -197,7 +197,7 @@ export function Vignette({ cabinet: c, taille = "size-16" }: { cabinet: Cabinet;
 function CarteCabinet({ cabinet: c, dep }: { cabinet: Cabinet; dep: string }) {
   const experts = c.experts.map((e) => `${e.prenom} ${e.nom}`);
   return (
-    <article className="group relative flex h-full flex-col rounded-[24px] bg-papier p-4 shadow-[0_1px_2px_rgba(26,38,32,0.06),0_0_0_1px_rgba(26,38,32,0.06)] transition hover:-translate-y-0.5 hover:shadow-carte">
+    <article className="group relative flex h-full flex-col rounded-xl bg-papier p-4 shadow-carte transition hover:-translate-y-0.5 hover:shadow-carte">
       <div className="flex items-start gap-3">
         <Vignette cabinet={c} />
         <div className="min-w-0">
@@ -205,7 +205,7 @@ function CarteCabinet({ cabinet: c, dep }: { cabinet: Cabinet; dep: string }) {
             <Link
               to="/cabinets/$dep/$id"
               params={{ dep, id: String(c.id) }}
-              className="outline-none after:absolute after:inset-0 after:rounded-[24px] focus-visible:after:ring-2 focus-visible:after:ring-basilic"
+              className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-basilic"
             >
               {c.nom}
             </Link>

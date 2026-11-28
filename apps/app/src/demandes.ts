@@ -1,16 +1,33 @@
 import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
+import { emailShortlist, envoyerEmail } from "./email";
+import { type Ligne, SQL_EXPERTS, versExpert } from "./experts";
+import { type Reponses, shortlist } from "./matching";
 
 export type Demande = {
   prenom: string;
   nom: string;
   telephone: string;
   email: string;
-  reponses: unknown;
+  reponses: Reponses;
   shortlist: number[];
 };
 
 const champ = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+// Les réponses viennent du navigateur : on ne garde que des chaînes courtes, au format attendu par shortlist().
+function reponsesPropres(v: unknown): Reponses {
+  const o = (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
+  const opt = (x: unknown) => champ(x, 60) || undefined;
+  return {
+    profil: opt(o.profil),
+    secteur: opt(o.secteur),
+    taille: opt(o.taille),
+    besoins: Array.isArray(o.besoins) ? o.besoins.map((b) => champ(b, 60)).filter(Boolean).slice(0, 5) : [],
+    cabinet: opt(o.cabinet),
+    zone: opt(o.zone),
+  };
+}
 
 export const enregistrerDemande = createServerFn({ method: "POST" })
   .validator((d: Demande): Demande => {
@@ -19,7 +36,7 @@ export const enregistrerDemande = createServerFn({ method: "POST" })
       nom: champ(d.nom),
       telephone: champ(d.telephone, 40),
       email: champ(d.email),
-      reponses: d.reponses,
+      reponses: reponsesPropres(d.reponses),
       shortlist: Array.isArray(d.shortlist) ? d.shortlist.filter(Number.isInteger).slice(0, 10) : [],
     };
     if (!propre.prenom || !propre.nom) throw new Error("Prénom et nom requis");
@@ -33,5 +50,14 @@ export const enregistrerDemande = createServerFn({ method: "POST" })
     )
       .bind(d.prenom, d.nom, d.telephone, d.email, JSON.stringify(d.reponses ?? {}).slice(0, 5000), JSON.stringify(d.shortlist))
       .run();
-    return { ok: true };
+
+    // Email « Ta shortlist » : recalculée ici à partir des réponses, pour n'envoyer que des données de la base.
+    const { results } = await env.DB.prepare(SQL_EXPERTS).all<Ligne>();
+    const resultats = shortlist(results.map(versExpert), d.reponses);
+    const email = await envoyerEmail(
+      env,
+      { email: d.email, nom: `${d.prenom} ${d.nom}` },
+      emailShortlist({ prenom: d.prenom, telephone: d.telephone, resultats, site: env.SITE_URL }),
+    );
+    return { ok: true, email };
   });

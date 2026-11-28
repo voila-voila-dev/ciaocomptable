@@ -18,7 +18,7 @@ import {
 } from "../matching";
 
 export const Route = createFileRoute("/trouver")({
-  head: () => ({ meta: [{ title: "Trouver mon comptable, Ciao Comptable" }] }),
+  head: () => ({ meta: [{ title: "Trouver mon comptable, HelloCompta" }] }),
   component: Trouver,
 });
 
@@ -52,11 +52,56 @@ function etapes(r: Reponses): Etape[] {
 
 const LETTRES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
+// La shortlist est gardée pour l'onglet : en revenant d'un profil (bouton retour du navigateur ou lien
+// « Retour à ma shortlist »), on retrouve la liste au lieu de repartir de la première question.
+const MEMOIRE = "hellocompta:shortlist";
+type Memoire = { r: Reponses; fini: { prenom: string; telephone: string } };
+
+function lireMemoire(): Memoire | null {
+  try {
+    const m = JSON.parse(sessionStorage.getItem(MEMOIRE) ?? "null") as Memoire | null;
+    return m && Array.isArray(m.r?.besoins) && m.fini?.prenom ? m : null;
+  } catch {
+    return null;
+  }
+}
+function ecrireMemoire(m: Memoire | null) {
+  try {
+    if (m) sessionStorage.setItem(MEMOIRE, JSON.stringify(m));
+    else sessionStorage.removeItem(MEMOIRE);
+  } catch {
+    // Stockage indisponible (navigation privée stricte…) : tant pis, on garde le comportement d'avant.
+  }
+}
+
 function Trouver() {
   const experts = getRouteApi("__root__").useLoaderData();
   const [r, setR] = useState<Reponses>({ besoins: [] });
   const [i, setI] = useState(0);
   const [fini, setFini] = useState<{ prenom: string; telephone: string } | null>(null);
+  // Rendu masqué tant qu'on n'a pas regardé s'il y a une shortlist en mémoire (évite d'afficher la question 1 une fraction de seconde).
+  const [pret, setPret] = useState(false);
+
+  useEffect(() => {
+    const m = lireMemoire();
+    if (m) {
+      setR(m.r);
+      setFini(m.fini);
+    }
+    setPret(true);
+  }, []);
+
+  const terminer = (f: { prenom: string; telephone: string }) => {
+    ecrireMemoire({ r, fini: f });
+    setFini(f);
+  };
+  const recommencer = () => {
+    ecrireMemoire(null);
+    setFini(null);
+    setR({ besoins: [] });
+    setI(0);
+    window.scrollTo({ top: 0 });
+  };
 
   const liste = etapes(r);
   const etape = liste[Math.min(i, liste.length - 1)];
@@ -79,11 +124,11 @@ function Trouver() {
         <div className="h-full rounded-r-full bg-basilic transition-[width] duration-500 ease-out" style={{ width: `${Math.max(progres, 0.03) * 100}%` }} />
       </div>
 
-      <main className="mx-auto flex min-h-svh max-w-3xl flex-col px-5 pt-30 pb-16">
+      <main className={`mx-auto flex min-h-svh max-w-3xl flex-col px-5 pt-30 pb-16 ${pret ? "" : "invisible"}`}>
         {fini ? (
-          <Shortlist resultats={resultats} prenom={fini.prenom} telephone={fini.telephone} />
+          <Shortlist resultats={resultats} prenom={fini.prenom} telephone={fini.telephone} recommencer={recommencer} />
         ) : etape.id === "contact" ? (
-          <Contact resultats={resultats} reponses={r} retour={precedent} onFini={setFini} />
+          <Contact resultats={resultats} reponses={r} retour={precedent} onFini={terminer} />
         ) : (
           <Question
             key={etape.id}
@@ -156,7 +201,7 @@ function Question(props: {
               type="button"
               onClick={() => props.choisir(o.valeur)}
               style={{ animationDelay: `${Math.min(n, 10) * 35}ms` }}
-              className={`cascade group flex items-center gap-3 rounded-2xl border-2 px-3 py-3 text-left font-medium backdrop-blur transition active:scale-[0.98] ${
+              className={`cascade group flex items-center gap-3 rounded-lg border-2 px-3 py-3 text-left font-medium backdrop-blur transition active:scale-[0.98] ${
                 actif ? "border-basilic bg-pistache-clair shadow-carte" : "border-encre/10 bg-papier/80 hover:border-basilic/50 hover:bg-papier"
               }`}
             >
@@ -236,7 +281,7 @@ function Contact(props: {
   };
 
   const champ =
-    "w-full rounded-2xl border-2 border-encre/10 bg-papier/90 px-4 py-3.5 text-lg outline-none transition placeholder:text-encre-douce/60 focus:border-basilic";
+    "w-full rounded-lg border-2 border-encre/10 bg-papier/90 px-4 py-3.5 text-lg outline-none transition placeholder:text-encre-douce/60 focus:border-basilic";
 
   return (
     <section className="apparait my-auto">
@@ -261,7 +306,7 @@ function Contact(props: {
       <form onSubmit={envoyer} className="mt-8 grid gap-3 sm:grid-cols-2">
         <input name="prenom" required autoComplete="given-name" placeholder="Prénom" className={champ} autoFocus />
         <input name="nom" required autoComplete="family-name" placeholder="Nom" className={champ} />
-        <input name="telephone" type="tel" required autoComplete="tel" placeholder="Téléphone" pattern="[0-9 +().\-]{9,}" className={champ} />
+        <input name="telephone" type="tel" required autoComplete="tel" placeholder="Téléphone" pattern="[0-9 +\(\)\-.]{9,}" className={champ} />
         <input name="email" type="email" required autoComplete="email" placeholder="Email" className={champ} />
         {erreur && <p className="text-sm font-bold text-framboise sm:col-span-2">{erreur}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-4 sm:col-span-2">
@@ -285,7 +330,17 @@ function Contact(props: {
   );
 }
 
-function Shortlist({ resultats, prenom, telephone }: { resultats: Resultat[]; prenom: string; telephone: string }) {
+function Shortlist({
+  resultats,
+  prenom,
+  telephone,
+  recommencer,
+}: {
+  resultats: Resultat[];
+  prenom: string;
+  telephone: string;
+  recommencer: () => void;
+}) {
   const [premier, ...autres] = resultats;
   if (!premier) return null;
   return (
@@ -297,7 +352,7 @@ function Shortlist({ resultats, prenom, telephone }: { resultats: Resultat[]; pr
       </p>
 
       <p className="mt-10 mb-3 text-[11px] font-bold tracking-wider text-encre-douce uppercase">🥇 Ton meilleur match</p>
-      <div className="bordure-une rounded-[30px] p-[3px] shadow-carte">
+      <div className="bordure-une rounded-xl p-[3px] shadow-carte">
         <Fiche resultat={premier} grande />
       </div>
 
@@ -306,7 +361,7 @@ function Shortlist({ resultats, prenom, telephone }: { resultats: Resultat[]; pr
           <p className="mt-10 mb-3 text-[11px] font-bold tracking-wider text-encre-douce uppercase">Aussi dans ta shortlist</p>
           <div className="grid gap-3">
             {autres.map((x, n) => (
-              <div key={x.expert.id} className="cascade rounded-[28px] shadow-[0_0_0_1px_rgba(26,38,32,0.08)]" style={{ animationDelay: `${n * 80}ms` }}>
+              <div key={x.expert.id} className="cascade rounded-xl shadow-[0_0_0_1px_rgba(34,34,32,0.08)]" style={{ animationDelay: `${n * 80}ms` }}>
                 <Fiche resultat={x} rang={n + 2} />
               </div>
             ))}
@@ -319,6 +374,10 @@ function Shortlist({ resultats, prenom, telephone }: { resultats: Resultat[]; pr
         <Link to="/" hash="annuaire" className="font-bold text-basilic underline">
           Explorer tout l'annuaire
         </Link>
+        <span className="mx-2" aria-hidden>·</span>
+        <button type="button" onClick={recommencer} className="font-bold text-basilic underline">
+          Refaire le questionnaire
+        </button>
       </p>
     </section>
   );
@@ -330,7 +389,8 @@ function Fiche({ resultat: { expert: e, raisons }, grande, rang }: { resultat: R
     <Link
       to="/experts/$id"
       params={{ id: String(e.id) }}
-      className={`group flex gap-4 rounded-[27px] bg-papier transition hover:bg-creme/40 ${grande ? "flex-col p-6 sm:flex-row sm:items-center sm:p-7" : "items-center p-4"}`}
+      search={{ depuis: "shortlist" }}
+      className={`group flex gap-4 rounded-xl bg-papier transition hover:bg-creme/40 ${grande ? "flex-col p-6 sm:flex-row sm:items-center sm:p-7" : "items-center p-4"}`}
     >
       <div className="relative shrink-0">
         <Portrait expert={e} taille={grande ? "l" : "s"} />

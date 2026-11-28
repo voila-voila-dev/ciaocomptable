@@ -1,0 +1,19 @@
+# Copier ce fichier en .dev.vars (ignoré par Git) pour tester l'envoi d'emails en local.
+# En production, ces valeurs sont des secrets Cloudflare (Workers & Pages > ciaocomptable-voila-dev >
+# Settings > Variables and Secrets, type « Secret »).
+# Gmail est utilisé s'il est configuré ; sinon SendGrid ; sinon aucun email n'est envoyé.
+
+# --- Option 1 : Gmail (pour tester, pas besoin de nom de domaine) ---
+# Mot de passe d'application : https://myaccount.google.com/apppasswords
+# (la validation en 2 étapes doit être activée sur le compte Google)
+GMAIL_ADRESSE=ton.adresse@gmail.com
+GMAIL_MOT_DE_PASSE_APP=xxxx xxxx xxxx xxxx
+
+# --- Option 2 : Twilio SendGrid (production, avec un domaine authentifié) ---
+# Clé API « Mail Send » (commence par SG.) : https://app.sendgrid.com/settings/api_keys
+# SENDGRID_API_KEY=SG.xxxxxxxxxxxxxxxxxxxxxxxx
+# EMAIL_EXPEDITEUR=bonjour@votre-domaine.fr
+
+# --- Facultatif ---
+EMAIL_NOM_EXPEDITEUR=HelloCompta
+SITE_URL=https://ciaocomptable.voila.dev

@@ -51,9 +51,9 @@ export function Carte({ expert: e }: { expert: Expert }) {
   const nbExpertises = e.expertises.length + e.expertises_deduites.length;
 
   return (
-    <article className="group relative flex h-full flex-col rounded-[28px] bg-papier p-2 shadow-[0_1px_2px_rgba(26,38,32,0.06),0_0_0_1px_rgba(26,38,32,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-16px_rgba(26,38,32,0.25),0_0_0_1px_rgba(26,38,32,0.08)]">
+    <article className="group relative flex h-full flex-col rounded-xl bg-papier p-2 shadow-carte transition duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_-12px_rgba(34,34,32,0.18),0_0_0_1px_rgba(34,34,32,0.14)]">
       {/* Couverture : photo, ou initiales sur un dégradé de la marque */}
-      <div className="relative aspect-square overflow-hidden rounded-[22px]">
+      <div className="relative aspect-square overflow-hidden rounded-lg">
         {e.photo ? (
           <img
             src={e.photo}
@@ -91,7 +91,7 @@ export function Carte({ expert: e }: { expert: Expert }) {
             <Link
               to="/experts/$id"
               params={{ id: String(e.id) }}
-              className="outline-none after:absolute after:inset-0 after:rounded-[28px] focus-visible:after:ring-2 focus-visible:after:ring-basilic"
+              className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-basilic"
             >
               {e.prenom} {e.nom}
             </Link>

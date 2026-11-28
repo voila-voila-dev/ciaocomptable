@@ -65,8 +65,8 @@ export function Navigation() {
         className={`transition-colors duration-300 ${plein ? "border-b border-encre/5 bg-creme/85 backdrop-blur-xl" : "border-b border-transparent"}`}
       >
         <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5">
-          <Link to="/" aria-label="Ciao Comptable, accueil" onClick={fermer} className="shrink-0">
-            <img src="/logo.svg" alt="Ciao Comptable" className="h-9 w-auto" />
+          <Link to="/" aria-label="HelloCompta, accueil" onClick={fermer} className="shrink-0">
+            <img src="/logo.svg" alt="HelloCompta" className="h-9 w-auto" />
           </Link>
 
           {/* Onglets (ordinateur) */}
@@ -131,7 +131,7 @@ export function Navigation() {
         className={`absolute inset-x-0 top-full hidden px-5 pt-2 md:block ${ouvert ? "" : "pointer-events-none"}`}
       >
         <div
-          className={`mx-auto max-w-7xl origin-top overflow-hidden rounded-[32px] border border-encre/5 bg-papier shadow-[0_40px_80px_-24px_rgba(26,38,32,0.35)] transition duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+          className={`mx-auto max-w-7xl origin-top overflow-hidden rounded-xl border border-encre/5 bg-papier shadow-[0_16px_40px_-20px_rgba(34,34,32,0.25)] transition duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
             ouvert ? "translate-y-0 scale-100 opacity-100" : "-translate-y-2 scale-[0.98] opacity-0"
           }`}
         >
@@ -148,7 +148,7 @@ export function Navigation() {
                         onMouseEnter={() => setSurvol(s.slug)}
                         onFocus={() => setSurvol(s.slug)}
                         onClick={fermer}
-                        className={`group flex items-center gap-3 rounded-2xl px-3 py-2.5 transition ${
+                        className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 transition ${
                           apercu.slug === s.slug ? "bg-creme" : "hover:bg-creme"
                         }`}
                       >
@@ -193,7 +193,7 @@ export function Navigation() {
                       to="/$rubrique/$slug"
                       params={{ rubrique: r.cle, slug: s.slug }}
                       onClick={fermer}
-                      className="flex items-center gap-3 rounded-2xl px-2 py-2 active:bg-papier"
+                      className="flex items-center gap-3 rounded-lg px-2 py-2 active:bg-papier"
                     >
                       <span className={`${s.teinte} flex size-9 items-center justify-center rounded-xl`}>{s.emoji}</span>
                       <span className="flex-1 font-bold">{s.nom}</span>
@@ -219,7 +219,7 @@ function Apercu({ rubrique, section: s, fermer }: { rubrique: CleRubrique; secti
       <div aria-hidden className="absolute -top-16 -right-16 size-56 rounded-full bg-white/40 blur-2xl" />
       <div key={s.slug} className="fondu relative flex h-full flex-col">
         <div className="flex items-center gap-3">
-          <span className="flex size-14 items-center justify-center rounded-2xl bg-papier text-3xl shadow-carte">{s.emoji}</span>
+          <span className="flex size-14 items-center justify-center rounded-lg bg-papier text-3xl shadow-carte">{s.emoji}</span>
           <div className="min-w-0">
             <p className="font-serif text-2xl leading-tight font-bold text-balance">{s.nom}</p>
             <p className="text-sm text-encre/70">
@@ -231,7 +231,7 @@ function Apercu({ rubrique, section: s, fermer }: { rubrique: CleRubrique; secti
         {une.length > 0 && (
           <>
             <p className="mt-6 flex items-center gap-1.5 text-[11px] font-extrabold tracking-widest text-encre/60 uppercase">
-              <span className="text-citron drop-shadow-[0_0_1px_rgba(26,38,32,0.6)]">★</span> À la une
+              <span className="text-citron drop-shadow-[0_0_1px_rgba(34,34,32,0.6)]">★</span> À la une
             </p>
             <ul className="mt-2 grid gap-2">
               {une.map((e) => (
@@ -240,7 +240,7 @@ function Apercu({ rubrique, section: s, fermer }: { rubrique: CleRubrique; secti
                     to="/experts/$id"
                     params={{ id: String(e.id) }}
                     onClick={fermer}
-                    className="flex items-center gap-3 rounded-2xl bg-papier/80 p-2 pr-3 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:bg-papier hover:shadow-carte"
+                    className="flex items-center gap-3 rounded-lg bg-papier/80 p-2 pr-3 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:bg-papier hover:shadow-carte"
                   >
                     <Portrait expert={e} taille="xs" />
                     <span className="min-w-0 flex-1">
