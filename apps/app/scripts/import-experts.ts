@@ -3,7 +3,8 @@
 // Écrit .seed/experts.sql et copie les photos dans public/photos (les deux sont ignorés par git).
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import { CLIENTELES, type Clientele, type Expertise } from "../src/taxonomie";
+import { CLIENTELES, type Clientele } from "../src/taxonomie";
+import { clientelesParSecteur, expertisesParSecteur, reglesClienteles, reglesExpertises, trouver, unique } from "./regles";
 
 const exportDir = process.argv[2];
 if (!exportDir) {
@@ -54,80 +55,6 @@ const villes: Record<string, string> = {
   "St-Nazaire": "Saint-Nazaire",
 };
 
-type Regle<T> = [T, RegExp];
-
-// Expertises déclarées (export) ou affichées par le cabinet (site, profil LinkedIn).
-const reglesExpertises: Regle<Expertise>[] = [
-  ["Création & reprise d'entreprise", /cr[ée]ation|reprise|repreneur|cr[ée]ateur|pr[ée]visionnel/i],
-  ["Transmission & cession", /transmission|cession|rachat|acquisition|achats et ventes|[ée]valuation|c[ée]dant/i],
-  ["Levée de fonds & financement", /financement|bpifrance|lev[ée]e de fonds/i],
-  ["CIR, CII & innovation", /innovation|cr[ée]dit d.imp[ôo]t recherche|\bCIR\b|\bJEI\b/i],
-  ["Holding & structuration de groupe", /holding|structuration|restructuration de groupe|int[ée]gration fiscale|montage/i],
-  ["Rémunération & fiscalité du dirigeant", /dirigeant|r[ée]mun[ée]ration|optimisation fiscale/i],
-  ["Patrimoine & immobilier (LMNP, SCI)", /patrimoin|lmnp|\bSCI\b|marchands? de biens|bailleur/i],
-  ["Fiscalité internationale & expatriation", /international|expatri|non-r[ée]sident|pilier 2|soci[ée]t[ée]s [ée]trang[èe]res/i],
-  ["TVA & e-commerce", /tva internationale|e-commer|amazon/i],
-  ["Paie, RH & droit social", /paie|\bRH\b|social|ressources humaines|droit du travail|lucca/i],
-  ["Juridique & droit des sociétés", /juridique|droit des (soci[ée]t[ée]s|affaires)|selarl/i],
-  ["Pilotage, trésorerie & DAF externalisé", /pilotage|tableaux? de bord|tr[ée]sorerie|daf|contr[ôo]le de gestion|reporting financier|suivi financier|conseil en gestion/i],
-  ["Audit & commissariat aux comptes", /audit|commissa|\bCAC\b/i],
-  ["Consolidation & IFRS", /consolidation|ifrs/i],
-  ["Digitalisation & facture électronique", /digital|num[ée]rique|pennylane|tiime|factur(e|ation) [ée]lectronique|en ligne|d[ée]mat[ée]rialis/i],
-  ["RSE & CSRD", /\bRSE\b|csrd|\besg\b|extra-financi|durable|transition [ée]cologique/i],
-  ["Entreprises en difficulté", /restructuring|difficult[ée]s/i],
-  ["Installation des professions libérales", /pharmacie|selarl/i],
-  ["Fiscalité agricole & aides PAC", /\bPAC\b|agricole/i],
-  ["Gestion associative & subventions", /associati|fondation/i],
-];
-
-// Ce qu'un conseiller qui suit ces secteurs maîtrise presque toujours, même si rien ne le dit encore.
-const expertisesParSecteur: Record<string, Expertise[]> = {
-  "Startups & tech": ["Levée de fonds & financement", "CIR, CII & innovation"],
-  "Groupes & filiales internationales": ["Fiscalité internationale & expatriation", "Holding & structuration de groupe", "Consolidation & IFRS"],
-  "Immobilier & patrimoine": ["Patrimoine & immobilier (LMNP, SCI)", "Holding & structuration de groupe"],
-  "E-commerce & digital": ["TVA & e-commerce", "Digitalisation & facture électronique"],
-  "Santé (médical & paramédical)": ["Installation des professions libérales"],
-  Pharmacie: ["Installation des professions libérales", "Transmission & cession"],
-  "Professions libérales du droit & du chiffre": ["Installation des professions libérales"],
-  "Agriculture & viticulture": ["Fiscalité agricole & aides PAC", "Transmission & cession"],
-  "Associations & ESS": ["Gestion associative & subventions"],
-  "Hôtellerie-restauration (CHR)": ["Création & reprise d'entreprise", "Pilotage, trésorerie & DAF externalisé"],
-  "Commerce de détail & franchises": ["Création & reprise d'entreprise"],
-  "BTP & artisans": ["Pilotage, trésorerie & DAF externalisé"],
-  "Industrie & PME manufacturières": ["Transmission & cession", "CIR, CII & innovation"],
-  "Services B2B & conseil": ["Rémunération & fiscalité du dirigeant"],
-  "Maritime, nautisme & pêche": ["Fiscalité internationale & expatriation"],
-  "Transport & logistique": ["Fiscalité internationale & expatriation"],
-};
-
-const reglesClienteles: Regle<Clientele>[] = [
-  ["Freelances & indépendants", /freelance|ind[ée]pendant|consultant|auto-entrepr|micro-entrepr|entrepreneurs? ind/i],
-  ["Créateurs & startups", /cr[ée]ateur|start-?up|innovant|repreneur/i],
-  ["TPE, artisans & commerçants", /\bTPE|artisan|commer[çc]ant|garagiste|restaurateur|commerces/i],
-  ["PME", /\bPME|dirigeants/i],
-  ["ETI & groupes", /\bETI\b|groupe|filiale|LBO|cot[ée]s|[ée]trang[èe]res/i],
-  ["Professions libérales", /lib[ée]ra|m[ée]decin|dentiste|pharmac|v[ée]t[ée]rinaire|avocat|param[ée]dica|officine/i],
-  ["Associations & ESS", /associati|\bESS\b|coop[ée]rative|SCOP|fondation/i],
-  ["Investisseurs immobiliers", /investisseur|LMNP|\bSCI\b|propri[ée]taire|bailleur|fonci[èe]re|promoteur|marchands? de biens/i],
-];
-
-const clientelesParSecteur: Record<string, Clientele[]> = {
-  "Startups & tech": ["Créateurs & startups"],
-  "Groupes & filiales internationales": ["ETI & groupes"],
-  "Immobilier & patrimoine": ["Investisseurs immobiliers"],
-  "Associations & ESS": ["Associations & ESS"],
-  "Santé (médical & paramédical)": ["Professions libérales"],
-  Pharmacie: ["Professions libérales"],
-  "Professions libérales du droit & du chiffre": ["Professions libérales"],
-  "BTP & artisans": ["TPE, artisans & commerçants"],
-  "Commerce de détail & franchises": ["TPE, artisans & commerçants"],
-  "Hôtellerie-restauration (CHR)": ["TPE, artisans & commerçants"],
-  "Industrie & PME manufacturières": ["PME"],
-  "E-commerce & digital": ["Freelances & indépendants", "Créateurs & startups"],
-};
-
-const trouver = <T,>(regles: Regle<T>[], texte: string) => regles.filter(([, re]) => re.test(texte)).map(([v]) => v);
-const unique = <T,>(l: T[]) => [...new Set(l)];
 
 // Le texte « clients » contient des notes du classement automatique : on ne garde que la description.
 const bruit =
@@ -157,6 +84,12 @@ const [entete, ...lignes] = parseCsv(
 );
 const col = (r: string[], nom: string) => (r[entete.indexOf(nom)] ?? "").trim();
 
+// Corrections relevées à la main (nom inversé, typologie lue sur LinkedIn…), par numéro d'expert.
+const fichierCorrections = ".seed/corrections.json";
+const corrections: Record<number, Record<string, string>> = existsSync(fichierCorrections)
+  ? JSON.parse(readFileSync(fichierCorrections, "utf8"))
+  : {};
+
 mkdirSync(".seed", { recursive: true });
 mkdirSync("public/photos", { recursive: true });
 
@@ -172,8 +105,15 @@ const inserts = lignes.map((r) => {
     photo = `/photos/${basename(source)}`;
     copyFileSync(source, join("public", photo));
   }
+  // Photos récupérées à la main sur LinkedIn pour les profils que l'export n'a pas couverts.
+  const complement = join(".seed/photos", `${String(n).padStart(3, "0")}.jpg`);
+  if (!photo && existsSync(complement)) {
+    photo = `/photos/${String(n).padStart(3, "0")}-complement.jpg`;
+    copyFileSync(complement, join("public", photo));
+  }
+  const corrige = (champ: string) => corrections[n]?.[champ] ?? col(r, champ);
   const specialites = [col(r, "tag_1"), col(r, "tag_2"), col(r, "tag_3")].filter(Boolean);
-  const typologie = col(r, "typologie_clients");
+  const typologie = corrige("typologie_clients");
   const declare = `${col(r, "expertises_metier")} | ${typologie}`;
 
   const expertises = unique([
@@ -196,8 +136,8 @@ const inserts = lignes.map((r) => {
 
   const valeurs = [
     n,
-    casse(col(r, "prenom")),
-    casse(col(r, "nom")),
+    casse(corrige("prenom")),
+    casse(corrige("nom")),
     col(r, "titre"),
     villes[col(r, "ville")] ?? col(r, "ville"),
     col(r, "cabinet"),

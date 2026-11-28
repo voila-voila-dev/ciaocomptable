@@ -6,3 +6,4 @@ dist
 # Données nominatives (export LinkedIn), jamais dans le dépôt public
 .seed
 public/photos
+public/cabinets

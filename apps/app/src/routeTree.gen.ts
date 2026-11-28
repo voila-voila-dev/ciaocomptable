@@ -10,12 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TrouverRouteImport } from './routes/trouver'
 import { Route as RubriqueSlugRouteImport } from './routes/$rubrique.$slug'
+import { Route as CabinetsIndexRouteImport } from './routes/cabinets.index'
 import { Route as ExpertsIdRouteImport } from './routes/experts.$id'
+import { Route as CabinetsDepIndexRouteImport } from './routes/cabinets.$dep.index'
+import { Route as CabinetsDepIdRouteImport } from './routes/cabinets.$dep.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrouverRoute = TrouverRouteImport.update({
+  id: '/trouver',
+  path: '/trouver',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RubriqueSlugRoute = RubriqueSlugRouteImport.update({
@@ -23,40 +32,93 @@ const RubriqueSlugRoute = RubriqueSlugRouteImport.update({
   path: '/$rubrique/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CabinetsIndexRoute = CabinetsIndexRouteImport.update({
+  id: '/cabinets/',
+  path: '/cabinets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExpertsIdRoute = ExpertsIdRouteImport.update({
   id: '/experts/$id',
   path: '/experts/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CabinetsDepIndexRoute = CabinetsDepIndexRouteImport.update({
+  id: '/cabinets/$dep/',
+  path: '/cabinets/$dep/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CabinetsDepIdRoute = CabinetsDepIdRouteImport.update({
+  id: '/cabinets/$dep/$id',
+  path: '/cabinets/$dep/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/trouver': typeof TrouverRoute
   '/$rubrique/$slug': typeof RubriqueSlugRoute
   '/experts/$id': typeof ExpertsIdRoute
+  '/cabinets/': typeof CabinetsIndexRoute
+  '/cabinets/$dep/$id': typeof CabinetsDepIdRoute
+  '/cabinets/$dep/': typeof CabinetsDepIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/trouver': typeof TrouverRoute
   '/$rubrique/$slug': typeof RubriqueSlugRoute
   '/experts/$id': typeof ExpertsIdRoute
+  '/cabinets': typeof CabinetsIndexRoute
+  '/cabinets/$dep/$id': typeof CabinetsDepIdRoute
+  '/cabinets/$dep': typeof CabinetsDepIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/trouver': typeof TrouverRoute
   '/$rubrique/$slug': typeof RubriqueSlugRoute
   '/experts/$id': typeof ExpertsIdRoute
+  '/cabinets/': typeof CabinetsIndexRoute
+  '/cabinets/$dep/$id': typeof CabinetsDepIdRoute
+  '/cabinets/$dep/': typeof CabinetsDepIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$rubrique/$slug' | '/experts/$id'
+  fullPaths:
+    | '/'
+    | '/trouver'
+    | '/$rubrique/$slug'
+    | '/experts/$id'
+    | '/cabinets/'
+    | '/cabinets/$dep/$id'
+    | '/cabinets/$dep/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$rubrique/$slug' | '/experts/$id'
-  id: '__root__' | '/' | '/$rubrique/$slug' | '/experts/$id'
+  to:
+    | '/'
+    | '/trouver'
+    | '/$rubrique/$slug'
+    | '/experts/$id'
+    | '/cabinets'
+    | '/cabinets/$dep/$id'
+    | '/cabinets/$dep'
+  id:
+    | '__root__'
+    | '/'
+    | '/trouver'
+    | '/$rubrique/$slug'
+    | '/experts/$id'
+    | '/cabinets/'
+    | '/cabinets/$dep/$id'
+    | '/cabinets/$dep/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TrouverRoute: typeof TrouverRoute
   RubriqueSlugRoute: typeof RubriqueSlugRoute
   ExpertsIdRoute: typeof ExpertsIdRoute
+  CabinetsIndexRoute: typeof CabinetsIndexRoute
+  CabinetsDepIdRoute: typeof CabinetsDepIdRoute
+  CabinetsDepIndexRoute: typeof CabinetsDepIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,11 +130,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trouver': {
+      id: '/trouver'
+      path: '/trouver'
+      fullPath: '/trouver'
+      preLoaderRoute: typeof TrouverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$rubrique/$slug': {
       id: '/$rubrique/$slug'
       path: '/$rubrique/$slug'
       fullPath: '/$rubrique/$slug'
       preLoaderRoute: typeof RubriqueSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cabinets/': {
+      id: '/cabinets/'
+      path: '/cabinets'
+      fullPath: '/cabinets/'
+      preLoaderRoute: typeof CabinetsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experts/$id': {
@@ -82,13 +158,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpertsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cabinets/$dep/': {
+      id: '/cabinets/$dep/'
+      path: '/cabinets/$dep'
+      fullPath: '/cabinets/$dep/'
+      preLoaderRoute: typeof CabinetsDepIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cabinets/$dep/$id': {
+      id: '/cabinets/$dep/$id'
+      path: '/cabinets/$dep/$id'
+      fullPath: '/cabinets/$dep/$id'
+      preLoaderRoute: typeof CabinetsDepIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TrouverRoute: TrouverRoute,
   RubriqueSlugRoute: RubriqueSlugRoute,
   ExpertsIdRoute: ExpertsIdRoute,
+  CabinetsIndexRoute: CabinetsIndexRoute,
+  CabinetsDepIdRoute: CabinetsDepIdRoute,
+  CabinetsDepIndexRoute: CabinetsDepIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
