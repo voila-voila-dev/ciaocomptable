@@ -51,7 +51,6 @@ function accueil() {
       <p class="chapeau">On enquête sur la dépense que tout le monde paie et que personne ne comprend&nbsp;: son&nbsp;comptable.</p>
       <div class="actions">
         <a class="bouton primaire" href="/interviews" data-lien>Écouter les interviews</a>
-        <a class="bouton" href="/carnet" data-lien>Lire le carnet</a>
       </div>
       <p class="compteur">Ce que paie en moyenne une petite SARL ou SAS à son cabinet : de 2&nbsp;000 à 5&nbsp;000&nbsp;€&nbsp;HT par an. <a href="https://www.legalplace.fr/guides/tarif-expert-comptable/">Source</a></p>
     </div>
@@ -117,6 +116,16 @@ function accueil() {
         .join("")}
     </ol>
     <blockquote class="phrase-pitch">« On a parlé à <b>${n || "▮▮"}</b> <u>indépendant${n > 1 ? "s" : ""}</u>. <span class="trou">▮▮</span> sur ${n || "▮▮"} paient environ <span class="trou">▮▮▮ €</span> sans savoir ce que fait leur comptable. Ils restent parce que <span class="trou">▮▮▮▮▮▮▮▮</span>. »</blockquote>
+  </section>
+
+  <section class="ecran mentor">
+    <img src="/florian.jpg" alt="Florian Hervéou" width="220" height="220" loading="lazy">
+    <div>
+      <p class="surtitre">Notre mentor</p>
+      <h2>Florian Hervéou.<span class="serif">Cofondateur de Startup&nbsp;Palace.</span></h2>
+      <p class="mentor-bio">Onze ans à accélérer des startups. 72 promos. Et ce week-end, nous.</p>
+      <a class="bouton" href="https://www.linkedin.com/in/florianherveou/">LinkedIn ↗</a>
+    </div>
   </section>
 
   <section class="ecran fin">

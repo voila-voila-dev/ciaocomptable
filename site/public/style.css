@@ -410,3 +410,11 @@ body:not([data-page="accueil"]) .nav { background: rgba(11, 11, 12, 0.8); backdr
 [hidden] { display: none !important; }
 .lien-guide { display: inline-block; margin-top: 20px; color: var(--citron); text-decoration: none; font-weight: 600; }
 .lien-guide:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Mentor */
+.mentor { min-height: 70svh; flex-direction: row; align-items: center; gap: clamp(32px, 6vw, 96px); }
+.mentor img { flex: none; width: clamp(160px, 22vw, 300px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--noir), 0 0 0 8px var(--citron); filter: saturate(0.9); }
+.mentor h2 { font-size: clamp(40px, min(6vw, 10svh), 96px); }
+.mentor h2 .serif { display: block; }
+.mentor-bio { margin: 24px 0 32px; font-size: clamp(18px, 1.6vw, 22px); color: var(--gris); }
+@media (max-width: 900px) { .mentor { flex-direction: column; align-items: flex-start; } }
