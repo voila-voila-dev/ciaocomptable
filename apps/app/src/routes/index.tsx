@@ -103,28 +103,28 @@ function Annuaire() {
               libelle="Secteur"
               valeur={specialite}
               tous="🧭 Tous les secteurs"
-              options={specialites.map(([v, n]) => [v, `${emoji(v)} ${v} (${n})`])}
+              options={specialites.map(([v]) => [v, `${emoji(v)} ${v}`])}
               onChange={(v) => filtrer({ specialite: v })}
             />
             <Choix
               libelle="Type de clients"
               valeur={clientele}
               tous="👥 Tous les clients"
-              options={clienteles.map(([v, n]) => [v, `${CLIENTELES[v as Clientele] ?? ""} ${v} (${n})`])}
+              options={clienteles.map(([v]) => [v, `${CLIENTELES[v as Clientele] ?? ""} ${v}`])}
               onChange={(v) => filtrer({ clientele: v })}
             />
             <Choix
               libelle="Expertise"
               valeur={expertise}
               tous="✨ Toutes les expertises"
-              options={expertises.map(([v, n]) => [v, `${EXPERTISES[v as Expertise] ?? ""} ${v} (${n})`])}
+              options={expertises.map(([v]) => [v, `${EXPERTISES[v as Expertise] ?? ""} ${v}`])}
               onChange={(v) => filtrer({ expertise: v })}
             />
             <Choix
               libelle="Ville"
               valeur={ville}
               tous="📍 Toutes les villes"
-              options={villes.map(([v, n]) => [v, `${v} (${n})`])}
+              options={villes.map(([v]) => [v, v])}
               onChange={(v) => filtrer({ ville: v })}
             />
           </div>
