@@ -27,4 +27,7 @@ jobs:
       - run: bun install --frozen-lockfile
       # Applique les nouvelles migrations D1 (apps/app/migrations) avant de déployer le code.
       - run: bun run db:migrate
+      # Photos et cabinets (données nominatives, hors dépôt) : récupérés depuis R2 avant le build.
+      # Pour les mettre à jour : bun run assets:push (lancé aussi par import:experts).
+      - run: bun run assets:pull
       - run: bun run deploy
