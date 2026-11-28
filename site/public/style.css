@@ -437,7 +437,7 @@ body:not([data-page="accueil"]) .nav { background: rgba(11, 11, 12, 0.8); backdr
 .etape-intro { color: var(--gris); font-size: 19px; margin: 0 0 32px; max-width: 60ch; }
 .etape-note { color: var(--gris); font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.35; max-width: 50ch; margin: 28px 0 0; }
 .etape-note strong { color: var(--blanc); font-weight: 400; }
-.champs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 32px; }
+.champs { display: grid; grid-template-columns: 1fr; max-width: 640px; }
 .champs div { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ligne); font-size: 18px; font-weight: 500; }
 .q-florian { display: grid; gap: 14px; }
 .q-florian article { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 28px 30px; border-radius: 24px; background: var(--noir-2); border: 1px solid var(--ligne); transition: border-color 0.2s; }
