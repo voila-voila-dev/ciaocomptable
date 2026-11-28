@@ -38,6 +38,8 @@ On se retrouve donc avec une dépense dont on ne voit pas l'utilité, et la peur
 | [`interviews/syntheses/`](interviews/syntheses/) | Synthèse anonymisée de chaque interview |
 | [`analyses/`](analyses/) | Signaux faibles et thèmes qui ressortent de l'ensemble des interviews |
 | [`prompts/signaux-faibles.md`](prompts/signaux-faibles.md) | Grille d'analyse appliquée à chaque interview |
+| [`marketing/`](marketing/) | Stratégies d'acquisition, avancées et stats |
+| [`design-system/`](design-system/) | Couleurs, typo et composants du site, à réutiliser partout |
 | [`site/`](site/) | Le site, déployé sur Cloudflare à chaque push |
 | [`scripts/transcrire.py`](scripts/transcrire.py) | Transcription des audios avec ElevenLabs |
 
