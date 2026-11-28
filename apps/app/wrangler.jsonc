@@ -1,20 +1,22 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ciaocontable-app",
+  "name": "ciaocomptable-voila-dev",
   "account_id": "3d9e9632be236005903c677f4e571f62",
   "main": "@tanstack/react-start/server-entry",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
-  "routes": [{ "pattern": "ciaocontable.voila.dev", "custom_domain": true }],
+  "routes": [{ "pattern": "ciaocomptable.voila.dev", "custom_domain": true }],
   "workers_dev": false,
   "observability": { "enabled": true },
   // Base D1 hébergée dans l'UE (juridiction eu), accessible via env.DB.
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "ciaocontable-db",
-      "database_id": "a14f96b0-9bca-4ccd-ac79-8f343e1bb637",
+      "database_name": "ciaocomptable-db",
+      "database_id": "fb8ebba4-ad48-4c2a-9a1c-b1c93a166563",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  // Audios des interviews, accessibles via env.AUDIO.
+  "r2_buckets": [{ "binding": "AUDIO", "bucket_name": "ciaocomptable-audio" }]
 }

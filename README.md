@@ -46,14 +46,14 @@ Quatre skills sont copiés dans [`.claude/skills/`](.claude/skills/) (version du
 | [`methodes/recherche-utilisateur.md`](methodes/recherche-utilisateur.md) | Pour approfondir : Mom Test, Jobs To Be Done, product-market fit… |
 | [`analyses/hypotheses.md`](analyses/hypotheses.md) | Nos hypothèses, et ce qui les confirmerait ou les ferait tomber |
 | [`interviews/guide-entretien.md`](interviews/guide-entretien.md) | Questions à poser en interview |
-| `interviews/audio/` | Enregistrements faits au téléphone (publiés sur le site) |
-| `interviews/transcriptions/` | Transcriptions (publiées sur le site) |
+| `interviews/audio/` | Enregistrements faits au téléphone |
+| `interviews/transcriptions/` | Transcriptions |
 | [`interviews/syntheses/`](interviews/syntheses/) | Synthèse anonymisée de chaque interview |
 | [`analyses/`](analyses/) | Signaux faibles et thèmes qui ressortent de l'ensemble des interviews |
 | [`prompts/signaux-faibles.md`](prompts/signaux-faibles.md) | Grille d'analyse appliquée à chaque interview |
 | [`marketing/`](marketing/) | Stratégies d'acquisition, avancées et stats |
 | [`design-system/`](design-system/) | Branding Ciao Comptable : logo, couleurs, typo, gabarits Instagram |
-| [`site/`](site/) | Le site, déployé sur Cloudflare à chaque push |
+| [`apps/app/`](apps/app/) | L'app (TanStack Start + D1), déployée sur [ciaocomptable.voila.dev](https://ciaocomptable.voila.dev) à chaque push sur `main` |
 | [`scripts/transcrire.py`](scripts/transcrire.py) | Transcription des audios avec ElevenLabs |
 
 ## De l'interview aux signaux faibles
@@ -63,4 +63,4 @@ Quatre skills sont copiés dans [`.claude/skills/`](.claude/skills/) (version du
 3. Transcrire : `python3 scripts/transcrire.py`. Il faut une clé ElevenLabs dans un fichier `.env` : `ELEVENLABS_API_KEY=...`.
 4. Analyser la transcription avec [la grille](prompts/signaux-faibles.md) : on obtient une synthèse anonymisée dans `interviews/syntheses/`, et `analyses/signaux-faibles.md` est mis à jour.
 
-Tout est public : audios, transcriptions, synthèses, notes et analyses sont publiés sur **[ciao-comptable.voila.dev](https://ciao-comptable.voila.dev)**, reconstruit à chaque push (`site/`, `.github/workflows/site.yml`). Avant d'enregistrer, on prévient la personne que l'interview sera publiée.
+Tout est public : audios, transcriptions, synthèses, notes et analyses sont publiés dans ce repo. Avant d'enregistrer, on prévient la personne que l'interview sera publiée.

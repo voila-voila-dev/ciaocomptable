@@ -1,8 +1,7 @@
 # Clé API
 .env
 
-# Les audios et les transcriptions sont publics : ils sont versionnés et publiés
-# sur https://ciao-comptable.voila.dev.
+# Les audios et les transcriptions sont publics : ils sont versionnés dans ce repo.
 
 .DS_Store
 __pycache__/
