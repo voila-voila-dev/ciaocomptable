@@ -33,11 +33,12 @@ On se retrouve donc avec une dépense dont on ne voit pas l'utilité, et la peur
 | [`methodes/recherche-utilisateur.md`](methodes/recherche-utilisateur.md) | Pour approfondir : Mom Test, Jobs To Be Done, product-market fit… |
 | [`analyses/hypotheses.md`](analyses/hypotheses.md) | Nos hypothèses, et ce qui les confirmerait ou les ferait tomber |
 | [`interviews/guide-entretien.md`](interviews/guide-entretien.md) | Questions à poser en interview |
-| `interviews/audio/` | Enregistrements faits au téléphone (restent en local, jamais publiés) |
-| `interviews/transcriptions/` | Transcriptions brutes (restent en local, jamais publiées) |
+| `interviews/audio/` | Enregistrements faits au téléphone (publiés sur le site) |
+| `interviews/transcriptions/` | Transcriptions (publiées sur le site) |
 | [`interviews/syntheses/`](interviews/syntheses/) | Synthèse anonymisée de chaque interview |
 | [`analyses/`](analyses/) | Signaux faibles et thèmes qui ressortent de l'ensemble des interviews |
 | [`prompts/signaux-faibles.md`](prompts/signaux-faibles.md) | Grille d'analyse appliquée à chaque interview |
+| [`site/`](site/) | Le site, déployé sur Cloudflare à chaque push |
 | [`scripts/transcrire.py`](scripts/transcrire.py) | Transcription des audios avec ElevenLabs |
 
 ## De l'interview aux signaux faibles
@@ -47,4 +48,4 @@ On se retrouve donc avec une dépense dont on ne voit pas l'utilité, et la peur
 3. Transcrire : `python3 scripts/transcrire.py`. Il faut une clé ElevenLabs dans un fichier `.env` : `ELEVENLABS_API_KEY=...`.
 4. Analyser la transcription avec [la grille](prompts/signaux-faibles.md) : on obtient une synthèse anonymisée dans `interviews/syntheses/`, et `analyses/signaux-faibles.md` est mis à jour.
 
-Les audios et les transcriptions contiennent des données personnelles. Ils sont exclus du repo par le `.gitignore`. Seules les synthèses anonymisées sont publiées.
+Tout est public : audios, transcriptions, synthèses, notes et analyses sont publiés sur **[tchao-comptable.voila.dev](https://tchao-comptable.voila.dev)**, reconstruit à chaque push (`site/`, `.github/workflows/site.yml`). Avant d'enregistrer, on prévient la personne que l'interview sera publiée.

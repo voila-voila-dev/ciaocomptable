@@ -9,7 +9,7 @@ But : comprendre comment les gens vivent leur compta aujourd'hui. On ne présent
 
 ## Avant de lancer l'enregistrement
 
-- Demander l'accord pour enregistrer : « Ça te dérange si j'enregistre ? C'est juste pour nous, et ce sera anonymisé. »
+- Demander l'accord pour enregistrer : « Ça te dérange si j'enregistre ? L'audio et la transcription seront publiés sur notre site, tchao-comptable.voila.dev. » Si la personne refuse, on n'enregistre pas.
 - Nommer le fichier audio `AAAA-MM-JJ_prenom-ou-numero.m4a`, par exemple `2026-11-28_01.m4a`.
 
 ## Questions

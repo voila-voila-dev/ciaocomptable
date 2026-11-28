@@ -1,12 +1,11 @@
 # Clé API
 .env
 
-# Les audios et les transcriptions brutes contiennent des données personnelles :
-# ils restent sur l'ordinateur et ne vont jamais dans le repo public.
-interviews/audio/*
-!interviews/audio/.gitkeep
-interviews/transcriptions/*
-!interviews/transcriptions/.gitkeep
+# Les audios et les transcriptions sont publics : ils sont versionnés et publiés
+# sur https://tchao-comptable.voila.dev.
 
 .DS_Store
 __pycache__/
+
+# Liste de contacts à interviewer (noms réels)
+interviews/a-contacter.md

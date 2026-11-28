@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tchao Comptable — 250 € par mois. Pour quoi, au juste ?</title>
+  <meta name="description" content="On enquête sur un truc que tout le monde paie et que personne ne comprend : son comptable. Startup Weekend Nantes, en public.">
+  <meta property="og:title" content="Tchao Comptable">
+  <meta property="og:description" content="250 € par mois. Pour quoi, au juste ? L'enquête en direct du Startup Weekend Nantes.">
+  <meta property="og:image" content="https://tchao-comptable.voila.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0B0C">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="marque" href="/" data-lien>
+      <img src="/logo.svg" alt="" width="28" height="28">
+      <span>tchao <em>comptable</em></span>
+    </a>
+    <nav>
+      <a href="/interviews" data-lien>Interviews</a>
+      <a href="/carnet" data-lien>Carnet</a>
+      <a href="/journal" data-lien>Journal</a>
+      <button class="bouton-pitch" type="button" data-pitch title="Plein écran (touche F)">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Pitch</span>
+      </button>
+    </nav>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
