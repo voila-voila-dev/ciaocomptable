@@ -36,8 +36,6 @@ Le cœur de l'interview. Le thème, c'est la compta et le comptable.
 3. **Si vous aviez une baguette magique** et que vous pouviez créer la solution parfaite pour votre compta, à quoi ressemblerait cette solution ?
 4. **Si cette solution idéale existait** et que vous y aviez accès, quel est le résultat FINAL que vous pourriez atteindre ? Quelles seraient les conséquences positives sur vous, votre entreprise, votre entourage ?
 
-Les questions 3 et 4 font imaginer : on écoute surtout **pourquoi** la personne veut ça, plus que la solution qu'elle décrit.
-
 ## 3. Questions pour rebondir
 
 On part du concret et du passé, pas des avis ni des hypothèses.

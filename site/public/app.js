@@ -316,7 +316,6 @@ function pageGuide() {
       corps = `
         ${ps[0] ? `<p class="etape-intro">${ps[0].innerHTML}</p>` : ""}
         <div class="q-florian">${items(f).map((q, k) => `<article><span>0${k + 1}</span><p>${q}</p></article>`).join("")}</div>
-        <p class="signature"><img src="/florian.jpg" alt="" width="36" height="36">Les questions de Florian Hervéou</p>
         ${ps.slice(1).map((p) => `<p class="etape-note">${p.innerHTML}</p>`).join("")}`;
     } else if (/profil/i.test(titre)) {
       const ps = enfants(f, "P");
