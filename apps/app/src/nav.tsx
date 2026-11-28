@@ -107,9 +107,9 @@ export function Navigation() {
             ))}
           </div>
 
-          <span className="hidden items-center gap-1.5 text-sm text-encre-douce lg:flex">
-            <span aria-hidden>🇫🇷</span> Partout en France
-          </span>
+
+          {/* Pendant du logo, pour garder les onglets au centre */}
+          <img src="/logo.svg" alt="" aria-hidden className="invisible hidden h-9 w-auto md:block" />
 
           <button
             type="button"

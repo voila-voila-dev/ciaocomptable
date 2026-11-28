@@ -77,37 +77,20 @@ function Fiche() {
                 </Link>
               ))}
             </div>
-            {e.typologie_clients && <p className="mt-3 text-encre-douce">{e.typologie_clients}</p>}
           </Bloc>
 
-          {(e.expertises.length > 0 || e.expertises_deduites.length > 0) && (
+          {e.expertises.length > 0 && (
             <Bloc titre="Expertises">
               <ul className="grid gap-2 sm:grid-cols-2">
-                {[...e.expertises, ...e.expertises_deduites].map((x) => {
-                  const deduite = e.expertises_deduites.includes(x);
-                  return (
-                    <li key={x}>
-                      <Link
-                        to="/"
-                        search={{ expertise: x }}
-                        className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 ${
-                          deduite ? "border border-dashed border-trait" : "bg-creme"
-                        }`}
-                      >
-                        <span>{EXPERTISES[x as Expertise]}</span>
-                        <span className="font-medium">{x}</span>
-                        {deduite && <span className="ml-auto text-xs text-encre-douce">probable</span>}
-                      </Link>
-                    </li>
-                  );
-                })}
+                {e.expertises.map((x) => (
+                  <li key={x}>
+                    <Link to="/" search={{ expertise: x }} className="flex items-center gap-2 rounded-2xl bg-creme px-4 py-2.5">
+                      <span>{EXPERTISES[x as Expertise]}</span>
+                      <span className="font-medium">{x}</span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
-              {e.expertises_deduites.length > 0 && (
-                <p className="mt-3 text-xs text-encre-douce">
-                  « Probable » : expertise courante chez les conseillers de ses secteurs, pas encore confirmée par le
-                  cabinet.
-                </p>
-              )}
             </Bloc>
           )}
 

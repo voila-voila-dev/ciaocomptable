@@ -181,7 +181,6 @@ function CarteUne({ expert: e }: { expert: Expert }) {
               {taille.emoji} {taille.libelle}
             </p>
           )}
-          {e.typologie_clients && <p className="mt-3 line-clamp-2 text-sm text-encre-douce">« {e.typologie_clients} »</p>}
           <div className="mt-3 flex gap-1.5 overflow-hidden [mask-image:linear-gradient(to_right,black_85%,transparent)]">
             {e.specialites.map((x) => (
               <Etiquette key={x}>{x}</Etiquette>

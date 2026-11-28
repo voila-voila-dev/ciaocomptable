@@ -32,7 +32,11 @@ export function chargerDepartement(dep: string, origine = ""): Promise<Cabinet[]
   if (!cache.has(dep))
     cache.set(
       dep,
-      fetch(`${origine}/cabinets/${dep}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      fetch(`${origine}/cabinets/${dep}.json`)
+        .then((r) => (r.ok ? (r.json() as Promise<Cabinet[]>) : []))
+        // Les expertises « probables » (déduites du secteur) ne sont plus montrées.
+        .then((l) => l.map((c) => ({ ...c, expertises_deduites: [] })))
+        .catch(() => []),
     );
   return cache.get(dep)!;
 }

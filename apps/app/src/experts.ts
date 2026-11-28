@@ -32,7 +32,7 @@ const versExpert = (l: Ligne): Expert => ({
   ...l,
   specialites: JSON.parse(l.specialites),
   expertises: JSON.parse(l.expertises),
-  expertises_deduites: JSON.parse(l.expertises_deduites),
+  expertises_deduites: [], // les expertises « probables » (déduites du secteur) ne sont plus montrées
   clienteles: JSON.parse(l.clienteles),
   generaliste: l.generaliste === 1,
 });

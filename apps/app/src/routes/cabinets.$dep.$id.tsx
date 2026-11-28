@@ -72,7 +72,6 @@ function Fiche() {
         {(c.description || c.clients) && (
           <Bloc titre="Ce que dit le cabinet">
             {c.description && <p>{c.description}</p>}
-            {c.clients && c.clients !== c.description && <p className="mt-3 text-encre-douce">« {c.clients} »</p>}
           </Bloc>
         )}
 
@@ -103,23 +102,19 @@ function Fiche() {
         {toutes.length > 0 && (
           <Bloc titre="Expertises">
             <ul className="grid gap-2 sm:grid-cols-2">
-              {toutes.map((x) => {
-                const deduite = c.expertises_deduites.includes(x);
-                return (
-                  <li key={x}>
-                    <Link
-                      to="/cabinets/$dep"
-                      params={{ dep }}
-                      search={{ expertise: x }}
-                      className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 ${deduite ? "border border-dashed border-trait" : "bg-creme"}`}
-                    >
-                      <span>{EXPERTISES[x as Expertise]}</span>
-                      <span className="font-medium">{x}</span>
-                      {deduite && <span className="ml-auto text-xs text-encre-douce">probable</span>}
-                    </Link>
-                  </li>
-                );
-              })}
+              {toutes.map((x) => (
+                <li key={x}>
+                  <Link
+                    to="/cabinets/$dep"
+                    params={{ dep }}
+                    search={{ expertise: x }}
+                    className="flex items-center gap-2 rounded-2xl bg-creme px-4 py-2.5"
+                  >
+                    <span>{EXPERTISES[x as Expertise]}</span>
+                    <span className="font-medium">{x}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </Bloc>
         )}
