@@ -29,6 +29,8 @@ On se retrouve donc avec une dépense dont on ne voit pas l'utilité, et la peur
 | Dossier | Contenu |
 |---|---|
 | [`notes/`](notes/) | Notes prises pendant le week-end |
+| [`methodes/recherche-utilisateur.md`](methodes/recherche-utilisateur.md) | Méthodes de recherche utilisateur : Mom Test, Jobs To Be Done, product-market fit… |
+| [`analyses/hypotheses.md`](analyses/hypotheses.md) | Nos hypothèses, et ce qui les confirmerait ou les ferait tomber |
 | [`interviews/guide-entretien.md`](interviews/guide-entretien.md) | Questions à poser en interview |
 | `interviews/audio/` | Enregistrements faits au téléphone (restent en local, jamais publiés) |
 | `interviews/transcriptions/` | Transcriptions brutes (restent en local, jamais publiées) |

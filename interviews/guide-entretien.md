@@ -1,6 +1,11 @@
 # Guide d'entretien
 
-But : comprendre comment les gens vivent leur compta aujourd'hui. On ne présente pas d'idée de solution.
+But : comprendre comment les gens vivent leur compta aujourd'hui. On ne présente pas d'idée de solution. Les règles suivies (Mom Test, Jobs To Be Done…) sont expliquées dans [`methodes/recherche-utilisateur.md`](../methodes/recherche-utilisateur.md).
+
+## Avant l'interview
+
+- Écrire les 3 choses qu'on veut apprendre avec cette personne.
+- Être à deux si possible : un qui parle, un qui note avec les symboles (☹ douleur, ⇥ bricolage, ⨀ émotion, $ argent, ★ à creuser).
 
 ## Avant de lancer l'enregistrement
 
@@ -20,7 +25,21 @@ On part du concret et du passé, pas des avis ni des hypothèses.
 7. Tu as déjà pensé à changer de comptable, ou à t'en passer ? Qu'est-ce qui t'a retenu ?
 8. Tu as essayé des outils ou d'autres solutions ? Pourquoi tu as continué, ou arrêté ?
 9. S'il y a une chose que tu pouvais changer, ce serait quoi ?
-10. Tu connais quelqu'un d'autre à qui on devrait parler ?
+
+### Si la personne a changé de comptable (ou l'a quitté)
+
+Reconstituer l'histoire dans l'ordre :
+- « Quand est-ce que tu t'es dit pour la première fois que ça n'allait pas ? Qu'est-ce qui s'est passé ? »
+- « Qu'est-ce qui t'a fait passer à l'action ? Tu as comparé avec quoi ? »
+- « Qu'est-ce qui t'a fait hésiter ? De quoi avais-tu peur ? »
+- « Et maintenant, c'est mieux ? Qu'est-ce qui te manque ? »
+
+### Pour finir
+
+- Seulement à la fin : « Parmi ces trois problèmes, lequel te coûte le plus ? » (payer sans voir le travail / avoir peur de l'erreur / perdre du temps à envoyer les justificatifs).
+- « Est-ce que j'aurais dû te poser une autre question ? »
+- « Tu connais quelqu'un d'autre à qui on devrait parler ? Tu peux nous mettre en contact ? »
+- Demander un engagement concret : se revoir, nous montrer ses documents ou son tableur, nous présenter son comptable.
 
 ## Relances utiles
 
