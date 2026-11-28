@@ -11,6 +11,17 @@ Chaque hypothèse dit ce qui la confirmerait et ce qui la ferait tomber. On note
 | H5 | Le problème est plus fort pour un segment précis (freelance seul, SCI, petite SARL…) | Un segment revient avec plus de douleur et plus de tentatives | Pas de différence entre les segments | ? |
 | H6 | Les comptables eux-mêmes trouvent ces petits clients peu rentables ou difficiles à servir | Les comptables le disent et le chiffrent | Les comptables apprécient ces clients | ? |
 
+## Suivi par interview
+
+Les statuts du tableau restent à « ? » tant qu'on n'a pas plusieurs interviews concordantes.
+
+| Interview | H1 | H2 | H3 | H4 | H5 | H6 | Remarque |
+|---|---|---|---|---|---|---|---|
+| [1 · ancien dirigeant de PME, industrie](../interviews/syntheses/2026-11-28-ancien-dirigeant-pme-industrie.md) | − | ? | + | ? | ? | ? | Source : notes Gemini, sans audio ; c'est un proche |
+
 ## Nouvelles hypothèses apparues en interview
 
-_À compléter._
+| # | Hypothèse | Confirmée si… | Infirmée si… | Apparue en |
+|---|---|---|---|---|
+| H7 | Ce que les gens achètent au comptable, c'est le partage du risque, plus que le travail lui-même | Ils parlent d'assurance, de tranquillité, de « quelqu'un qui signe » | Ils parlent surtout du temps gagné ou des tâches faites | Interview 1 |
+| H8 | Les indépendants seuls préféreraient un comptable à l'acte (ticket ponctuel) au forfait mensuel | Ils ont déjà cherché ou payé ce type de mission | Ils préfèrent la prévisibilité du forfait | Interview 1 |
