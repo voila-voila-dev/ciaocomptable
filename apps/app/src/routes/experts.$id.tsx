@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Entete, Etiquette, Portrait } from "../components";
+import { Etiquette, Portrait } from "../components";
 import { lireExpert, tailleCabinet } from "../experts";
 import { CLIENTELES, type Clientele, EXPERTISES, type Expertise } from "../taxonomie";
 
@@ -14,8 +14,7 @@ export const Route = createFileRoute("/experts/$id")({
   }),
   notFoundComponent: () => (
     <>
-      <Entete />
-      <main className="mx-auto max-w-3xl px-5 py-20 text-center">
+      <main className="mx-auto max-w-3xl px-5 pt-40 pb-20 text-center">
         <p className="font-serif text-2xl">Cette fiche n'existe pas.</p>
         <Link to="/" className="mt-4 inline-block font-bold text-basilic underline">
           Retour à l'annuaire
@@ -31,8 +30,7 @@ function Fiche() {
   const taille = tailleCabinet(e.effectif);
   return (
     <>
-      <Entete />
-      <main className="mx-auto max-w-3xl px-5 pb-20">
+      <main className="mx-auto max-w-3xl px-5 pt-26 pb-20">
         <Link to="/" className="text-sm font-bold text-basilic">
           ← Tous les experts-comptables
         </Link>

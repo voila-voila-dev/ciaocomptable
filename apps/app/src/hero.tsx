@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Entete, Portrait } from "./components";
+import { Portrait } from "./components";
 import type { Expert } from "./experts";
 
 export type Filtre = { specialite?: string; clientele?: string; expertise?: string };
@@ -43,7 +43,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
   };
 
   return (
-    <div className="relative isolate overflow-hidden">
+    <div className="relative isolate overflow-hidden pt-18">
       {/* Fond : grille fine qui s'efface + taches de couleur qui dérivent */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="grille absolute inset-0" />
@@ -52,8 +52,6 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
         <div className="tache absolute top-64 left-[40%] size-[24rem] rounded-full bg-citron/40 blur-3xl [animation-delay:-12s]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-creme" />
       </div>
-
-      <Entete />
 
       <section className="relative mx-auto max-w-7xl px-5 pt-14 pb-20 text-center sm:pt-20 sm:pb-28">
         {PASTILLES.map((p) => (

@@ -52,7 +52,7 @@ export const lireExpert = createServerFn({ method: "GET" })
     return ligne ? versExpert(ligne) : null;
   });
 
-function hash(s: string) {
+export function hash(s: string) {
   let h = 0;
   for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return h;
@@ -100,7 +100,7 @@ export function tailleCabinet(effectif: string | null): { emoji: string; libelle
   return { emoji: "🏙️", libelle: `Grand réseau · ${effectif.split("-")[0]}+ pers.` };
 }
 
-const emojis: Record<string, string> = {
+export const SECTEURS: Record<string, string> = {
   "BTP & artisans": "🏗️",
   "Associations & ESS": "🤝",
   "Immobilier & patrimoine": "🏠",
@@ -120,4 +120,4 @@ const emojis: Record<string, string> = {
   "Automobile & garages": "🚗",
   "Transport & logistique": "🚚",
 };
-export const emoji = (specialite: string) => emojis[specialite] ?? "📊";
+export const emoji = (specialite: string) => SECTEURS[specialite] ?? "📊";

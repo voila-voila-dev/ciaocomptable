@@ -1,8 +1,8 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Carte } from "../components";
 import { Hero } from "../hero";
-import { emoji, type Expert, listerExperts } from "../experts";
+import { emoji, type Expert } from "../experts";
 import { CLIENTELES, type Clientele, EXPERTISES, type Expertise } from "../taxonomie";
 
 type Recherche = { q?: string; specialite?: string; clientele?: string; expertise?: string; ville?: string };
@@ -17,7 +17,6 @@ export const Route = createFileRoute("/")({
     expertise: texte(s.expertise),
     ville: texte(s.ville),
   }),
-  loader: () => listerExperts(),
   head: () => ({ meta: [{ title: "Annuaire des experts-comptables, Ciao Comptable" }] }),
   component: Annuaire,
 });
@@ -32,7 +31,7 @@ function compter(experts: Expert[], cle: (e: Expert) => string[]) {
 }
 
 function Annuaire() {
-  const experts = Route.useLoaderData();
+  const experts = getRouteApi("__root__").useLoaderData();
   const { q, specialite, clientele, expertise, ville } = Route.useSearch();
   const naviguer = useNavigate({ from: "/" });
   const filtrer = (r: Recherche) =>

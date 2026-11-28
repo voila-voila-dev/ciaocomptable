@@ -1,7 +1,11 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { listerExperts } from "../experts";
+import { Navigation } from "../nav";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
+  // Toute l'app (barre de navigation comprise) travaille sur la même liste d'experts.
+  loader: () => listerExperts(),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -16,6 +20,7 @@ export const Route = createRootRoute({
         <HeadContent />
       </head>
       <body>
+        <Navigation />
         <Outlet />
         <Scripts />
       </body>

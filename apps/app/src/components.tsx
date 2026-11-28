@@ -2,17 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { couverture, emoji, type Expert, roles, tailleCabinet, teinte } from "./experts";
 import { CLIENTELES, type Clientele } from "./taxonomie";
 
-export function Entete() {
-  return (
-    <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
-      <Link to="/" aria-label="Ciao Comptable, accueil">
-        <img src="/logo.svg" alt="Ciao Comptable" className="h-9 w-auto" />
-      </Link>
-      <span className="text-sm text-encre-douce">Loire-Atlantique</span>
-    </header>
-  );
-}
-
 export function Portrait({ expert, taille }: { expert: Expert; taille: "xs" | "s" | "l" }) {
   const dims = { xs: "size-10 text-sm", s: "size-16 text-xl", l: "size-32 text-4xl" }[taille];
   if (expert.photo)

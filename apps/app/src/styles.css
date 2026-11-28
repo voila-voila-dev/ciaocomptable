@@ -75,3 +75,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .tache, .apparait, .mot-entre, .surligneur, .flotte { animation: none; }
 }
+
+/* Navigation : liste qui tombe en cascade, aperçu qui se redessine. */
+.cascade { animation: cascade 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes cascade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fondu { animation: fondu 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes fondu { from { opacity: 0; transform: translateX(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Experts à la une : bordure dégradée qui tourne lentement. */
+@property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.bordure-une {
+  background: conic-gradient(from var(--angle), var(--color-framboise), var(--color-abricot), var(--color-citron), var(--color-pistache), var(--color-ciel), var(--color-lavande), var(--color-framboise));
+  animation: tourne 6s linear infinite;
+}
+@keyframes tourne { to { --angle: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cascade, .fondu, .bordure-une { animation: none; }
+}
