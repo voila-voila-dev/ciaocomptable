@@ -57,7 +57,7 @@ main { outline: none; }
 .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: -0.03em; }
 .marque em { font-family: var(--serif); font-weight: 400; font-size: 21px; color: var(--gris); }
 .marque img { transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
-.marque:hover img { transform: rotate(-12deg) scale(1.08); }
+.marque:hover img { transform: translateX(5px); }
 .nav nav { display: flex; align-items: center; gap: 4px; }
 .nav nav a, .nav nav a {
   font: 500 14px var(--sans);
