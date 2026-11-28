@@ -1,0 +1,129 @@
+/* Ciao comptable — gabarits Instagram & éléments de marque.
+   Les slides sont dessinées au format réel (1080 × 1350 px, 1080 × 1920 px pour stories/reels)
+   puis réduites dans un .cc-frame pour l'aperçu. */
+
+body { margin: 0; background: var(--creme); color: var(--encre); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+
+/* ---------- Plan de présentation (aperçus) ---------- */
+.cc-board { display: flex; flex-wrap: wrap; gap: 28px 24px; padding: 24px; align-items: flex-start; }
+.cc-item { display: flex; flex-direction: column; gap: 10px; }
+.cc-frame { position: relative; width: 360px; height: 450px; overflow: hidden; border-radius: 8px; flex: none; box-shadow: 0 0 0 1px var(--trait); }
+.cc-frame > .cc-slide { position: absolute; top: 0; left: 0; transform: scale(0.33333); transform-origin: 0 0; }
+.cc-frame.is-story { width: 270px; height: 480px; }
+.cc-frame.is-story > .cc-slide { transform: scale(0.25); }
+.cc-cap { width: 360px; font: 500 13px/18px var(--font-sans); color: var(--encre-douce); }
+.cc-cap b { color: var(--encre); font-weight: 700; }
+.cc-cap.is-story { width: 270px; }
+
+/* ---------- La slide ---------- */
+.cc-slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; display: flex; flex-direction: column; padding: var(--marge-slide); background: var(--creme); color: var(--encre); font-family: var(--font-sans); }
+.cc-slide.is-story { height: 1920px; padding-top: 200px; padding-bottom: 260px; }
+.cc-slide.f-pistache { background: var(--pistache); color: var(--sur-couleur); }
+.cc-slide.f-pistache-clair { background: var(--pistache-clair); }
+.cc-slide.f-framboise-clair { background: var(--framboise-clair); }
+.cc-slide.f-abricot-clair { background: var(--abricot-clair); }
+.cc-slide.f-citron-clair { background: var(--citron-clair); }
+.cc-slide.f-basilic { background: var(--basilic); color: var(--sur-basilic); }
+.cc-slide.f-photo { color: #FBF6EC; background: #2a2a2a; }
+.cc-slide > * { position: relative; z-index: 1; }
+.cc-slide > .cc-photo-bg { position: absolute; inset: 0; z-index: 0; }
+.cc-photo-bg svg, .cc-photo svg { display: block; width: 100%; height: 100%; }
+.cc-scrim { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(20, 32, 26, 0) 30%, rgba(20, 32, 26, 0.78) 78%); }
+
+/* En-tête et pied de slide : toujours présents sur les slides intérieures */
+.cc-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex: none; }
+.cc-top .cc-serie { font: 700 26px/1 var(--font-sans); letter-spacing: 0.02em; text-transform: uppercase; opacity: 0.85; }
+.cc-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; flex: none; padding-top: 32px; }
+.cc-dots { display: flex; gap: 12px; align-items: center; }
+.cc-dots i { display: block; width: 16px; height: 16px; border-radius: 999px; background: currentColor; opacity: 0.22; }
+.cc-dots i.on { width: 56px; opacity: 1; }
+.cc-handle { font: 600 26px/1 var(--font-sans); opacity: 0.8; }
+.cc-next { width: 96px; height: 96px; border-radius: 999px; display: grid; place-items: center; background: var(--encre); color: var(--creme); }
+.cc-next svg { width: 48px; height: 48px; }
+.f-basilic .cc-next, .f-photo .cc-next { background: var(--pistache); color: var(--sur-couleur); }
+
+/* ---------- Logo en CSS (s'adapte à la taille de police) ---------- */
+.cc-logo { display: inline-flex; align-items: center; gap: 0.32em; font-size: 30px; line-height: 1; white-space: nowrap; }
+.cc-logo .b { position: relative; font: 700 1.1em/1 var(--font-serif); letter-spacing: -0.01em; background: var(--pistache); color: var(--sur-couleur); padding: 0.16em 0.36em 0.24em; border-radius: 0.5em; }
+.cc-logo .b::after { content: ""; position: absolute; left: 0.32em; bottom: -0.32em; width: 0.5em; height: 0.4em; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.cc-logo .w { font: 800 0.9em/1 var(--font-sans); letter-spacing: -0.01em; }
+
+/* ---------- Éléments (tailles en em : même pièce à l'écran et en slide) ---------- */
+.cc-tag { display: inline-block; font: 800 1em/1.1 var(--font-sans); letter-spacing: -0.01em; padding: 0.42em 0.72em 0.48em; border-radius: 0.55em; color: var(--sur-couleur); background: var(--pistache); white-space: nowrap; }
+.cc-tag.serif { font: 600 1.25em/1.05 var(--font-serif); letter-spacing: -0.015em; padding: 0.3em 0.6em 0.36em; }
+.t-gauche { transform: rotate(var(--tilt-gauche)); }
+.t-droite { transform: rotate(var(--tilt-droite)); }
+.c-pistache { background: var(--pistache) !important; color: var(--sur-couleur) !important; }
+.c-framboise { background: var(--framboise) !important; color: var(--sur-couleur) !important; }
+.c-abricot { background: var(--abricot) !important; color: var(--sur-couleur) !important; }
+.c-citron { background: var(--citron) !important; color: var(--sur-couleur) !important; }
+.c-lavande { background: var(--lavande) !important; color: var(--sur-couleur) !important; }
+.c-ciel { background: var(--ciel) !important; color: var(--sur-couleur) !important; }
+.c-papier { background: var(--papier) !important; color: var(--encre) !important; }
+.c-basilic { background: var(--basilic) !important; color: var(--sur-basilic) !important; }
+
+.cc-num { display: inline-grid; place-items: center; min-width: 1.3em; height: 1.3em; padding: 0 0.12em; font: 700 1em/1 var(--font-serif); letter-spacing: -0.04em; border-radius: 0.16em; background: var(--pistache); color: var(--sur-couleur); }
+.cc-num.small { font-size: 120px; border-radius: 22px; }
+
+.cc-bulle { position: relative; display: inline-block; background: var(--papier); color: var(--encre); border-radius: var(--rayon-bulle); padding: 0.7em 0.9em 0.8em; box-shadow: var(--ombre-carte); }
+.cc-bulle::after { content: ""; position: absolute; left: 13%; bottom: -0.62em; width: 1.05em; height: 0.8em; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.cc-bulle.droite::after { left: auto; right: 13%; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+
+.cc-mark { background: var(--pistache); color: var(--sur-couleur); padding: 0 0.14em; border-radius: 0.14em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cc-mark.framboise { background: var(--framboise); }
+.cc-mark.citron { background: var(--citron); }
+
+/* ---------- Typo de slide ---------- */
+.s-giant { font: 700 300px/0.85 var(--font-serif); letter-spacing: -0.04em; }
+.s-cover { font: 600 112px/0.98 var(--font-serif); letter-spacing: -0.025em; margin: 0; }
+.s-title { font: 600 76px/1.02 var(--font-serif); letter-spacing: -0.02em; margin: 0; }
+.s-quote { font: 600 64px/1.08 var(--font-serif); letter-spacing: -0.015em; margin: 0; }
+.s-body { font: 500 40px/1.32 var(--font-sans); margin: 0; }
+.s-label { font: 800 36px/1.1 var(--font-sans); letter-spacing: -0.01em; }
+.s-mention { font: 500 26px/1.3 var(--font-sans); color: var(--encre-douce); }
+.f-basilic .s-mention, .f-photo .s-mention { color: inherit; opacity: 0.85; }
+.s-kicker { font: 800 26px/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ---------- Modules de slide intérieure ---------- */
+.cc-card { background: var(--papier); color: var(--encre); border-radius: var(--rayon-l); padding: var(--espace-8) 40px; box-shadow: var(--ombre-carte); }
+.cc-astuce { display: flex; gap: 28px; align-items: flex-start; background: var(--pistache-clair); border-radius: var(--rayon-l); padding: 36px 40px; }
+.cc-astuce .ic { flex: none; width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; background: var(--pistache); color: var(--sur-couleur); }
+.cc-astuce .ic svg { width: 42px; height: 42px; }
+.cc-row { display: flex; align-items: center; gap: 24px; background: var(--papier); color: var(--encre); border-radius: 28px; padding: 26px 32px; }
+.cc-row .ic { flex: none; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; }
+.cc-row .ic svg { width: 36px; height: 36px; }
+.cc-row .amt { margin-left: auto; font: 800 36px/1 var(--font-sans); white-space: nowrap; }
+.cc-check { flex: none; width: 60px; height: 60px; border-radius: 16px; border: 4px solid var(--encre); display: grid; place-items: center; }
+.cc-check.on { background: var(--pistache); border-color: var(--pistache); color: var(--sur-couleur); }
+.cc-check svg { width: 40px; height: 40px; }
+.cc-chip { display: inline-block; font: 700 24px/1 var(--font-sans); padding: 10px 16px; border-radius: 999px; background: var(--creme); color: var(--encre); white-space: nowrap; }
+
+.cc-table { display: grid; grid-template-columns: 250px 1fr 1fr; gap: 14px; font: 500 30px/1.25 var(--font-sans); }
+.cc-table .h { font: 800 34px/1 var(--font-sans); padding: 20px; border-radius: 22px; text-align: center; }
+.cc-table .k { font: 800 26px/1.2 var(--font-sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--encre-douce); align-self: center; }
+.cc-table .v { background: var(--papier); border-radius: 22px; padding: 26px 26px; display: flex; gap: 14px; align-items: center; }
+.cc-yes, .cc-no { flex: none; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; font: 800 28px/1 var(--font-sans); }
+.cc-yes { background: var(--pistache); color: var(--sur-couleur); }
+.cc-no { background: var(--framboise-clair); color: var(--encre); border: 3px solid var(--framboise); }
+
+.cc-photo { position: relative; overflow: hidden; border-radius: var(--rayon-l); }
+.cc-photo.rond { border-radius: 999px; }
+.cc-photo-label { position: absolute; top: 20px; right: 20px; z-index: 2; font: 800 20px/1 var(--font-sans); letter-spacing: 0.08em; padding: 8px 12px; border-radius: 10px; background: rgba(251, 246, 236, 0.9); color: #1A2620; }
+
+/* Grille de profil */
+.cc-profile { width: 560px; background: var(--creme); padding: 24px; font-family: var(--font-sans); }
+.cc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.cc-grid .cell { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; }
+.cc-grid .cell > .cc-slide { position: absolute; top: 0; left: 0; transform: scale(0.15617); transform-origin: 0 0; }
+.cc-hl { display: flex; gap: 18px; margin: 18px 0 20px; }
+.cc-hl div { display: flex; flex-direction: column; align-items: center; gap: 6px; font: 600 12px/1 var(--font-sans); }
+.cc-hl span { width: 62px; height: 62px; border-radius: 999px; display: grid; place-items: center; border: 2px solid var(--trait); }
+.cc-hl span i { width: 52px; height: 52px; border-radius: 999px; display: grid; place-items: center; color: var(--sur-couleur); }
+.cc-hl svg { width: 24px; height: 24px; }
+
+/* Le repère de zone visible ne s'affiche pas dans la grille */
+.cc-grid .cc-zone { display: none; }
+
+/* Focus clavier (supports web) */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
