@@ -1,0 +1,122 @@
+/*
+ * Tchao Comptable : tokens du design system.
+ * Extraits de site/public/style.css. Les noms courts (--noir, --citron…) sont ceux du site,
+ * les alias sémantiques (--fond, --accent…) servent pour tout nouveau support.
+ *
+ * Polices (Google Fonts) :
+ * https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap
+ */
+
+:root {
+  /* ---------- Couleurs de base (identiques au site) ---------- */
+  --noir: #0b0b0c;     /* fond de page */
+  --noir-2: #141416;   /* fond de carte */
+  --noir-3: #1d1d20;   /* fond appuyé : survol, badge, code, piste */
+  --ligne: #2a2a2e;    /* bordures et séparateurs */
+  --blanc: #f4f1ea;    /* texte principal, blanc cassé chaud */
+  --gris: #8d8a84;     /* texte secondaire, serif des titres */
+  --citron: #c6ff3d;   /* accent unique : action, état actif, chiffre clé */
+  --rose: #ff6b9a;     /* accent second : ce qui vacille, 2e voix */
+  --papier: #f6f1e4;   /* le ticket / la lettre de mission */
+
+  /* ---------- Couleurs secondaires (en dur dans le site) ---------- */
+  --texte-prose: #d6d2c9;    /* corps des pages de lecture */
+  --texte-transcription: #cfcbc2;
+  --encre: #232220;          /* texte sur papier */
+  --encre-douce: #8a857a;    /* mentions sur papier (décoratif, 3,3:1) */
+  --pointille: #c9c2b2;      /* tirets et pointillés du ticket */
+  --meta-clair: #77736b;     /* méta sur fond blanc */
+  --olive: #3a4a10;          /* texte secondaire sur fond citron */
+
+  /* ---------- Alias sémantiques ---------- */
+  --fond: var(--noir);
+  --surface: var(--noir-2);
+  --surface-appuyee: var(--noir-3);
+  --bordure: var(--ligne);
+  --texte: var(--blanc);
+  --texte-doux: var(--gris);
+  --accent: var(--citron);
+  --sur-accent: var(--noir);
+  --alerte: var(--rose);
+  --halo-accent: rgba(198, 255, 61, 0.08);
+  --verre: rgba(29, 29, 32, 0.85);
+  --verre-nav: rgba(11, 11, 12, 0.8);
+
+  /* ---------- Typographie ---------- */
+  --sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Instrument Serif", ui-serif, Georgia, serif;   /* toujours en italique */
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --t-hero: clamp(52px, min(8vw, 12.5svh), 148px);
+  --t-chiffre: clamp(64px, 9vw, 140px);
+  --t-h1: clamp(56px, 8vw, 112px);
+  --t-h2: clamp(40px, min(7vw, 11svh), 112px);
+  --t-pitch: clamp(22px, min(2.6vw, 4.2svh), 38px);
+  --t-titre-carte: 30px;
+  --t-titre-prose: 30px;
+  --t-citation: 26px;
+  --t-sous-titre: 21px;
+  --t-chapeau: clamp(17px, 1.5vw, 21px);
+  --t-prose: 18px;
+  --t-corps: 17px;
+  --t-petit: 14px;
+  --t-meta: 12px;   /* mono, capitales */
+  --t-badge: 11px;  /* mono, capitales */
+
+  --interligne-titre: 0.95;
+  --interligne-corps: 1.55;
+  --interligne-prose: 1.7;
+  --approche-titre: -0.045em;
+  --approche-chiffre: -0.06em;
+  --approche-capitales: 0.08em;
+
+  /* ---------- Espacement ---------- */
+  --marge: clamp(20px, 5vw, 72px);   /* gouttière latérale de page */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;   /* écart entre cartes */
+  --e-5: 20px;
+  --e-6: 24px;
+  --e-7: 28px;   /* padding de carte */
+  --e-8: 32px;
+  --e-10: 40px;
+  --e-12: 48px;
+  --e-14: 56px;
+  --e-16: 64px;
+  --e-18: 72px;  /* titre → grille */
+  --e-20: 80px;
+
+  /* ---------- Rayons ---------- */
+  --r-pilule: 999px;  /* boutons, badges, onglets, nav */
+  --r-carte: 20px;
+  --r-ligne: 12px;
+  --r-lien: 10px;
+  --r-petit: 6px;
+  --r-focus: 4px;
+
+  /* ---------- Ombres et effets ---------- */
+  --ombre-ticket: 0 50px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --lueur-accent: 0 10px 40px -10px var(--citron);
+  --flou-verre: blur(16px);
+  --grain-opacite: 0.05;
+
+  /* ---------- Mouvement ---------- */
+  --ease-sortie: cubic-bezier(0.2, 0.8, 0.2, 1);   /* apparitions */
+  --ease-ressort: cubic-bezier(0.3, 1.6, 0.5, 1);  /* micro-rebond (logo) */
+  --d-pression: 0.15s;
+  --d-survol: 0.2s;
+  --d-carte: 0.25s;
+  --d-ligne: 0.45s;
+  --d-entree: 0.9s;
+  --d-impression: 1.4s;
+
+  /* ---------- Mise en page ---------- */
+  --largeur-page: 1100px;
+  --largeur-carnet: 1200px;
+  --mesure-prose: 72ch;
+  --mesure-chapeau: 36ch;
+  --point-rupture: 900px;  /* en dessous : une colonne */
+
+  color-scheme: dark;
+}

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system · Tchao Comptable</title>
+  <link rel="icon" href="../site/public/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Le vrai CSS du site : les composants ci-dessous sont ceux du site, pas des copies. -->
+  <link rel="stylesheet" href="../site/public/style.css">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    .planche { max-width: 1200px; margin: 0 auto; padding: 72px var(--marge) 120px; }
+    .bloc { padding: 72px 0; border-top: 1px solid var(--noir-3); }
+    .bloc > h2 { font-size: clamp(36px, 5vw, 64px); margin-bottom: 40px; }
+    .etiquette { display: block; margin-top: 10px; font: 400 12px/1.5 var(--mono); color: var(--gris); }
+    .etiquette b { color: var(--blanc); font-weight: 500; }
+
+    .nuancier { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+    .pastille { border-radius: 20px; border: 1px solid var(--ligne); overflow: hidden; background: var(--noir-2); }
+    .pastille div { height: 110px; display: flex; align-items: flex-end; padding: 12px; font: 600 15px var(--sans); }
+    .pastille p { margin: 0; padding: 12px 14px 14px; font: 400 12px/1.5 var(--mono); color: var(--gris); }
+    .pastille p b { display: block; color: var(--blanc); font: 600 14px var(--sans); margin-bottom: 2px; }
+
+    .echelle { display: grid; gap: 28px; }
+    .echelle > div { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: baseline; }
+    .echelle .etiquette { margin: 0; }
+    .t-hero-demo { font-size: clamp(44px, 7vw, 112px); }
+
+    .rangee { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .demo { margin-top: 32px; }
+    .demo:first-of-type { margin-top: 0; }
+    .demo > .etiquette { margin: 0 0 14px; }
+
+    .espaces { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+    .espaces div { background: var(--citron); border-radius: 2px; }
+    .rayons { display: flex; flex-wrap: wrap; gap: 16px; }
+    .rayons div { width: 96px; height: 72px; border: 1px solid var(--ligne); background: var(--noir-2); }
+
+    .double { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .ticket { animation: none; }
+    .ticket [style*="--k"] { animation: none; }
+
+    @media (max-width: 900px) {
+      .echelle > div, .double { grid-template-columns: 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+<main class="planche">
+
+  <header>
+    <a class="marque" href="https://tchao-comptable.voila.dev">
+      <img src="../site/public/logo.svg" alt="" width="40" height="40">
+      <span>tchao <em>comptable</em></span>
+    </a>
+    <p class="surtitre" style="margin-top:56px"><span class="pastille-live"></span>Design system · v1 · novembre 2026</p>
+    <h1 class="t-hero-demo">Noir, citron,<br><span class="serif" style="color:var(--citron)">et un peu de mauvaise foi.</span></h1>
+    <p class="chapeau">Les couleurs, la typo et les composants du site, au même endroit. Tout ce qui est affiché ici utilise le vrai CSS du site.</p>
+  </header>
+
+  <!-- ---------- Couleurs ---------- -->
+  <section class="bloc" style="margin-top:72px">
+    <p class="surtitre">01 · Couleurs</p>
+    <h2>Une seule couleur vive.<br><span class="serif">Et on s'y tient.</span></h2>
+    <div class="nuancier">
+      <div class="pastille"><div style="background:#0b0b0c;color:var(--blanc)">Aa</div><p><b>Noir</b>--noir · #0B0B0C<br>Fond de page</p></div>
+      <div class="pastille"><div style="background:#141416;color:var(--blanc)">Aa</div><p><b>Noir 2</b>--noir-2 · #141416<br>Carte</p></div>
+      <div class="pastille"><div style="background:#1d1d20;color:var(--blanc)">Aa</div><p><b>Noir 3</b>--noir-3 · #1D1D20<br>Survol, badge</p></div>
+      <div class="pastille"><div style="background:#2a2a2e;color:var(--blanc)">Aa</div><p><b>Ligne</b>--ligne · #2A2A2E<br>Bordures</p></div>
+      <div class="pastille"><div style="background:#f4f1ea;color:var(--noir)">Aa</div><p><b>Blanc</b>--blanc · #F4F1EA<br>Texte · 17,4:1</p></div>
+      <div class="pastille"><div style="background:#8d8a84;color:var(--noir)">Aa</div><p><b>Gris</b>--gris · #8D8A84<br>Texte doux · 5,7:1</p></div>
+      <div class="pastille"><div style="background:#c6ff3d;color:var(--noir)">Aa</div><p><b>Citron</b>--citron · #C6FF3D<br>Accent · 16,7:1</p></div>
+      <div class="pastille"><div style="background:#ff6b9a;color:var(--noir)">Aa</div><p><b>Rose</b>--rose · #FF6B9A<br>Ça vacille · 7,3:1</p></div>
+      <div class="pastille"><div style="background:#f6f1e4;color:#232220;font-family:var(--mono)">Aa</div><p><b>Papier</b>--papier · #F6F1E4<br>Encre #232220</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- Typo ---------- -->
+  <section class="bloc">
+    <p class="surtitre">02 · Typographie</p>
+    <h2>Gros et gras.<br><span class="serif">Puis la chute en italique.</span></h2>
+    <div class="echelle">
+      <div><span class="etiquette"><b>Chiffre</b><br>Inter Tight 900 · 64–140px</span><span style="font-size:clamp(64px,9vw,140px);font-weight:900;letter-spacing:-0.06em;line-height:1;color:var(--citron)">3 000</span></div>
+      <div><span class="etiquette"><b>Titre h2</b><br>Inter Tight 800 · 40–112px</span><h2 style="font-size:clamp(36px,5vw,72px)">Tout le monde paie. <span class="serif">Personne ne sait.</span></h2></div>
+      <div><span class="etiquette"><b>Titre de carte</b><br>Inter Tight 800 · 30px</span><b style="font-size:30px;letter-spacing:-0.03em">Interviews</b></div>
+      <div><span class="etiquette"><b>Citation</b><br>Instrument Serif italique · 26px</span><span class="serif" style="font-size:26px;line-height:1.15">« Je paie, mais je ne sais pas pour quoi. »</span></div>
+      <div><span class="etiquette"><b>Chapeau</b><br>Inter Tight 400 · 17–21px</span><p class="chapeau" style="margin:0">On enquête sur la dépense que tout le monde paie et que personne ne comprend.</p></div>
+      <div><span class="etiquette"><b>Corps</b><br>Inter Tight 400 · 17px / 1,55</span><p style="margin:0;max-width:60ch">Beaucoup d'indépendants et de petites entreprises paient leur expert-comptable environ 250 € par mois, et ont l'impression qu'il ne fait pas grand-chose.</p></div>
+      <div><span class="etiquette"><b>Surtitre</b><br>JetBrains Mono 500 · 12px</span><p class="surtitre" style="margin:0">Mis à jour à chaque push · il y a 3 min</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- Espaces ---------- -->
+  <section class="bloc">
+    <p class="surtitre">03 · Espaces et rayons</p>
+    <h2>De l'air.<br><span class="serif">Beaucoup d'air.</span></h2>
+    <div class="espaces">
+      <div style="width:4px;height:4px"></div><div style="width:8px;height:8px"></div><div style="width:12px;height:12px"></div><div style="width:16px;height:16px"></div><div style="width:24px;height:24px"></div><div style="width:28px;height:28px"></div><div style="width:32px;height:32px"></div><div style="width:40px;height:40px"></div><div style="width:48px;height:48px"></div><div style="width:64px;height:64px"></div><div style="width:72px;height:72px"></div>
+    </div>
+    <span class="etiquette">4 · 8 · 12 · 16 · 24 · 28 · 32 · 40 · 48 · 64 · 72 — gouttière : clamp(20px, 5vw, 72px)</span>
+    <div class="rayons" style="margin-top:40px">
+      <div style="border-radius:999px"></div><div style="border-radius:20px"></div><div style="border-radius:12px"></div><div style="border-radius:6px"></div>
+    </div>
+    <span class="etiquette">999px pilule · 20px carte · 12px ligne · 6px code et barre</span>
+  </section>
+
+  <!-- ---------- Composants ---------- -->
+  <section class="bloc">
+    <p class="surtitre">04 · Composants</p>
+    <h2>Les pièces du site.<br><span class="serif">Prêtes à réutiliser.</span></h2>
+
+    <div class="demo">
+      <span class="etiquette">.bouton.primaire · .bouton · .onglets</span>
+      <div class="rangee">
+        <a class="bouton primaire" href="#">Écouter les interviews</a>
+        <a class="bouton" href="#">LinkedIn ↗</a>
+        <div class="onglets" style="margin:0"><button class="actif">Transcription</button><button>Synthèse</button></div>
+      </div>
+    </div>
+
+    <div class="demo">
+      <span class="etiquette">.itw-badges · .hyp header i · .barre</span>
+      <div class="rangee">
+        <span class="itw-badges"><i>Audio</i><i>Transcription</i><i>Synthèse</i></span>
+        <div class="barre" style="width:200px;margin:0"><i style="--p:.4"></i></div>
+      </div>
+    </div>
+
+    <div class="demo">
+      <span class="etiquette">.trois</span>
+      <div class="trois" style="margin-top:0">
+        <div><span class="num">01</span><p>On ne sait pas ce que fait le comptable.</p></div>
+        <div><span class="num">02</span><p>On a peur de s'en passer.</p></div>
+        <div><span class="num">03</span><p>On n'arrive pas à juger si le prix est juste.</p></div>
+      </div>
+    </div>
+
+    <div class="demo">
+      <span class="etiquette">.grille-chiffres</span>
+      <div class="grille-chiffres">
+        <a href="#"><b>8</b><span>interviews</span></a>
+        <a href="#"><b>142</b><span>minutes d'écoute</span></a>
+        <a href="#"><b>6</b><span>hypothèses sur la table</span></a>
+        <a href="#"><b>12</b><span>commits</span></a>
+      </div>
+    </div>
+
+    <div class="demo">
+      <span class="etiquette">.citations (exemples fictifs)</span>
+      <div class="citations" style="margin-top:0">
+        <a href="#"><q>Je paie, mais je ne sais pas pour quoi.</q><span>Freelance · SASU</span></a>
+        <a href="#"><q>J'ai peur d'oublier une déclaration.</q><span>Gérante · SARL</span></a>
+        <a href="#"><q>Le bilan, je ne l'ouvre jamais.</q><span>E-commerce · SAS</span></a>
+      </div>
+    </div>
+
+    <div class="demo">
+      <span class="etiquette">.hyp · .hyp.confirme · .hyp.faiblit</span>
+      <div class="grille-hyp" style="margin-top:0">
+        <article class="hyp"><header><span>H1</span><i>À tester</i></header><p>Les indépendants ne savent pas ce que fait concrètement leur comptable.</p></article>
+        <article class="hyp confirme"><header><span>H3</span><i>Ça se confirme</i></header><p>C'est la peur qui les retient de s'en passer.</p></article>
+        <article class="hyp faiblit"><header><span>H6</span><i>Ça vacille</i></header><p>Les comptables trouvent ces petits clients peu rentables.</p></article>
+      </div>
+    </div>
+
+    <div class="demo">
+      <span class="etiquette">.frise · li.fait · li.encours</span>
+      <ol class="frise" style="margin-top:24px">
+        <li class="fait"><span class="quand">Samedi matin</span><b>Cadrer</b><p>Le problème, les hypothèses.</p></li>
+        <li class="encours"><span class="quand">Samedi</span><b>Écouter</b><p>3 / 8 interviews.</p><div class="barre"><i style="--p:.375"></i></div></li>
+        <li><span class="quand">Samedi soir</span><b>Trier</b><p>Ce qui revient.</p></li>
+        <li><span class="quand">Dimanche</span><b>Pitcher</b><p>Un problème prouvé.</p></li>
+      </ol>
+    </div>
+
+    <div class="demo">
+      <span class="etiquette">.lecteur</span>
+      <div class="lecteur" style="position:static;margin:0">
+        <button class="lire" aria-label="Lire"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+        <div class="piste"><input type="range" value="30" style="--p:.3" aria-label="Position"><div class="temps"><span>4:12</span><span>14:03</span></div></div>
+        <button class="vitesse">1×</button>
+      </div>
+    </div>
+
+    <div class="demo">
+      <span class="etiquette">.liste-itw</span>
+      <ul class="liste-itw">
+        <li><a href="#"><span class="itw-num">01</span><span class="itw-corps"><b>Freelance en SASU depuis 3 ans</b><small>28 novembre · 17 min</small></span><span class="itw-badges"><i>Audio</i><i>Synthèse</i></span><span class="fleche">→</span></a></li>
+        <li><a href="#"><span class="itw-num">02</span><span class="itw-corps"><b>Gérante d'une petite SARL</b><small>28 novembre · 21 min</small></span><span class="itw-badges"><i>Audio</i></span><span class="fleche">→</span></a></li>
+      </ul>
+    </div>
+
+    <div class="demo">
+      <span class="etiquette">.cartes-fin</span>
+      <div class="cartes-fin" style="margin-top:0">
+        <a href="#"><b>Interviews</b><span>Les audios, les transcriptions, les synthèses.</span><i>→</i></a>
+        <a href="#"><b>Carnet</b><span>Notes, analyses, méthode.</span><i>→</i></a>
+        <a href="#"><b>Journal</b><span>Chaque avancée, commit par commit.</span><i>→</i></a>
+      </div>
+    </div>
+
+    <div class="demo double">
+      <div>
+        <span class="etiquette" style="margin-bottom:14px">.ticket</span>
+        <div class="ticket-scene" style="justify-content:flex-start">
+          <div class="ticket">
+            <p class="t-titre">Lettre de mission</p>
+            <p class="t-sous">Honoraires annuels · votre TPE</p>
+            <hr>
+            <p class="t-ligne" style="--k:0"><span>Tenue comptable</span><b>1 320 €</b></p>
+            <p class="t-ligne" style="--k:1"><span>Déclarations de TVA</span><b>420 €</b></p>
+            <p class="t-ligne" style="--k:2"><span>Bilan et liasse fiscale</span><b>960 €</b></p>
+            <p class="t-ligne" style="--k:3"><span>Conseil</span><b>inclus ?</b></p>
+            <hr>
+            <p class="t-ligne t-total" style="--k:4"><span>Total HT</span><b>3 000 €</b></p>
+            <p class="t-pied" style="--k:5">Le détail ? Personne ne le lit.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="etiquette" style="margin-bottom:14px">.phrase-pitch · .trou · .prose blockquote</span>
+        <blockquote class="phrase-pitch" style="margin:0">« On a parlé à <b>8</b> <u>indépendants</u>. <span class="trou">▮▮</span> sur 8 paient environ <span class="trou">▮▮▮ €</span> sans savoir ce que fait leur comptable. »</blockquote>
+        <div class="prose" style="margin-top:32px">
+          <blockquote><p>Ce que la personne a fait est fiable. Ce qu'elle dit qu'elle ferait l'est beaucoup moins.</p></blockquote>
+          <p>Un lien dans la prose : <a href="#">la grille d'analyse</a>, et du <code>code</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pied">
+    <span>Source : site/public/style.css · tokens dans design-system/tokens.css</span>
+    <a href="https://github.com/voila-voila-dev/tchao-comptable">GitHub ↗</a>
+  </footer>
+</main>
+</body>
+</html>
