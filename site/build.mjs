@@ -32,7 +32,6 @@ const SECTIONS = [
     id: "methode",
     titre: "Méthode",
     fichiers: [
-      "interviews/guide-entretien.md",
       ...lister("methodes", (f) => f.endsWith(".md")).map((f) => `methodes/${f}`),
       ...lister("prompts", (f) => f.endsWith(".md")).map((f) => `prompts/${f}`),
     ].filter(existe),
@@ -40,7 +39,8 @@ const SECTIONS = [
 ];
 
 const slug = (chemin) => chemin.replace(/\.md$/, "");
-const routeDoc = (chemin) => `/carnet/${slug(chemin)}`;
+const GUIDE = "interviews/guide-entretien.md";
+const routeDoc = (chemin) => (chemin === GUIDE ? "/guide" : `/carnet/${slug(chemin)}`);
 
 function titreDe(md, chemin) {
   const h1 = md.match(/^#\s+(.+)$/m);
@@ -80,6 +80,22 @@ const docs = SECTIONS.flatMap((s) =>
     };
   }),
 );
+
+// ---------- Guide d'interview : découpé par section « ## » ----------
+
+function guide() {
+  if (!existe(GUIDE)) return null;
+  const md = lire(GUIDE).replace(/^#\s+.+\n/, "");
+  const [intro, ...blocs] = md.split(/^## /m);
+  return {
+    intro: rendreMarkdown(intro, GUIDE),
+    modifie: modifieLe(GUIDE),
+    sections: blocs.map((b) => {
+      const [titre, ...reste] = b.split("\n");
+      return { titre: titre.trim(), html: rendreMarkdown(reste.join("\n"), GUIDE) };
+    }),
+  };
+}
 
 // ---------- Hypothèses (tableau de analyses/hypotheses.md) ----------
 
@@ -204,6 +220,7 @@ const contenu = {
   docs,
   sections: SECTIONS.map(({ id, titre }) => ({ id, titre })),
   hypotheses: hypotheses(),
+  guide: guide(),
   interviews,
   journal: journal(),
   signauxVides: !existe("analyses/signaux-faibles.md") || /Aucune interview analysée/.test(lire("analyses/signaux-faibles.md")),
@@ -213,6 +230,10 @@ rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 cpSync(join(SITE, "public"), DIST, { recursive: true });
 writeFileSync(join(DIST, "content.json"), JSON.stringify(contenu));
+// Version des fichiers dans index.html, pour que les navigateurs ne gardent pas une ancienne version en cache.
+const version = hash(join(DIST, "app.js")) + hash(join(DIST, "style.css")).slice(0, 4);
+const index = join(DIST, "index.html");
+writeFileSync(index, readFileSync(index, "utf8").replace(/\/(app\.js|style\.css)"/g, `/$1?v=${version}"`));
 writeFileSync(join(SITE, ".uploads.json"), JSON.stringify(uploads, null, 2));
 
 console.log(

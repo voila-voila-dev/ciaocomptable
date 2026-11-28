@@ -418,3 +418,42 @@ body:not([data-page="accueil"]) .nav { background: rgba(11, 11, 12, 0.8); backdr
 .mentor h2 .serif { display: block; }
 .mentor-bio { margin: 24px 0 32px; font-size: clamp(18px, 1.6vw, 22px); color: var(--gris); }
 @media (max-width: 900px) { .mentor { flex-direction: column; align-items: flex-start; } }
+
+/* Guide d'interview */
+.guide .entete h1 { font-size: clamp(56px, 9vw, 128px); }
+.guide .entete h1 .serif { color: var(--citron); }
+.objectif { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 40px 0 0; padding: 22px 26px; border-radius: 20px; background: var(--citron); color: var(--noir); }
+.objectif span { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.objectif b { font-size: clamp(22px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.avant { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.avant > div, .sous > div { padding: 24px 26px; border: 1px solid var(--ligne); border-radius: 20px; background: var(--noir-2); }
+.avant h3, .sous h3 { margin: 0 0 8px; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--gris); }
+.avant .prose, .sous .prose { font-size: 16px; line-height: 1.55; }
+.avant .prose ul, .sous .prose ul { margin: 0; }
+.etape { padding: 72px 0 8px; border-top: 1px solid var(--noir-3); margin-top: 48px; }
+.etape > header { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.etape-num { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--blanc); color: var(--noir); font: 800 22px var(--sans); }
+.etape h2 { font-size: clamp(34px, 4.6vw, 60px); letter-spacing: -0.04em; }
+.etape-intro { color: var(--gris); font-size: 19px; margin: 0 0 32px; max-width: 60ch; }
+.etape-note { color: var(--gris); font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.35; max-width: 50ch; margin: 28px 0 0; }
+.etape-note strong { color: var(--blanc); font-weight: 400; }
+.champs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 32px; }
+.champs div { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ligne); font-size: 18px; font-weight: 500; }
+.q-florian { display: grid; gap: 14px; }
+.q-florian article { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 28px 30px; border-radius: 24px; background: var(--noir-2); border: 1px solid var(--ligne); transition: border-color 0.2s; }
+.q-florian article:hover { border-color: var(--citron); }
+.q-florian span { font: 500 15px/2 var(--mono); color: var(--citron); }
+.q-florian p { margin: 0; font-size: clamp(20px, 2vw, 26px); line-height: 1.35; letter-spacing: -0.015em; color: #d6d2c9; }
+.q-florian strong { color: var(--blanc); font-weight: 700; }
+.signature { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; color: var(--gris); font-size: 15px; }
+.signature img { border-radius: 50%; box-shadow: 0 0 0 2px var(--citron); }
+.q-rebond { counter-reset: q; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.q-rebond li { counter-increment: q; display: grid; grid-template-columns: 36px 1fr; padding: 18px 0; border-bottom: 1px solid var(--ligne); font-size: 18px; line-height: 1.45; }
+.q-rebond li::before { content: counter(q, decimal-leading-zero); font: 500 13px/2 var(--mono); color: var(--gris); }
+.sous { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+.puces { display: flex; flex-wrap: wrap; gap: 10px; }
+.puces span { padding: 12px 20px; border-radius: 999px; border: 1px solid var(--ligne); font-size: 18px; font-family: var(--serif); font-style: italic; }
+@media (max-width: 900px) {
+  .avant, .sous, .q-rebond, .champs { grid-template-columns: 1fr; }
+  .q-florian article { grid-template-columns: 1fr; padding: 22px; }
+}

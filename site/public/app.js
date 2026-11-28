@@ -177,7 +177,7 @@ function listeInterviews() {
       <p class="surtitre">${interviews.length} interview${interviews.length > 1 ? "s" : ""} · ${minutes} min</p>
       <h1>Interviews</h1>
       <p class="chapeau">Les vraies voix, sans filtre. Clique sur une phrase pour l'écouter.</p>
-      <a class="lien-guide" href="/carnet/interviews/guide-entretien" data-lien>Les questions qu'on pose →</a>
+      <a class="lien-guide" href="/guide" data-lien>Les questions qu'on pose →</a>
     </header>
     ${
       interviews.length
@@ -281,6 +281,73 @@ function detailInterview(id) {
   );
 }
 
+// ---------- Guide d'interview ----------
+
+function fragment(html) {
+  const t = document.createElement("template");
+  t.innerHTML = html;
+  return t.content;
+}
+const enfants = (f, tag) => [...f.children].filter((e) => e.tagName === tag);
+const items = (f) => [...f.children].filter((e) => e.tagName === "OL" || e.tagName === "UL").flatMap((l) => [...l.children].map((li) => li.innerHTML));
+
+function sousParties(html) {
+  // Coupe une section à chaque « ### » : [partie principale, ...{titre, html}]
+  const [tete, ...reste] = html.split(/<h3[^>]*>/);
+  return [tete, ...reste.map((r) => { const [t, h] = r.split("</h3>"); return { titre: t, html: h }; })];
+}
+
+function pageGuide() {
+  const g = data.guide;
+  if (!g) return introuvable();
+  const objectif = fragment(g.intro).querySelector("strong")?.textContent.replace(/^Objectif\s*:\s*/i, "").replace(/\.$/, "");
+  const numerotees = g.sections.filter((s) => /^\d+\./.test(s.titre));
+  const avant = g.sections.filter((s) => /^avant/i.test(s.titre));
+  const relances = g.sections.find((s) => /relance/i.test(s.titre));
+
+  const etape = (s) => {
+    const [num, ...mots] = s.titre.split(/\.\s*/);
+    const titre = mots.join(". ");
+    const [tete, ...subs] = sousParties(s.html);
+    const f = fragment(tete);
+    let corps;
+    if (/florian/i.test(titre)) {
+      const ps = enfants(f, "P");
+      corps = `
+        ${ps[0] ? `<p class="etape-intro">${ps[0].innerHTML}</p>` : ""}
+        <div class="q-florian">${items(f).map((q, k) => `<article><span>0${k + 1}</span><p>${q}</p></article>`).join("")}</div>
+        <p class="signature"><img src="/florian.jpg" alt="" width="36" height="36">Les questions de Florian Hervéou</p>
+        ${ps.slice(1).map((p) => `<p class="etape-note">${p.innerHTML}</p>`).join("")}`;
+    } else if (/profil/i.test(titre)) {
+      const ps = enfants(f, "P");
+      corps = `
+        ${ps[0] ? `<p class="etape-intro">${ps[0].innerHTML}</p>` : ""}
+        <div class="champs">${items(f).map((c) => `<div><span>${c}</span><i></i></div>`).join("")}</div>
+        ${ps.slice(1).map((p) => `<p class="etape-note">${p.innerHTML}</p>`).join("")}`;
+    } else {
+      const ps = enfants(f, "P");
+      corps = `
+        ${ps[0] ? `<p class="etape-intro">${ps[0].innerHTML}</p>` : ""}
+        <ol class="q-rebond">${items(f).map((q) => `<li>${q}</li>`).join("")}</ol>
+        ${subs.length ? `<div class="sous">${subs.map((x) => `<div><h3>${x.titre}</h3><div class="prose">${x.html}</div></div>`).join("")}</div>` : ""}`;
+    }
+    return `<section class="etape"><header><span class="etape-num">${num}</span><h2>${titre}</h2></header>${corps}</section>`;
+  };
+
+  app.innerHTML = `
+  <section class="page guide">
+    <header class="entete">
+      <p class="surtitre">Guide d'interview · 15 à 20 min</p>
+      <h1>Écouter.<br><span class="serif">Pas vendre.</span></h1>
+      ${objectif ? `<p class="objectif"><span>Objectif</span><b>${esc(objectif)}</b></p>` : ""}
+    </header>
+    ${avant.length ? `<div class="avant">${avant.map((s) => `<div><h3>${esc(s.titre)}</h3><div class="prose">${s.html}</div></div>`).join("")}</div>` : ""}
+    ${numerotees.map(etape).join("")}
+    ${relances ? `<section class="etape relances"><header><span class="etape-num">↻</span><h2>${esc(relances.titre)}</h2></header><div class="puces">${items(fragment(relances.html)).map((r) => `<span>${r}</span>`).join("")}</div></section>` : ""}
+    <a class="source" href="https://github.com/voila-voila-dev/tchao-comptable/blob/main/interviews/guide-entretien.md">Modifier le guide sur GitHub ↗</a>
+  </section>`;
+}
+
 // ---------- Carnet ----------
 
 function carnet(route) {
@@ -340,10 +407,11 @@ function rendre() {
   if (p === "/") accueil();
   else if (p === "/interviews") listeInterviews();
   else if (p.startsWith("/interviews/")) detailInterview(p.slice(12));
+  else if (p === "/guide" || p === "/carnet/interviews/guide-entretien") pageGuide();
   else if (p.startsWith("/carnet")) carnet(p);
   else if (p === "/journal") journal();
   else introuvable();
-  document.querySelectorAll(".nav nav a").forEach((a) => a.classList.toggle("actif", p.startsWith(a.getAttribute("href")) && !(a.getAttribute("href") === "/carnet" && p.includes("guide-entretien"))));
+  document.querySelectorAll(".nav nav a").forEach((a) => a.classList.toggle("actif", p.startsWith(a.getAttribute("href"))));
   if (!location.hash) window.scrollTo(0, 0);
 }
 

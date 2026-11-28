@@ -2,6 +2,8 @@
 
 But : comprendre comment les gens vivent leur compta aujourd'hui. On ne présente pas d'idée de solution. Les règles suivies (Mom Test, Jobs To Be Done…) sont expliquées dans [`methodes/recherche-utilisateur.md`](../methodes/recherche-utilisateur.md).
 
+**Objectif : 5 interviews par personne avant midi.** 15 à 20 minutes chacune.
+
 ## Avant l'interview
 
 - Écrire les 3 choses qu'on veut apprendre avec cette personne.
@@ -16,13 +18,14 @@ But : comprendre comment les gens vivent leur compta aujourd'hui. On ne présent
 
 À noter au début, en une minute :
 
+- Nom, prénom
 - Âge
 - Profession
 - Taille de l'entreprise
 - Secteur de l'entreprise
 - Statut (micro, SASU, SARL, SCI…) et depuis quand
 
-Le nom et le prénom restent dans nos notes : ils ne vont pas dans la synthèse.
+Le nom et le prénom ne vont pas dans la synthèse.
 
 ## 2. Les 4 questions de Florian
 
