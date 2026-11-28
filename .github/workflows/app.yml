@@ -29,4 +29,6 @@ jobs:
           cache: npm
           cache-dependency-path: apps/app/package-lock.json
       - run: npm ci
+      # Applique les nouvelles migrations D1 (apps/app/migrations) avant de déployer le code.
+      - run: npm run db:migrate
       - run: npm run deploy

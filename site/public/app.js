@@ -137,7 +137,7 @@ function accueil() {
     </div>
     <footer class="pied">
       <span>Fait à Nantes avec du café et un peu de mauvaise foi.</span>
-      <a href="https://github.com/voila-voila-dev/tchao-comptable">GitHub ↗</a>
+      <a href="https://github.com/voila-voila-dev/ciao-comptable">GitHub ↗</a>
     </footer>
   </section>`;
 
@@ -341,7 +341,7 @@ function pageGuide() {
     ${avant.length ? `<div class="avant">${avant.map((s) => `<div><h3>${esc(s.titre)}</h3><div class="prose">${s.html}</div></div>`).join("")}</div>` : ""}
     ${numerotees.map(etape).join("")}
     ${relances ? `<section class="etape relances"><header><span class="etape-num">↻</span><h2>${esc(relances.titre)}</h2></header><div class="puces">${items(fragment(relances.html)).map((r) => `<span>${r}</span>`).join("")}</div></section>` : ""}
-    <a class="source" href="https://github.com/voila-voila-dev/tchao-comptable/blob/main/interviews/guide-entretien.md">Modifier le guide sur GitHub ↗</a>
+    <a class="source" href="https://github.com/voila-voila-dev/ciao-comptable/blob/main/interviews/guide-entretien.md">Modifier le guide sur GitHub ↗</a>
   </section>`;
 }
 
@@ -365,7 +365,7 @@ function carnet(route) {
       <p class="surtitre">${esc(data.sections.find((s) => s.id === doc.section)?.titre)}${doc.modifie ? ` · modifié ${ilYa(doc.modifie)}` : ""} · ${Math.max(1, Math.round(doc.mots / 220))} min de lecture</p>
       <h1>${esc(doc.titre)}</h1>
       <div class="prose">${doc.html}</div>
-      <a class="source" href="https://github.com/voila-voila-dev/tchao-comptable/blob/main/${doc.chemin}">Voir sur GitHub ↗</a>
+      <a class="source" href="https://github.com/voila-voila-dev/ciao-comptable/blob/main/${doc.chemin}">Voir sur GitHub ↗</a>
     </article>
   </section>`;
 }
@@ -385,7 +385,7 @@ function journal() {
     ${[...parJour]
       .map(
         ([j, commits]) => `<div class="jour"><h2>${jour(j)}</h2><ol>${commits
-          .map((c) => `<li><time>${heure(c.date)}</time><p>${esc(c.message)}</p><a href="https://github.com/voila-voila-dev/tchao-comptable/commit/${c.sha}">${c.sha}</a></li>`)
+          .map((c) => `<li><time>${heure(c.date)}</time><p>${esc(c.message)}</p><a href="https://github.com/voila-voila-dev/ciao-comptable/commit/${c.sha}">${c.sha}</a></li>`)
           .join("")}</ol></div>`,
       )
       .join("")}

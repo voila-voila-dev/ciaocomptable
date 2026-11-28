@@ -1,6 +1,6 @@
-# Design system Tchao Comptable
+# Design system Ciao Comptable
 
-Tiré du site [tchao-comptable.voila.dev](https://tchao-comptable.voila.dev) (`site/public/style.css`). À utiliser pour tout ce qui sort de l'équipe : slides du pitch, visuels LinkedIn, landing page, liste d'attente, affiches.
+Tiré du site [ciao-comptable.voila.dev](https://ciao-comptable.voila.dev) (`site/public/style.css`). À utiliser pour tout ce qui sort de l'équipe : slides du pitch, visuels LinkedIn, landing page, liste d'attente, affiches.
 
 | Fichier | Contenu |
 |---|---|
@@ -63,7 +63,7 @@ Trois familles Google Fonts :
 | Surtitre / méta | JetBrains Mono | 12px | 500, capitales, approche 0,08em, `--gris` |
 | Badge | JetBrains Mono | 11px | 500, capitales, approche 0,06em |
 
-Le logotype : « **tchao** *comptable* », en minuscules, `tchao` en Inter Tight 800, `comptable` en Instrument Serif italique gris.
+Le logotype : « **ciao** *comptable* », en minuscules, `ciao` en Inter Tight 800, `comptable` en Instrument Serif italique gris.
 
 ## Logo
 

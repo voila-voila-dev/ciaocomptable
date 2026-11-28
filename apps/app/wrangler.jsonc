@@ -7,5 +7,14 @@
   "compatibility_flags": ["nodejs_compat"],
   "routes": [{ "pattern": "ciaocontable.voila.dev", "custom_domain": true }],
   "workers_dev": false,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Base D1 hébergée dans l'UE (juridiction eu), accessible via env.DB.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ciaocontable-db",
+      "database_id": "a14f96b0-9bca-4ccd-ac79-8f343e1bb637",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

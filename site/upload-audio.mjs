@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const SITE = dirname(fileURLToPath(import.meta.url));
 const BUCKET = "tchao-comptable-audio";
-const URL_SITE = process.env.SITE_URL || "https://tchao-comptable.voila.dev";
+const URL_SITE = process.env.SITE_URL || "https://ciao-comptable.voila.dev";
 const TYPES = { ".m4a": "audio/mp4", ".mp4": "audio/mp4", ".mp3": "audio/mpeg", ".wav": "audio/wav", ".aac": "audio/aac", ".ogg": "audio/ogg", ".opus": "audio/ogg", ".webm": "audio/webm", ".flac": "audio/flac", ".mov": "video/quicktime" };
 
 const uploads = JSON.parse(readFileSync(join(SITE, ".uploads.json"), "utf8"));

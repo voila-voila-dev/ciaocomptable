@@ -109,7 +109,7 @@ On reconstitue l'histoire d'un changement réel, comme un documentaire :
 | **Push** : la frustration de la situation actuelle (« 250 € pour rien », « il ne répond jamais ») | **Anxiété** : la peur du nouveau (« et si je me plante sur la TVA ? », « et en cas de contrôle ? ») |
 | **Pull** : l'attrait de la nouvelle solution (« moins cher », « je vois ce qui se passe ») | **Habitude** : le confort de l'existant (« c'est lui qui a tout l'historique », « changer, c'est pénible ») |
 
-**Pour Tchao Comptable :** notre problème est justement une bataille entre ces forces. Le *push* (« il n'en fait pas une ») se heurte à l'*anxiété* (« j'ai peur de ne pas savoir ce qu'il fait »). Il faut comprendre ce qui fait pencher la balance.
+**Pour Ciao Comptable :** notre problème est justement une bataille entre ces forces. Le *push* (« il n'en fait pas une ») se heurte à l'*anxiété* (« j'ai peur de ne pas savoir ce qu'il fait »). Il faut comprendre ce qui fait pencher la balance.
 
 **À interroger en priorité :**
 - les gens qui ont **quitté** leur comptable (pour un outil, un autre comptable, ou pour tout faire seuls) ;

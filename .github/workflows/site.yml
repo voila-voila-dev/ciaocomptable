@@ -1,6 +1,6 @@
 name: Site
 
-# Reconstruit et déploie tchao-comptable.voila.dev à chaque push.
+# Reconstruit et déploie ciao-comptable.voila.dev à chaque push.
 on:
   push:
     branches: [main]

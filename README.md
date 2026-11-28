@@ -1,4 +1,4 @@
-# Tchao Comptable
+# Ciao Comptable
 
 Projet du **Startup Weekend Nantes** (novembre 2026).
 
@@ -63,4 +63,4 @@ Quatre skills sont copiés dans [`.claude/skills/`](.claude/skills/) (version du
 3. Transcrire : `python3 scripts/transcrire.py`. Il faut une clé ElevenLabs dans un fichier `.env` : `ELEVENLABS_API_KEY=...`.
 4. Analyser la transcription avec [la grille](prompts/signaux-faibles.md) : on obtient une synthèse anonymisée dans `interviews/syntheses/`, et `analyses/signaux-faibles.md` est mis à jour.
 
-Tout est public : audios, transcriptions, synthèses, notes et analyses sont publiés sur **[tchao-comptable.voila.dev](https://tchao-comptable.voila.dev)**, reconstruit à chaque push (`site/`, `.github/workflows/site.yml`). Avant d'enregistrer, on prévient la personne que l'interview sera publiée.
+Tout est public : audios, transcriptions, synthèses, notes et analyses sont publiés sur **[ciao-comptable.voila.dev](https://ciao-comptable.voila.dev)**, reconstruit à chaque push (`site/`, `.github/workflows/site.yml`). Avant d'enregistrer, on prévient la personne que l'interview sera publiée.

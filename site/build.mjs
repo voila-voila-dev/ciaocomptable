@@ -54,7 +54,7 @@ function rendreMarkdown(md, chemin) {
     if (/^(https?:|mailto:|\/)/.test(cible)) return tout;
     const absolu = join(dirname(chemin), cible + (md_ || "")).replace(/\\/g, "/");
     if (md_) return `href="${routeDoc(absolu)}${ancre}"`;
-    return `href="https://github.com/voila-voila-dev/tchao-comptable/tree/main/${absolu}"`;
+    return `href="https://github.com/voila-voila-dev/ciao-comptable/tree/main/${absolu}"`;
   });
 }
 

@@ -2,7 +2,7 @@
 .env
 
 # Les audios et les transcriptions sont publics : ils sont versionnés et publiés
-# sur https://tchao-comptable.voila.dev.
+# sur https://ciao-comptable.voila.dev.
 
 .DS_Store
 __pycache__/
