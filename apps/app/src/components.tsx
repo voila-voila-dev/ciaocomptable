@@ -13,8 +13,8 @@ export function Entete() {
   );
 }
 
-export function Portrait({ expert, taille }: { expert: Expert; taille: "s" | "l" }) {
-  const dims = taille === "l" ? "size-32 text-4xl" : "size-16 text-xl";
+export function Portrait({ expert, taille }: { expert: Expert; taille: "xs" | "s" | "l" }) {
+  const dims = { xs: "size-10 text-sm", s: "size-16 text-xl", l: "size-32 text-4xl" }[taille];
   if (expert.photo)
     return <img src={expert.photo} alt="" className={`${dims} shrink-0 rounded-full object-cover`} />;
   return (

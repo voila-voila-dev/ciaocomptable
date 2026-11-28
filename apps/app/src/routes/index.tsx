@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { Carte, Entete } from "../components";
+import { Carte } from "../components";
+import { Hero } from "../hero";
 import { emoji, type Expert, listerExperts } from "../experts";
 import { CLIENTELES, type Clientele, EXPERTISES, type Expertise } from "../taxonomie";
 
@@ -71,17 +72,8 @@ function Annuaire() {
 
   return (
     <>
-      <Entete />
-      <main className="mx-auto max-w-7xl px-5 pb-20">
-        <section className="py-10 sm:py-14">
-          <h1 className="max-w-3xl font-serif text-4xl font-bold leading-tight sm:text-5xl">
-            Trouve le conseiller qui connaît <em className="text-basilic">ton métier</em>.
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-encre-douce">
-            {experts.length} experts-comptables de Loire-Atlantique. Filtre par secteur, type de clients et expertise : création, levée de fonds, expatriation, patrimoine…
-          </p>
-        </section>
-
+      <Hero experts={experts} filtrer={filtrer} />
+      <main id="annuaire" className="mx-auto max-w-7xl scroll-mt-6 px-5 pb-20">
         <div className="rounded-[20px] bg-papier p-5 shadow-carte">
           <div>
             <label className="relative block">
