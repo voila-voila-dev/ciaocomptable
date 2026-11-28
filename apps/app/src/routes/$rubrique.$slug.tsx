@@ -148,7 +148,12 @@ function CarteUne({ expert: e }: { expert: Expert }) {
   const badges = roles(e.titre);
   return (
     <article className="bordure-une group relative h-full rounded-[30px] p-[2px] shadow-[0_24px_48px_-20px_rgba(238,106,140,0.45)] transition duration-300 hover:-translate-y-1">
-      <div className="relative flex h-full flex-col overflow-hidden rounded-[28px] bg-papier p-2">
+      {/* Toute la carte est le lien (le nom est dans un bloc positionné : un lien étiré y resterait coincé). */}
+      <Link
+        to="/experts/$id"
+        params={{ id: String(e.id) }}
+        className="relative flex h-full flex-col overflow-hidden rounded-[28px] bg-papier p-2 outline-none focus-visible:ring-2 focus-visible:ring-basilic"
+      >
         <div className="relative aspect-[4/3] overflow-hidden rounded-[22px]">
           {e.photo && (
             <img src={e.photo} alt="" className="size-full object-cover transition duration-500 group-hover:scale-105" />
@@ -159,13 +164,7 @@ function CarteUne({ expert: e }: { expert: Expert }) {
           </span>
           <div className="absolute inset-x-4 bottom-4 text-creme">
             <h3 className="font-serif text-2xl leading-tight font-bold">
-              <Link
-                to="/experts/$id"
-                params={{ id: String(e.id) }}
-                className="outline-none after:absolute after:inset-0 after:rounded-[28px] focus-visible:after:ring-2 focus-visible:after:ring-basilic"
-              >
-                {e.prenom} {e.nom}
-              </Link>
+              {e.prenom} {e.nom}
             </h3>
             <p className="text-sm text-creme/85">
               Expert-comptable{badges.length > 0 && <> · {badges.join(" · ")}</>}
@@ -192,7 +191,7 @@ function CarteUne({ expert: e }: { expert: Expert }) {
             </span>
           </div>
         </div>
-      </div>
+      </Link>
     </article>
   );
 }
