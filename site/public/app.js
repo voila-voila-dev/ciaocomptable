@@ -168,6 +168,7 @@ function listeInterviews() {
       <p class="surtitre">${interviews.length} interview${interviews.length > 1 ? "s" : ""} · ${minutes} min</p>
       <h1>Interviews</h1>
       <p class="chapeau">Les vraies voix, sans filtre. Clique sur une phrase pour l'écouter.</p>
+      <a class="lien-guide" href="/carnet/interviews/guide-entretien" data-lien>Les questions qu'on pose →</a>
     </header>
     ${
       interviews.length
@@ -333,7 +334,7 @@ function rendre() {
   else if (p.startsWith("/carnet")) carnet(p);
   else if (p === "/journal") journal();
   else introuvable();
-  document.querySelectorAll(".nav nav a").forEach((a) => a.classList.toggle("actif", p.startsWith(a.getAttribute("href"))));
+  document.querySelectorAll(".nav nav a").forEach((a) => a.classList.toggle("actif", p.startsWith(a.getAttribute("href")) && !(a.getAttribute("href") === "/carnet" && p.includes("guide-entretien"))));
   if (!location.hash) window.scrollTo(0, 0);
 }
 
@@ -345,31 +346,5 @@ document.addEventListener("click", (e) => {
   rendre();
 });
 window.addEventListener("popstate", rendre);
-
-// ---------- Mode pitch : plein écran, un écran à la fois ----------
-
-async function basculerPitch() {
-  if (document.fullscreenElement) return document.exitFullscreen();
-  if (location.pathname !== "/") {
-    history.pushState(null, "", "/");
-    rendre();
-  }
-  await document.documentElement.requestFullscreen?.().catch(() => {});
-  document.body.classList.add("pitch");
-}
-document.addEventListener("fullscreenchange", () => document.body.classList.toggle("pitch", !!document.fullscreenElement));
-document.querySelector("[data-pitch]").addEventListener("click", basculerPitch);
-
-document.addEventListener("keydown", (e) => {
-  if (e.target.closest("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === "f" || e.key === "F") return basculerPitch();
-  if (!document.body.classList.contains("pitch")) return;
-  const ecrans = [...document.querySelectorAll(".ecran")];
-  const ici = ecrans.findIndex((s) => s.getBoundingClientRect().top > -innerHeight / 2);
-  const sens = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key) ? -1 : 0;
-  if (!sens) return;
-  e.preventDefault();
-  ecrans[Math.max(0, Math.min(ecrans.length - 1, ici + sens))]?.scrollIntoView({ behavior: "smooth" });
-});
 
 rendre();

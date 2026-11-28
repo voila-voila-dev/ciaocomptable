@@ -59,7 +59,7 @@ main { outline: none; }
 .marque img { transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .marque:hover img { transform: rotate(-12deg) scale(1.08); }
 .nav nav { display: flex; align-items: center; gap: 4px; }
-.nav nav a, .bouton-pitch {
+.nav nav a, .nav nav a {
   font: 500 14px var(--sans);
   text-decoration: none;
   color: var(--gris);
@@ -68,18 +68,6 @@ main { outline: none; }
   transition: color 0.2s, background 0.2s;
 }
 .nav nav a:hover, .nav nav a.actif { color: var(--blanc); background: var(--noir-3); }
-.bouton-pitch {
-  display: flex; align-items: center; gap: 6px;
-  margin-left: 8px;
-  background: var(--blanc);
-  color: var(--noir);
-  border: 0;
-  cursor: pointer;
-}
-.bouton-pitch:hover { background: var(--citron); }
-body:not([data-page="accueil"]) .bouton-pitch span { display: none; }
-body.pitch .nav { opacity: 0; transition: opacity 0.3s; }
-body.pitch .nav:hover { opacity: 1; }
 
 /* ---------- Éléments communs ---------- */
 
@@ -128,9 +116,6 @@ h2 .serif, h1 .serif { color: var(--gris); }
   justify-content: center;
   border-bottom: 1px solid var(--noir-3);
 }
-body.pitch { overflow-y: auto; }
-html:has(body.pitch) { scroll-snap-type: y mandatory; }
-body.pitch .ecran { scroll-snap-align: start; height: 100svh; }
 
 .hero {
   display: grid;
@@ -423,3 +408,5 @@ body.pitch .ecran { scroll-snap-align: start; height: 100svh; }
 body:not([data-page="accueil"]) .nav { background: rgba(11, 11, 12, 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--noir-3); }
 .itw .entete h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.035em; }
 [hidden] { display: none !important; }
+.lien-guide { display: inline-block; margin-top: 20px; color: var(--citron); text-decoration: none; font-weight: 600; }
+.lien-guide:hover { text-decoration: underline; text-underline-offset: 4px; }

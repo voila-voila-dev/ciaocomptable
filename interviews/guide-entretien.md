@@ -12,19 +12,40 @@ But : comprendre comment les gens vivent leur compta aujourd'hui. On ne présent
 - Demander l'accord pour enregistrer : « Ça te dérange si j'enregistre ? L'audio et la transcription seront publiés sur notre site, tchao-comptable.voila.dev. » Si la personne refuse, on n'enregistre pas.
 - Nommer le fichier audio `AAAA-MM-JJ_prenom-ou-numero.m4a`, par exemple `2026-11-28_01.m4a`.
 
-## Questions
+## 1. Le profil
+
+À noter au début, en une minute :
+
+- Âge
+- Profession
+- Taille de l'entreprise
+- Secteur de l'entreprise
+- Statut (micro, SASU, SARL, SCI…) et depuis quand
+
+Le nom et le prénom restent dans nos notes : ils ne vont pas dans la synthèse.
+
+## 2. Les 4 questions de Florian
+
+Le cœur de l'interview. Le thème, c'est la compta et le comptable.
+
+1. **Quelle est LA principale difficulté**, frustration ou le plus gros problème qui vous freine avec votre compta ? Qu'est-ce qui vous empêche d'arriver à vos fins, et que ressentez-vous à cause de cela ?
+2. **Si vous n'arrivez pas à résoudre ce problème**, et qu'il perdure pendant un an, 2 ans, 5 ans… quelles seront les conséquences négatives pour vous ? Pour votre entreprise ? Pour votre entourage ?
+3. **Si vous aviez une baguette magique** et que vous pouviez créer la solution parfaite pour votre compta, à quoi ressemblerait cette solution ?
+4. **Si cette solution idéale existait** et que vous y aviez accès, quel est le résultat FINAL que vous pourriez atteindre ? Quelles seraient les conséquences positives sur vous, votre entreprise, votre entourage ?
+
+Les questions 3 et 4 font imaginer : on écoute surtout **pourquoi** la personne veut ça, plus que la solution qu'elle décrit.
+
+## 3. Questions pour rebondir
 
 On part du concret et du passé, pas des avis ni des hypothèses.
 
-1. Tu fais quoi comme activité ? Depuis quand ? Sous quel statut ?
-2. Raconte-moi comment se passe ta compta aujourd'hui, du ticket de caisse jusqu'au bilan.
-3. La dernière fois que tu as échangé avec ton comptable, c'était pour quoi ? Comment ça s'est passé ?
-4. Tu le paies combien ? Pour faire quoi exactement ?
-5. Qu'est-ce que tu fais toi-même ? Ça te prend combien de temps ?
-6. Raconte-moi un moment où la compta t'a posé problème (retard, pénalité, stress, mauvaise surprise).
-7. Tu as déjà pensé à changer de comptable, ou à t'en passer ? Qu'est-ce qui t'a retenu ?
-8. Tu as essayé des outils ou d'autres solutions ? Pourquoi tu as continué, ou arrêté ?
-9. S'il y a une chose que tu pouvais changer, ce serait quoi ?
+1. Raconte-moi comment se passe ta compta aujourd'hui, du ticket de caisse jusqu'au bilan.
+2. La dernière fois que tu as échangé avec ton comptable, c'était pour quoi ? Comment ça s'est passé ?
+3. Tu le paies combien ? Pour faire quoi exactement ?
+4. Qu'est-ce que tu fais toi-même ? Ça te prend combien de temps ?
+5. Raconte-moi un moment où la compta t'a posé problème (retard, pénalité, stress, mauvaise surprise).
+6. Tu as déjà pensé à changer de comptable, ou à t'en passer ? Qu'est-ce qui t'a retenu ?
+7. Tu as essayé des outils ou d'autres solutions ? Pourquoi tu as continué, ou arrêté ?
 
 ### Si la personne a changé de comptable (ou l'a quitté)
 

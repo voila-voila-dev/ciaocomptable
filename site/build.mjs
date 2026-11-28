@@ -32,8 +32,8 @@ const SECTIONS = [
     id: "methode",
     titre: "Méthode",
     fichiers: [
-      ...lister("methodes", (f) => f.endsWith(".md")).map((f) => `methodes/${f}`),
       "interviews/guide-entretien.md",
+      ...lister("methodes", (f) => f.endsWith(".md")).map((f) => `methodes/${f}`),
       ...lister("prompts", (f) => f.endsWith(".md")).map((f) => `prompts/${f}`),
     ].filter(existe),
   },
