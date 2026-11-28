@@ -2,3 +2,7 @@ node_modules
 dist
 .wrangler
 .tanstack
+
+# Données nominatives (export LinkedIn), jamais dans le dépôt public
+.seed
+public/photos

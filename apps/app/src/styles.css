@@ -1,1 +1,41 @@
 @import "tailwindcss";
+
+/* Polices et couleurs du design system Ciao Comptable (design-system/tokens.css). */
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --color-creme: #fbf6ec;
+  --color-papier: #ffffff;
+  --color-trait: #e6dfcf;
+  --color-encre: #1a2620;
+  --color-encre-douce: #55635b;
+  --color-pistache: #b5e8a3;
+  --color-pistache-clair: #e3f5d8;
+  --color-basilic: #1e5b3f;
+  --color-framboise: #ee6a8c;
+  --color-framboise-clair: #fce0e7;
+  --color-abricot: #f6a65a;
+  --color-abricot-clair: #fdead5;
+  --color-citron: #f5d565;
+  --color-citron-clair: #fbf1c8;
+  --color-lavande: #dccff7;
+  --color-ciel: #9fd0f0;
+  --shadow-carte: 0 10px 30px rgba(26, 38, 32, 0.1);
+}
+
+body {
+  @apply bg-creme font-sans text-encre antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-basilic);
+  outline-offset: 2px;
+}
