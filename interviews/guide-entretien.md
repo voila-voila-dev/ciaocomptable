@@ -35,37 +35,3 @@ Le cœur de l'interview. Le thème, c'est la compta et le comptable.
 2. **Si vous n'arrivez pas à résoudre ce problème**, et qu'il perdure pendant un an, 2 ans, 5 ans… quelles seront les conséquences négatives pour vous ? Pour votre entreprise ? Pour votre entourage ?
 3. **Si vous aviez une baguette magique** et que vous pouviez créer la solution parfaite pour votre compta, à quoi ressemblerait cette solution ?
 4. **Si cette solution idéale existait** et que vous y aviez accès, quel est le résultat FINAL que vous pourriez atteindre ? Quelles seraient les conséquences positives sur vous, votre entreprise, votre entourage ?
-
-## 3. Questions pour rebondir
-
-On part du concret et du passé, pas des avis ni des hypothèses.
-
-1. Raconte-moi comment se passe ta compta aujourd'hui, du ticket de caisse jusqu'au bilan.
-2. La dernière fois que tu as échangé avec ton comptable, c'était pour quoi ? Comment ça s'est passé ?
-3. Tu le paies combien ? Pour faire quoi exactement ?
-4. Qu'est-ce que tu fais toi-même ? Ça te prend combien de temps ?
-5. Raconte-moi un moment où la compta t'a posé problème (retard, pénalité, stress, mauvaise surprise).
-6. Tu as déjà pensé à changer de comptable, ou à t'en passer ? Qu'est-ce qui t'a retenu ?
-7. Tu as essayé des outils ou d'autres solutions ? Pourquoi tu as continué, ou arrêté ?
-
-### Si la personne a changé de comptable (ou l'a quitté)
-
-Reconstituer l'histoire dans l'ordre :
-- « Quand est-ce que tu t'es dit pour la première fois que ça n'allait pas ? Qu'est-ce qui s'est passé ? »
-- « Qu'est-ce qui t'a fait passer à l'action ? Tu as comparé avec quoi ? »
-- « Qu'est-ce qui t'a fait hésiter ? De quoi avais-tu peur ? »
-- « Et maintenant, c'est mieux ? Qu'est-ce qui te manque ? »
-
-### Pour finir
-
-- Seulement à la fin : « Parmi ces trois problèmes, lequel te coûte le plus ? » (payer sans voir le travail / avoir peur de l'erreur / perdre du temps à envoyer les justificatifs).
-- « Est-ce que j'aurais dû te poser une autre question ? »
-- « Tu connais quelqu'un d'autre à qui on devrait parler ? Tu peux nous mettre en contact ? »
-- Demander un engagement concret : se revoir, nous montrer ses documents ou son tableur, nous présenter son comptable.
-
-## Relances utiles
-
-- « Tu peux me donner un exemple ? »
-- « La dernière fois que c'est arrivé, c'était quand ? »
-- « Pourquoi ? » (le demander plusieurs fois)
-- Laisser des silences.
