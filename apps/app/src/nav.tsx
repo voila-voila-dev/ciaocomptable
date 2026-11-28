@@ -105,19 +105,10 @@ export function Navigation() {
                 </svg>
               </button>
             ))}
-            <Link
-              to="/"
-              hash="annuaire"
-              onClick={fermer}
-              onMouseEnter={fermerBientot}
-              className="relative rounded-full px-4 py-2 text-sm font-bold text-encre transition-colors hover:text-basilic"
-            >
-              Annuaire
-            </Link>
           </div>
 
           <span className="hidden items-center gap-1.5 text-sm text-encre-douce lg:flex">
-            <span aria-hidden>📍</span> Loire-Atlantique
+            <span aria-hidden>🇫🇷</span> Partout en France
           </span>
 
           <button

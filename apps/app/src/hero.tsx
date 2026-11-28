@@ -80,7 +80,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
             <span className="relative inline-flex size-2.5 rounded-full bg-basilic" />
           </span>
           <span>
-            <strong>{experts.length} experts-comptables</strong> en Loire-Atlantique
+            <strong>Experts-comptables</strong> partout en France
           </span>
           <span aria-hidden className="text-encre-douce">→</span>
         </a>
@@ -133,7 +133,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
               <span className="text-left text-sm leading-tight text-encre-douce">
                 <strong className="text-encre">+{experts.length - visages.length}</strong> experts
                 <br />
-                à Nantes et autour
+                déjà référencés
               </span>
             </div>
           )}
