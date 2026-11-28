@@ -2,16 +2,6 @@
 
 But : comprendre comment les gens vivent leur compta aujourd'hui. On ne présente pas d'idée de solution. Les règles suivies (Mom Test, Jobs To Be Done…) sont expliquées dans [`methodes/recherche-utilisateur.md`](../methodes/recherche-utilisateur.md).
 
-## Avant l'interview
-
-- Écrire les 3 choses qu'on veut apprendre avec cette personne.
-- Être à deux si possible : un qui parle, un qui note avec les symboles (☹ douleur, ⇥ bricolage, ⨀ émotion, $ argent, ★ à creuser).
-
-## Avant de lancer l'enregistrement
-
-- Demander l'accord pour enregistrer : « Ça te dérange si j'enregistre ? L'audio et la transcription seront publiés sur notre site, tchao-comptable.voila.dev. » Si la personne refuse, on n'enregistre pas.
-- Nommer le fichier audio `AAAA-MM-JJ_prenom-ou-numero.m4a`, par exemple `2026-11-28_01.m4a`.
-
 ## 1. Le profil
 
 À noter au début, en une minute :
