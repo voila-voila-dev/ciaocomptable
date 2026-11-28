@@ -24,6 +24,19 @@ On se retrouve donc avec une dépense dont on ne voit pas l'utilité, et la peur
 - D'où vient la peur : le contrôle fiscal, les pénalités, le manque de temps ?
 - Combien ça coûte vraiment, temps et argent compris ?
 
+## Piste de solution : faire gagner du temps aux comptables
+
+On s'appuie sur [Paperasse](https://github.com/romainsimon/paperasse) (licence MIT), des skills pour agents IA qui connaissent la compta française : écritures PCG, TVA, IS, clôture, FEC, liasse fiscale, facturation électronique 2026. L'idée : l'agent fait le travail répétitif, le comptable vérifie et conseille.
+
+Quatre skills sont copiés dans [`.claude/skills/`](.claude/skills/) (version du 12/11/2026) et se chargent tout seuls dans Claude Code quand la question les concerne :
+
+| Skill | Ce qu'il fait |
+|---|---|
+| `comptable` | Écritures, TVA, IS, clôture annuelle, FEC, liasse, factures |
+| `fiscaliste` | Fiscalité personnelle du dirigeant (IR, PFU, PER…) |
+| `controleur-fiscal` | Simule un contrôle fiscal sur les comptes |
+| `commissaire-aux-comptes` | Audite les comptes annuels |
+
 ## Organisation du repo
 
 | Dossier | Contenu |
