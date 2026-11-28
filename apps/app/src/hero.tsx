@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Portrait } from "./components";
 import type { Expert } from "./experts";
@@ -105,13 +106,21 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
           className="apparait mt-9 flex flex-col items-center justify-center gap-5 sm:flex-row"
           style={{ animationDelay: "240ms" }}
         >
-          <a
-            href="#annuaire"
-            className="group inline-flex items-center gap-2 rounded-full bg-encre px-7 py-3.5 font-bold text-creme shadow-carte transition hover:-translate-y-0.5 hover:bg-basilic"
-          >
-            Explorer l'annuaire
-            <span aria-hidden className="transition group-hover:translate-y-0.5">↓</span>
-          </a>
+          <div className="flex flex-col items-center gap-2">
+            <Link
+              to="/trouver"
+              className="group inline-flex items-center gap-2 rounded-full bg-encre px-7 py-3.5 font-bold text-creme shadow-carte transition hover:-translate-y-0.5 hover:bg-basilic"
+            >
+              Trouver mon comptable
+              <span aria-hidden className="transition group-hover:translate-x-1">→</span>
+            </Link>
+            <span className="text-xs text-encre-douce">
+              6 questions · 1 minute ·{" "}
+              <a href="#annuaire" className="font-bold underline hover:text-encre">
+                ou explorer l'annuaire
+              </a>
+            </span>
+          </div>
           {visages.length > 0 && (
             <div className="flex items-center gap-3">
               <div className="flex -space-x-3">
