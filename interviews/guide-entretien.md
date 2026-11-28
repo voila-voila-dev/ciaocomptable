@@ -2,8 +2,6 @@
 
 But : comprendre comment les gens vivent leur compta aujourd'hui. On ne présente pas d'idée de solution. Les règles suivies (Mom Test, Jobs To Be Done…) sont expliquées dans [`methodes/recherche-utilisateur.md`](../methodes/recherche-utilisateur.md).
 
-**Objectif : 5 interviews par personne avant midi.** 15 à 20 minutes chacune.
-
 ## Avant l'interview
 
 - Écrire les 3 choses qu'on veut apprendre avec cette personne.

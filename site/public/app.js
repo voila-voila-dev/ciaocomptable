@@ -300,7 +300,6 @@ function sousParties(html) {
 function pageGuide() {
   const g = data.guide;
   if (!g) return introuvable();
-  const objectif = fragment(g.intro).querySelector("strong")?.textContent.replace(/^Objectif\s*:\s*/i, "").replace(/\.$/, "");
   const numerotees = g.sections.filter((s) => /^\d+\./.test(s.titre));
   const avant = g.sections.filter((s) => /^avant/i.test(s.titre));
   const relances = g.sections.find((s) => /relance/i.test(s.titre));
@@ -336,9 +335,8 @@ function pageGuide() {
   app.innerHTML = `
   <section class="page guide">
     <header class="entete">
-      <p class="surtitre">Guide d'interview · 15 à 20 min</p>
-      <h1>Écouter.<br><span class="serif">Pas vendre.</span></h1>
-      ${objectif ? `<p class="objectif"><span>Objectif</span><b>${esc(objectif)}</b></p>` : ""}
+      <p class="surtitre">15 à 20 min</p>
+      <h1>Guide d'interview</h1>
     </header>
     ${avant.length ? `<div class="avant">${avant.map((s) => `<div><h3>${esc(s.titre)}</h3><div class="prose">${s.html}</div></div>`).join("")}</div>` : ""}
     ${numerotees.map(etape).join("")}
