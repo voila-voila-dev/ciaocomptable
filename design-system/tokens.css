@@ -1,81 +1,85 @@
-/* Ciao comptable — generated from tokens.json */
+/* Hello Comptable — généré depuis tokens.json. Ne pas modifier à la main. */
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;450;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
 
-@font-face { font-family: 'Fraunces'; src: url('fonts/fraunces-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
-
-@font-face { font-family: 'Fraunces'; src: url('fonts/fraunces-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-
-@font-face { font-family: 'Fraunces'; src: url('fonts/fraunces-latin-600-italic.woff2') format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
-
-@font-face { font-family: 'Figtree'; src: url('fonts/figtree-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-
-@font-face { font-family: 'Figtree'; src: url('fonts/figtree-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
-
-@font-face { font-family: 'Figtree'; src: url('fonts/figtree-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-
-@font-face { font-family: 'Figtree'; src: url('fonts/figtree-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
-
-:root, [data-theme="jour"] {
-  --creme: #FBF6EC;
-  --papier: #FFFFFF;
-  --trait: #E6DFCF;
-  --encre: #1A2620;
-  --encre-douce: #55635B;
-  --pistache: #B5E8A3;
-  --pistache-clair: #E3F5D8;
-  --basilic: #1E5B3F;
-  --sur-basilic: #FBF6EC;
-  --framboise: #EE6A8C;
-  --framboise-clair: #FCE0E7;
-  --abricot: #F6A65A;
-  --abricot-clair: #FDEAD5;
-  --citron: #F5D565;
-  --citron-clair: #FBF1C8;
-  --lavande: #DCCFF7;
-  --ciel: #9FD0F0;
-  --sur-couleur: #1A2620;
-  --focus: #1E5B3F;
-  --ombre-carte: 0 10px 30px rgba(26, 38, 32, 0.10);
+:root, [data-theme="light"] {
+  --surface-bg: #f6f6f3;
+  --surface-1: #edede8;
+  --surface-2: #e5e5e1;
+  --surface-raised: #fcfcfa;
+  --ink: #222220;
+  --ink-secondary: #3d3d38;
+  --ink-tertiary: #63635e;
+  --ink-disabled: #a7a7a0;
+  --line-structure: #cfcfc9;
+  --line-cta: #b8b6a0;
+  --line-dash: #bebeb6;
+  --cta: #fbff81;
+  --cta-hover: #f2f76a;
+  --brand-yellow: #fbff81;
+  --brand-ink: #222220;
+  --marker: #fbff7a;
+  --link: #4f39f6;
+  --focus: #4f39f6;
+  --positive: #3f6b12;
+  --positive-soft: #e4efd3;
+  --negative: #b3261e;
+  --negative-soft: #f6e0dd;
+  --warning: #8a5a00;
+  --warning-soft: #f4e8cc;
+  --code-surface: #222220;
+  --code-ink: #e8e8dc;
+  --code-blue: #6ab8cc;
+  --code-orange: #e8935a;
+  --code-pink: #e86b9a;
 }
 
-[data-theme="nuit"] {
-  --creme: #14201A;
-  --papier: #1E2C25;
-  --trait: #2F3F36;
-  --encre: #F5F1E6;
-  --encre-douce: #B3BFB7;
-  --pistache: #B5E8A3;
-  --pistache-clair: #233A2C;
-  --basilic: #8FD3A8;
-  --sur-basilic: #14201A;
-  --framboise: #EE6A8C;
-  --framboise-clair: #3E2530;
-  --abricot: #F6A65A;
-  --abricot-clair: #3D2D1E;
-  --citron: #F5D565;
-  --citron-clair: #3A3420;
-  --lavande: #DCCFF7;
-  --ciel: #9FD0F0;
-  --sur-couleur: #1A2620;
-  --focus: #B5E8A3;
-  --ombre-carte: 0 10px 30px rgba(0, 0, 0, 0.35);
+[data-theme="dark"] {
+  --surface-bg: #171714;
+  --surface-1: #1e1e1b;
+  --surface-2: #252522;
+  --surface-raised: #1b1b18;
+  --ink: #e8e8e4;
+  --ink-secondary: #b4b4ae;
+  --ink-tertiary: #8f8f89;
+  --ink-disabled: #55554f;
+  --line-structure: #2c2c29;
+  --line-cta: #4a4a42;
+  --line-dash: #34342f;
+  --cta: #4c4d23;
+  --cta-hover: #5a5b2a;
+  --brand-yellow: #fbff81;
+  --brand-ink: #222220;
+  --marker: #4c4d23;
+  --link: #8f9cf9;
+  --focus: #8f9cf9;
+  --positive: #a3d86a;
+  --positive-soft: #26301b;
+  --negative: #f2938b;
+  --negative-soft: #3a2220;
+  --warning: #e8b04a;
+  --warning-soft: #342b1a;
+  --code-surface: #0e0e0c;
+  --code-ink: #e8e8dc;
+  --code-blue: #6ab8cc;
+  --code-orange: #e8935a;
+  --code-pink: #e86b9a;
 }
 
 :root {
-  --espace-1: 4px;
-  --espace-2: 8px;
-  --espace-3: 12px;
-  --espace-4: 16px;
-  --espace-6: 24px;
-  --espace-8: 32px;
-  --espace-12: 48px;
-  --marge-slide: 88px;
-  --rayon-s: 10px;
-  --rayon-m: 20px;
-  --rayon-l: 36px;
-  --rayon-bulle: 54px;
-  --rayon-rond: 999px;
-  --tilt-gauche: -3deg;
-  --tilt-droite: 2.5deg;
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-24: 96px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-button: 0 4px 8px 0 rgba(0,0,0,0.05), 0 4px 4px 0 rgba(0,0,0,0.03);
+  --shadow-menu: 0 8px 24px -4px rgba(0,0,0,0.12);
+  --font-display: Newsreader, "F37 Analog", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }

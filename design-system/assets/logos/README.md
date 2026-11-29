@@ -1,10 +1,7 @@
 # Logos
 
-Couleurs fixes dans les fichiers (ils ne suivent pas `currentColor`).
+`hc-mark.svg` : le symbole. Un carré jaune (`brand-yellow`) à l'encre fixe `brand-ink`, deux barres égales (débit = crédit) et quatre coins en équerre. Proposition de départ, à valider.
 
-- `logo-horizontal.svg` : version principale. Bulle `pistache` #B5E8A3, texte `encre` #1A2620. Sur `creme`, `papier` et les teintes `-clair`.
-- `logo-horizontal-inverse.svg` : bulle `pistache`, « comptable » crème #FBF6EC. Sur `basilic`, `encre` ou photo sombre.
-- `logo-horizontal-mono.svg` : une seule encre #1A2620 (le mot « ciao » en réserve crème). Tampons, impressions noir et blanc.
-- `logo-empile.svg` : version carrée/étroite, mêmes couleurs que la principale.
-- `avatar-instagram.svg` : photo de profil 400 × 400, rond `basilic` #1E5B3F + bulle « ciao ».
-- `sticker-ciao.svg` : sticker « ciao ! » incliné, `framboise` #EE6A8C, texte `encre`. Ponctuation, pas un logo.
+- Taille mini 20px. Zone de protection : 8px autour des équerres.
+- Encre fixe #222220 dans les deux thèmes : le symbole fonctionne tel quel sur fond clair comme sombre.
+- Logotype : pas de fichier. Le nom s'écrit « Hello Comptable » en Newsreader 500, couleur `ink`, à droite du symbole avec un écart de 8px, hauteur de capitale ≈ 55 % du symbole.

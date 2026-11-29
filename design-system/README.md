@@ -1,108 +1,105 @@
-# Ciao comptable — design system
+# Hello Comptable
 
-Direction artistique du média Instagram **Ciao comptable** : logo, couleurs, typographie, gabarits de carrousels, posts, reels et stories.
+La comptabilité claire, ligne par ligne. Hello Comptable aide les indépendants et les TPE à tenir leurs comptes : rapprochement bancaire, justificatifs, TVA, clôture.
 
-**Tout voir d'un coup : ouvre [`index.html`](index.html) dans un navigateur.**
+Ce design system reprend l'esprit de la charte de Langfuse (relevée sur langfuse.com le 29/11/2026) : fond blanc cassé chaud, structure visible faite de lignes fines, coins en équerre, jaune surligneur pour l'action, titres en serif, chiffres en mono. Il l'adapte à un produit comptable français. Ce n'est pas une copie : noms, logo, police display et composants sont propres à Hello Comptable.
+
+## Principes
+
+1. **La structure se voit.** On sépare par des lignes (`line-structure`, `line-dash`), jamais par des ombres. La page est un cadre : un conteneur de 1520px maximum bordé à gauche et à droite par une ligne `line-structure`.
+2. **Le jaune, c'est l'action.** `cta` ne sert qu'au bouton principal, aux étiquettes « Nouveau » et au surlignage d'un mot dans un titre. Une seule fois par vue.
+3. **Les chiffres sont des données, pas de la décoration.** Montants, comptes et dates en mono tabulaire, alignés à droite, au format français.
+4. **Presque carré.** Rayon de 2px pour les contrôles, 4px pour les cartes. Pas de pilules, pas de grands arrondis.
+5. **Calme.** Peu de couleur, beaucoup de gris chauds. La couleur sémantique (vert, rouge, ambre) n'apparaît que pour un état.
+
+## Voix et ton
+
+On parle comme un bon comptable qui explique : précis, simple, sans jargon inutile. Vouvoiement. Phrases courtes, à la voix active. On nomme les choses comme l'utilisateur les connaît (« facture », « relevé », « TVA à payer »), et on garde les termes exacts quand ils comptent (« CA3 », « 445660 », « FEC »).
+
+| Au lieu de | Écrire |
+| --- | --- |
+| Erreur de validation | Un numéro de compte ne contient que des chiffres (ex. 606100). |
+| Synchronisation effectuée avec succès ! | 12 opérations importées. |
+| Optimisez votre gestion financière | Vos comptes, enfin lisibles. |
+| Soumettre | Déposer la déclaration |
+
+- Boutons : verbe à l'infinitif + objet (« Rapprocher 12 opérations »).
+- Titres : casse de phrase, pas de point sauf pour une promesse marketing.
+- Pas d'emoji, pas de point d'exclamation dans l'application.
+
+## Couleurs
+
+Deux thèmes, Clair et Sombre, avec les mêmes noms de tokens.
+
+- **Surfaces** : `surface-bg` (fond), `surface-1` (navigation, en-têtes), `surface-2` (survol), `surface-raised` (cartes).
+- **Encre** : `ink` pour les titres et montants, `ink-secondary` pour le texte courant, `ink-tertiary` pour les métadonnées et étiquettes mono. `ink-disabled` jamais pour du texte à lire.
+- **Lignes** : `line-structure` (cadres, bordures), `line-cta` (boutons, équerres), `line-dash` (pointillés).
+- **Action** : `cta` / `cta-hover`, texte `ink` dessus. `marker` pour le surlignage des titres.
+- **Identité** : `brand-yellow` et `brand-ink` sont fixes dans les deux thèmes (logo, couverture, visuels).
+- **États** : `positive`, `negative`, `warning`, chacun avec sa version `-soft` pour les fonds. Un montant négatif porte toujours le signe − en plus de la couleur.
+- **Code** : `code-surface`, `code-ink`, `code-blue`, `code-orange`, `code-pink` pour les exemples d'API et les exports FEC.
+
+Tous les textes respectent 4,5:1 sur leurs fonds prévus, dans les deux thèmes.
+
+## Typographie
+
+| Rôle | Famille | Usage |
+| --- | --- | --- |
+| Display | Newsreader 500 (Google Fonts) | Titres `display-xl`, `display-l`, `heading-1`, `heading-2`, grandes valeurs de Stat |
+| Texte | Inter 400–500 | Texte courant, boutons, champs |
+| Mono | Geist Mono 400–500 | Sur-titres en capitales, étiquettes, montants, numéros de compte, dates |
+
+Langfuse utilise F37 Analog, une fonte commerciale ; Newsreader la remplace ici. Si Hello Comptable achète une licence, ajoutez les fichiers dans `fonts/` et placez la famille en tête de `display`.
+
+- Titre d'accueil 68px (44px sur mobile), interlignage 1,05, approche −0,02em.
+- Texte courant 15px / 1,5, approche −0,075px. Lignes de 65 caractères au plus.
+- Sur-titre (`eyebrow`) : Geist Mono 11px, capitales, +0,06em, `ink-tertiary`.
+
+## Chiffres et montants
+
+- Format : `18 420,35 €`. Espace fine insécable pour les milliers, virgule décimale, espace insécable avant €. `HelloComptable.formatAmount()` le fait pour vous.
+- Négatif : `−1 250,50 €` avec le vrai signe moins (U+2212), en `negative`.
+- Dans un tableau : mono tabulaire, aligné à droite, sans symbole € dans les colonnes (il est dans l'en-tête ou le titre).
+- Dates : `04/11/2026`. Comptes PCG sur 6 chiffres : `606100`, `445660`, `401000`, `512000`.
+
+## Espacement et grille
+
+Grille de 4px. Tokens `space-1` (4) à `space-24` (96). Padding de carte `space-6`, écart entre cartes `space-8`, entre sections `space-12` dans l'application et `space-24` sur le site. Gouttière mobile `space-4`.
+
+## Formes et motifs
+
+- **Coins en équerre** : quatre angles de 8px en `line-cta` autour d'un élément (`.hc-corners`). Au survol des boutons, et sur la carte mise en avant. C'est la signature visuelle.
+- **Hachures** : fond rayé à 315° (`.hc-stripes`) au survol des boutons ou pour une zone vide.
+- **Pointillés** : `1px dashed line-dash` entre les lignes d'écritures et au-dessus des pieds de carte.
+- **Ombres** : seulement `shadow-button` (boutons secondaires) et `shadow-menu` (menus).
+
+## Iconographie
+
+Icônes [Lucide](https://lucide.dev), trait 1,5px, 15–16px dans l'interface, couleur `ink-tertiary` (`ink` au survol). Jamais d'icône seule sans libellé ou infobulle. Pas d'illustrations à personnages.
+
+## Logo
+
+Voir le groupe d'assets **Logos**. Le symbole est une proposition de départ (carré jaune, deux barres égales pour « débit = crédit », coins en équerre). Le logotype s'écrit en Newsreader 500.
+
+## Composants
+
+Button, Tag, Card, Field, Stat, LedgerTable, Headline. Chacun a ses règles dans sa fiche. Espace de noms : `window.HelloComptable` (React 18).
+
+## Ce qu'on ne fait pas
+
+- Pas de dégradés, pas de verre dépoli, pas de grandes ombres.
+- Pas de jaune pour décorer : le jaune signale l'action.
+- Pas de bordure colorée à gauche des cartes.
+- Pas de montant sans signe ni format français.
 
 ## Contenu du dossier
 
 | Chemin | Contenu |
 | --- | --- |
-| `index.html` | La page récapitulative de tous les modèles (autonome, polices incluses) |
-| `tokens.json` | Les tokens : couleurs (thèmes jour/nuit), typo, espacements, rayons, ombre, inclinaisons |
-| `tokens.css` | Les mêmes tokens en variables CSS + `@font-face` |
-| `fonts/` | Fraunces (600, 600 italique, 700) et Figtree (400, 500, 700, 800), licence SIL OFL |
-| `assets/logos/` | Logo horizontal, inversé, mono, empilé, avatar Instagram, sticker « ciao ! » (SVG vectorisés) |
-| `assets/icones/` | 10 icônes au trait, 24 px, `currentColor` |
-| `components/bundle.css` | Les classes `cc-*` des gabarits (slides au format réel 1080 × 1350 / 1080 × 1920) |
-| `components/<Modèle>/preview.html` | Chaque modèle, ouvrable seul dans un navigateur |
-| `components/<Modèle>/README.md` | Règles d'usage du modèle |
-
-## Modèles
-
-- Marque : `Logo`, `Etiquettes`
-- Couvertures de carrousel : `CouverturePortrait` (A), `CouverturePapier` (B), `CouvertureBloc` (C)
-- Slides intérieures : `SlideDialogue`, `SlideConseil`, `SlideChiffre`, `SlideComparatif`, `SlideChecklist`, `SlideTemoignage`, `SlideFin`
-- Exemples : `AvantApres`, `CarrouselExemple`
-- Autres formats : `PostIdeeRecue`, `CouvertureReel`, `Story`, `GrilleProfil`
-- `Cover` : bannière de présentation de la marque
-
-Les personnages illustrés marquent l'emplacement des photos : à remplacer par de vraies photos.
-
----
-
-# Charte
-
-Ciao comptable est un média Instagram sur l'entrepreneuriat et la comptabilité pour les indépendant·es, freelances et créateur·rices d'entreprise. Sa promesse tient dans son nom : on dit bonjour avant de parler chiffres. La marque est **chaleureuse, colorée et humaine** : de vraies personnes, des couleurs franches, une typo éditoriale, et des slides pleines de matière.
-
-## Voix et contenu
-
-- **Tutoiement**, toujours : « ta compta », « tes factures ». Sur toutes les surfaces (posts, stories, bio, newsletter).
-- **Phrases courtes, zéro jargon non expliqué.** Un terme technique (CFE, TVA, BNC) est expliqué en une phrase la première fois qu'il apparaît dans un carrousel.
-- **On parle du vécu avant la règle** : « Tu as déjà entendu… », « On te l'a sûrement dit… », puis la réponse pratique.
-- **Écriture inclusive au point médian, avec parcimonie** : « indépendant·e », « un·e ami·e ». Jamais plus de deux par slide.
-- **Casse** : titres en phrase (majuscule au premier mot seulement). Noms de série en capitales dans l'en-tête de slide uniquement (`ecran-label`, `.cc-serie`).
-- **Typographie française** : espace insécable avant `: ; ? !`, guillemets « », chiffres « 2 000 € », « 25 % ».
-- **Emoji** : uniquement dans les légendes Instagram (1 à 3, en début de ligne pour structurer). Jamais dans les visuels : on utilise les icônes de la marque.
-- **Chiffres et règles** : toujours sourcés (service-public.fr, urssaf.fr, impots.gouv.fr, textes de loi) et revérifiés à la date de publication. Source en `ig-mention` en bas de slide.
-
-Exemples de ton :
-- « Mets 25 % de côté à chaque paiement. »
-- « Tu peux bien me faire un petit prix, non ? » → « Ton expertise a une valeur. Ton tarif aussi. »
-- Signature de fin : « Ce post t'a aidé ? »
-
-## Couleurs
-
-- `pistache` est LA couleur de la marque : bulle du logo, gros chiffres, surlignage du mot-clé, fonds de couverture « bloc ». Au moins un élément `pistache` par visuel.
-- `creme` est le fond par défaut (jamais de blanc pur en fond de slide) ; `papier` (blanc) est réservé aux cartes et bulles posées dessus.
-- `basilic` (vert profond) porte la slide de fin, l'avatar et le texte d'accent.
-- Les accents vifs codent les séries : `abricot` Trésorerie & argent, `ciel` Statuts & juridique, `lavande` Mindset & vie d'indé, `citron` Chiffres clés & calendrier, `framboise` Vécu, phrases entendues et idées reçues. Chaque série a sa teinte claire (`-clair`) pour le fond des slides intérieures.
-- **Texte sur un aplat vif : toujours `sur-couleur`** (vert presque noir), jamais du blanc. Texte sur `basilic` : `sur-basilic`. Sur photo : crème sur dégradé sombre.
-- Maximum 4 couleurs vives par slide (fond compris).
-- Thème `nuit` : pour les stories du soir et le mode sombre web. Les aplats vifs gardent leur valeur ; `basilic` s'éclaircit et prend un texte foncé.
-
-## Typographie
-
-- **Fraunces** (serif à empattements doux, graisses 600/700) pour tout ce qui se lit en premier : titres, citations, gros chiffres, mot « ciao ».
-- **Figtree** (sans-serif ronde, 400 à 800) pour l'explication, les étiquettes et l'interface.
-- Formats Instagram : styles `ig-*`, pensés pour un canevas 1080 px de large. `ig-corps` ne descend jamais sous 32 px (lisibilité sur téléphone).
-- Écran (site, newsletter, documents) : styles `ecran-*`.
-- Un seul mot surligné (`.cc-mark`) par titre, jamais deux.
-
-## Mise en page Instagram
-
-- Formats : carrousel et post **1080 × 1350 (4:5)** ; story et reel **1080 × 1920**. Pour les reels, tout le texte tient dans la zone centrale 1080 × 1350, la seule visible dans la grille.
-- Marges : `marge-slide` (88 px) tout autour.
-- **Trois couvertures au choix**, à alterner dans la grille : A « Portrait » (photo pleine page), B « Papier » (titre éditorial + photo ronde), C « Bloc couleur » (aplat + sommaire en étiquettes).
-- **Règles anti-slide vide** (voir le composant AvantApres) :
-  1. Chaque slide intérieure garde l'en-tête (logo, série, compteur) et le pied (progression, @ciao.comptable, flèche).
-  2. Le texte principal est mis en scène (bulle, bloc de couleur, carte), jamais posé nu sur le fond.
-  3. Chaque slide a un deuxième niveau de matière : exemple chiffré, pastilles, cartes, mini-capture d'appli.
-  4. Fond = teinte claire de la série, pas de blanc.
-  5. Le contenu occupe au moins 70 % de la hauteur utile.
-- Structure d'un carrousel : couverture → 4 à 5 slides intérieures (Dialogue, Conseil, Chiffre, Comparatif, Checklist, Témoignage) → slide de fin `basilic`, toujours identique.
-- Inclinaison : étiquettes et bulles inclinées avec `tilt-gauche` / `tilt-droite`, 2 éléments inclinés maximum par slide.
-- Coins : `rayon-l` pour cartes et cadres photo, `rayon-bulle` pour les bulles, `rayon-rond` pour pastilles et avatars. Une seule ombre, `ombre-carte`, pour les éléments posés sur photo ou aplat.
-- Grille de profil : alterner photo / aplat / texte ; jamais deux aplats de même couleur côte à côte.
-
-## Photographie
-
-L'humain est au centre. Les personnages illustrés des aperçus marquent l'emplacement des photos : ils sont à remplacer par de vraies photos.
-
-- De vraies personnes de la communauté (avec leur accord écrit), au travail : bureau à la maison, café, atelier, coworking.
-- Lumière naturelle, intérieurs colorés (murs peints, plantes, affiches) qui font écho à la palette.
-- Regard caméra ou geste en cours ; jamais de poignée de main, de calculatrice tenue face caméra, ni de banque d'images génériques.
-- Diversité d'âges, d'origines, de métiers (artisan·e, consultant·e, créatif·ve, commerçant·e).
-- Cadrage vertical, sujet dans le tiers haut pour laisser la place au titre.
-
-## Logo
-
-Bulle `pistache` « ciao » en Fraunces + « comptable » en Figtree ExtraBold. Versions dans le groupe Logos (horizontal, inversé, empilé, mono, avatar, sticker). Dans les slides, utiliser le logo CSS `.cc-logo`. Ne jamais recolorer la bulle, ni placer « comptable » dedans.
-
-## Iconographie
-
-Icônes maison au trait (groupe Icônes) : grille 24 px, trait 2 px, extrémités arrondies, une seule encre en `currentColor`. Dans les slides, elles sont posées dans une pastille de couleur (`rayon-s` à `rayon-m`) et prennent la couleur `sur-couleur`. Pas d'emoji dans les visuels.
-
-## Utiliser ce système
-
-Les gabarits sont des aperçus HTML statiques qui reposent sur `components/bundle.css` (classes `cc-*`) et sur les tokens. Pour produire un visuel : partir du composant le plus proche, garder la structure, changer le texte, la photo et la couleur de série. Exporter à 1080 px de large.
+| `tokens.json` | Les tokens : couleurs (thèmes clair et sombre), typographie, espacements, rayons, ombres |
+| `tokens.css` | Les mêmes tokens en variables CSS, générés depuis `tokens.json` |
+| `components/bundle.css` | Les classes `hc-*` des composants |
+| `components/bundle.js` | Les composants React 18 (`window.HelloComptable`) et `formatAmount()` |
+| `components/index.d.ts` | Les types des composants |
+| `components/<Composant>/README.md` | Les règles d'usage de chaque composant |
+| `assets/logos/hc-mark.svg` | Le symbole |

@@ -52,7 +52,7 @@ Quatre skills sont copiés dans [`.claude/skills/`](.claude/skills/) (version du
 | [`analyses/`](analyses/) | Signaux faibles et thèmes qui ressortent de l'ensemble des interviews |
 | [`prompts/signaux-faibles.md`](prompts/signaux-faibles.md) | Grille d'analyse appliquée à chaque interview |
 | [`marketing/`](marketing/) | Stratégies d'acquisition, avancées et stats |
-| [`design-system/`](design-system/) | Branding Ciao Comptable : logo, couleurs, typo, gabarits Instagram |
+| [`design-system/`](design-system/) | Design system Hello Comptable : tokens, typographie, composants et logo |
 | [`apps/app/`](apps/app/) | L'app (TanStack Start + D1), déployée sur [ciaocomptable.voila.dev](https://ciaocomptable.voila.dev) à chaque push sur `main` |
 | [`scripts/transcrire.py`](scripts/transcrire.py) | Transcription des audios avec ElevenLabs |
 
