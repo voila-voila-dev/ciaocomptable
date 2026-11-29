@@ -187,7 +187,7 @@ export function Navigation() {
       {mobile && (
         <div className="fixed inset-x-0 top-18 bottom-0 overflow-y-auto bg-creme px-5 pb-10 md:hidden">
           {RUBRIQUES.map((r) => (
-            <details key={r.cle} className="group border-b border-trait py-2" open={r.cle === "secteurs"}>
+            <details key={r.cle} className="group border-b border-trait py-2" open={r.cle === "createurs"}>
               <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-serif text-2xl font-bold">
                 {r.libelle}
                 <svg aria-hidden viewBox="0 0 24 24" className="size-4 transition group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m6 9 6 6 6-6" /></svg>

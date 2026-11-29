@@ -1,44 +1,35 @@
-// Les rubriques de la barre de navigation : chaque section (un secteur, une expertise, un type de clients)
-// a sa propre page, avec en tête les experts mis en avant.
-import { type Expert, hash, SECTEURS, teinte } from "./experts";
-import { CLIENTELES, EXPERTISES } from "./taxonomie";
+// Les rubriques de la barre de navigation (économie des créateurs) : chaque section (un profil de créateur,
+// un besoin) a sa propre page, avec en tête les experts mis en avant.
+import { BESOINS_CREATEURS, besoinsDe, min, PROFILS_CREATEURS, profilsDe } from "./createurs";
+import { type Expert, hash, teinte } from "./experts";
 
-export type CleRubrique = "secteurs" | "expertises" | "clients";
+export type CleRubrique = "createurs" | "besoins";
 
 export type Rubrique = {
   cle: CleRubrique;
   libelle: string;
   accroche: string;
-  // Comment parler de la section dans une phrase : « qui accompagnent déjà {des startups & tech} ».
   intro: (nom: string) => string;
   champ: (e: Expert) => string[];
-  sections: Record<string, string>; // nom → emoji
+  sections: Record<string, string>; // nom → (inutilisé, monogramme calculé)
 };
 
 export const RUBRIQUES: Rubrique[] = [
   {
-    cle: "secteurs",
-    libelle: "Secteurs",
-    accroche: "Des experts qui connaissent déjà votre métier",
-    intro: (n) => `Les experts-comptables qui ont déjà des clients dans le secteur « ${n} ».`,
-    champ: (e) => e.specialites,
-    sections: SECTEURS,
+    cle: "createurs",
+    libelle: "Créateurs",
+    accroche: "Des experts pour votre façon de créer",
+    intro: (n) => `Les experts-comptables les plus proches des besoins des ${min(n)}.`,
+    champ: (e) => profilsDe(e).map((p) => p.nom),
+    sections: Object.fromEntries(PROFILS_CREATEURS.map((p) => [p.nom, ""])),
   },
   {
-    cle: "expertises",
-    libelle: "Expertises",
-    accroche: "Le bon conseil pour le bon sujet",
-    intro: (n) => `Les experts-comptables qui conseillent sur « ${n} ».`,
-    champ: (e) => [...e.expertises, ...e.expertises_deduites],
-    sections: EXPERTISES,
-  },
-  {
-    cle: "clients",
-    libelle: "Clients",
-    accroche: "Ceux qui ont déjà des clients comme vous",
-    intro: (n) => `Les experts-comptables dont la clientèle, ce sont des « ${n} ».`,
-    champ: (e) => e.clienteles,
-    sections: CLIENTELES,
+    cle: "besoins",
+    libelle: "Besoins",
+    accroche: "Le bon conseil pour chaque sujet de créateur",
+    intro: (n) => `Les experts-comptables qui maîtrisent « ${n} », et la compétence sur laquelle ils s'appuient.`,
+    champ: (e) => besoinsDe(e).map((b) => b.nom),
+    sections: Object.fromEntries(BESOINS_CREATEURS.map((b) => [b.nom, ""])),
   },
 ];
 
@@ -70,16 +61,14 @@ export function sigle(nom: string) {
 export function sections(r: Rubrique, experts: Expert[]): Section[] {
   return Object.entries(r.sections)
     .map(([nom]) => ({ nom, emoji: sigle(nom), slug: slug(nom), teinte: teinte(nom), experts: experts.filter((e) => r.champ(e).includes(nom)) }))
-    .filter((s) => s.experts.length > 0)
-    .sort((a, b) => b.experts.length - a.experts.length);
+    .filter((s) => s.experts.length > 0);
 }
 
-// Les experts « À la une » d'une section : ceux qui paient pour sortir du lot.
-// Pas encore de vrais abonnés : pour la démo, on en tire jusqu'à 3 parmi les profils avec photo,
-// de façon stable mais différente d'une section à l'autre.
+// Les experts « À la une » d'une section : d'abord les spécialistes des créateurs vérifiés, puis, pour la démo,
+// jusqu'à 3 profils avec photo tirés de façon stable mais différente d'une section à l'autre.
 export function aLaUne(nom: string, experts: Expert[], n = 3): Expert[] {
   return experts
-    .filter((e) => e.photo && e.specialites.length > 0)
-    .sort((a, b) => hash(nom + a.id) - hash(nom + b.id))
+    .filter((e) => e.photo)
+    .sort((a, b) => Number(b.createur) - Number(a.createur) || hash(nom + a.id) - hash(nom + b.id))
     .slice(0, n);
 }

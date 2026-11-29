@@ -19,11 +19,12 @@ const champ = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice
 function reponsesPropres(v: unknown): Reponses {
   const o = (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
   const opt = (x: unknown) => champ(x, 60) || undefined;
+  const liste = (x: unknown) => (Array.isArray(x) ? x.map((b) => champ(b, 60)).filter(Boolean).slice(0, 8) : []);
   return {
     profil: opt(o.profil),
-    secteur: opt(o.secteur),
-    taille: opt(o.taille),
-    besoins: Array.isArray(o.besoins) ? o.besoins.map((b) => champ(b, 60)).filter(Boolean).slice(0, 5) : [],
+    etape: opt(o.etape),
+    revenus: liste(o.revenus),
+    besoins: liste(o.besoins),
     cabinet: opt(o.cabinet),
     zone: opt(o.zone),
   };

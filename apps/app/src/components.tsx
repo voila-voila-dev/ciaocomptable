@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { couverture, emoji, type Expert, roles, tailleCabinet, teinte } from "./experts";
-import { CLIENTELES, type Clientele } from "./taxonomie";
+import { besoinsDe } from "./createurs";
+import { couverture, type Expert, roles, tailleCabinet, teinte } from "./experts";
 
 export function Portrait({ expert, taille }: { expert: Expert; taille: "xs" | "s" | "l" }) {
   const dims = { xs: "size-10 text-sm", s: "size-16 text-xl", l: "size-32 text-4xl" }[taille];
@@ -48,6 +48,7 @@ export function Carte({ expert: e }: { expert: Expert }) {
   const badges = roles(e.titre);
   const taille = tailleCabinet(e.effectif);
   const nbExpertises = e.expertises.length + e.expertises_deduites.length;
+  const besoins = besoinsDe(e);
 
   return (
     <article className="group relative flex h-full flex-col rounded-xl bg-papier p-2 shadow-carte transition duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_-12px_rgba(34,34,32,0.18),0_0_0_1px_rgba(34,34,32,0.14)]">
@@ -119,8 +120,9 @@ export function Carte({ expert: e }: { expert: Expert }) {
         )}
 
         <div className="mt-3 flex gap-1.5 overflow-hidden [mask-image:linear-gradient(to_right,black_85%,transparent)]">
-          {e.specialites.length > 0 ? (
-            e.specialites.map((s) => <Etiquette key={s}>{s}</Etiquette>)
+          {e.createur && <BadgeCreateur />}
+          {besoins.length > 0 ? (
+            besoins.map((b) => <Etiquette key={b.cle}>{b.court}</Etiquette>)
           ) : (
             <span className="shrink-0 rounded-sm border border-trait px-3 py-1 text-xs font-bold text-encre-douce">
               Généraliste
@@ -153,5 +155,14 @@ export function Carte({ expert: e }: { expert: Expert }) {
         </div>
       </div>
     </article>
+  );
+}
+
+// Badge des experts vérifiés comme spécialistes de l'économie des créateurs.
+export function BadgeCreateur() {
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-ligne-cta bg-pistache px-2 py-1 font-mono text-[11px] font-medium tracking-wider whitespace-nowrap text-encre uppercase">
+      Spécialiste créateurs
+    </span>
   );
 }

@@ -1,6 +1,7 @@
 import { createFileRoute, getRouteApi, Link, notFound } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { Carte, Etiquette } from "../components";
+import { BadgeCreateur, Carte, Etiquette } from "../components";
+import { besoinsDe } from "../createurs";
 import { type Expert, roles, tailleCabinet } from "../experts";
 import { aLaUne, sectionDuSlug, sections, sigle, rubrique as trouverRubrique } from "../sections";
 
@@ -181,8 +182,9 @@ function CarteUne({ expert: e }: { expert: Expert }) {
             </p>
           )}
           <div className="mt-3 flex gap-1.5 overflow-hidden [mask-image:linear-gradient(to_right,black_85%,transparent)]">
-            {e.specialites.map((x) => (
-              <Etiquette key={x}>{x}</Etiquette>
+            {e.createur && <BadgeCreateur />}
+            {besoinsDe(e).map((b) => (
+              <Etiquette key={b.cle}>{b.court}</Etiquette>
             ))}
           </div>
           <div className="mt-auto pt-4">

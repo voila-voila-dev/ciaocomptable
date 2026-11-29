@@ -18,14 +18,16 @@ export type Expert = {
   clienteles: string[];
   typologie_clients: string | null;
   generaliste: boolean;
+  createur: boolean; // vérifié spécialiste de l'économie des créateurs (colonne createurs)
 };
 
-export type Ligne = Omit<Expert, "specialites" | "expertises" | "expertises_deduites" | "clienteles" | "generaliste"> & {
+export type Ligne = Omit<Expert, "specialites" | "expertises" | "expertises_deduites" | "clienteles" | "generaliste" | "createur"> & {
   specialites: string;
   expertises: string;
   expertises_deduites: string;
   clienteles: string;
   generaliste: number;
+  createurs?: number;
 };
 
 export const versExpert = (l: Ligne): Expert => ({
@@ -35,9 +37,10 @@ export const versExpert = (l: Ligne): Expert => ({
   expertises_deduites: [], // les expertises « probables » (déduites du secteur) ne sont plus montrées
   clienteles: JSON.parse(l.clienteles),
   generaliste: l.generaliste === 1,
+  createur: l.createurs === 1,
 });
 
-export const SQL_EXPERTS = "SELECT * FROM experts ORDER BY generaliste, photo IS NULL, nom";
+export const SQL_EXPERTS = "SELECT * FROM experts ORDER BY createurs DESC, generaliste, photo IS NULL, nom";
 
 export const listerExperts = createServerFn({ method: "GET" }).handler(async () => {
   // Les profils avec une spécialité d'abord, puis ceux avec photo.

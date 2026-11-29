@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Etiquette, Portrait } from "../components";
+import { BadgeCreateur, Portrait } from "../components";
+import { BESOINS_CREATEURS, couvre, profilsDe } from "../createurs";
 import { lireExpert, tailleCabinet } from "../experts";
-import { CLIENTELES, type Clientele, EXPERTISES, type Expertise } from "../taxonomie";
 
 export const Route = createFileRoute("/experts/$id")({
   // ?depuis=shortlist : on arrive de la shortlist du questionnaire, le lien retour y ramène.
@@ -32,6 +32,8 @@ function Fiche() {
   const e = Route.useLoaderData();
   const { depuis } = Route.useSearch();
   const taille = tailleCabinet(e.effectif);
+  const profils = profilsDe(e);
+  const sujets = BESOINS_CREATEURS.map((b) => ({ b, via: couvre(e, b) })).filter((x): x is { b: typeof x.b; via: string } => !!x.via);
   return (
     <>
       <main className="mx-auto max-w-3xl px-5 pt-26 pb-20">
@@ -53,6 +55,11 @@ function Fiche() {
                 {e.prenom} {e.nom}
               </h1>
               {e.titre && <p className="mt-1 text-encre-douce">{e.titre}</p>}
+              {e.createur && (
+                <p className="mt-2">
+                  <BadgeCreateur />
+                </p>
+              )}
               <p className="mt-2 font-bold">
                 {e.cabinet}
                 {e.ville && <span className="font-normal text-encre-douce"> · {e.ville}</span>}
@@ -60,46 +67,57 @@ function Fiche() {
             </div>
           </div>
 
-          <Bloc titre="Secteurs accompagnés">
-            {e.specialites.length > 0 ? (
+          {profils.length > 0 && (
+            <Bloc titre="Créateurs accompagnés">
               <div className="flex flex-wrap gap-2">
-                {e.specialites.map((s) => (
-                  <Link key={s} to="/" search={{ specialite: s }}>
-                    <Etiquette>{s}</Etiquette>
+                {profils.map((p) => (
+                  <Link
+                    key={p.cle}
+                    to="/"
+                    search={{ profil: p.cle }}
+                    className="rounded-sm border border-trait bg-pistache-clair px-3 py-1 text-sm font-medium hover:border-ligne-cta"
+                  >
+                    {p.nom}
                   </Link>
                 ))}
               </div>
+            </Bloc>
+          )}
+
+          <Bloc titre="Vos sujets qu'il maîtrise">
+            {sujets.length > 0 ? (
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {sujets.map(({ b, via }) => (
+                  <li key={b.cle}>
+                    <Link
+                      to="/"
+                      search={{ besoin: b.cle }}
+                      className="flex h-full flex-col rounded-lg border border-trait bg-creme px-4 py-2.5 hover:border-ligne-cta"
+                    >
+                      <span className="font-medium">{b.nom}</span>
+                      <span className="text-sm text-encre-douce">Grâce à : {via}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             ) : (
-              <p className="text-encre-douce">Généraliste : pas de secteur dominant repéré.</p>
+              <p className="text-encre-douce">Généraliste : pas de compétence repérée sur les sujets propres aux créateurs.</p>
             )}
           </Bloc>
 
           <Bloc titre="Ses clients">
             <div className="flex flex-wrap gap-2">
               {e.clienteles.map((c) => (
-                <Link
-                  key={c}
-                  to="/"
-                  search={{ clientele: c }}
-                  className="rounded-sm border border-trait px-3 py-1 text-sm font-medium hover:border-encre/40"
-                >
+                <span key={c} className="rounded-sm border border-trait px-3 py-1 text-sm font-medium">
                   {c}
-                </Link>
+                </span>
               ))}
             </div>
           </Bloc>
 
           {e.expertises.length > 0 && (
-            <Bloc titre="Expertises">
-              <ul className="grid gap-2 sm:grid-cols-2">
-                {e.expertises.map((x) => (
-                  <li key={x}>
-                    <Link to="/" search={{ expertise: x }} className="flex items-center gap-2 rounded-lg bg-creme px-4 py-2.5">
-                                            <span className="font-medium">{x}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <Bloc titre="Toutes ses compétences">
+              <p className="text-encre-douce">{e.expertises.join(" · ")}</p>
             </Bloc>
           )}
 

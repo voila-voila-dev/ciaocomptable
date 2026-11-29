@@ -6,14 +6,14 @@ import { tailleCabinet } from "../experts";
 import {
   BESOINS,
   CABINETS,
+  ETAPES,
   type Option,
   PROFILS,
   type Reponses,
   type Resultat,
+  REVENUS,
   SANS_BESOIN,
-  SECTEURS_OPTIONS,
   shortlist,
-  TAILLES,
   ZONES,
 } from "../matching";
 
@@ -22,45 +22,51 @@ export const Route = createFileRoute("/trouver")({
   component: Trouver,
 });
 
-type Cle = "profil" | "secteur" | "taille" | "besoins" | "cabinet" | "zone";
+type Cle = "profil" | "etape" | "revenus" | "besoins" | "cabinet" | "zone";
 type Etape =
   | { id: Cle; question: string; aide?: string; options: Option[]; multi?: number; colonnes?: boolean }
   | { id: "contact" };
 
-// Les questions s'adaptent : pas de secteur pour une asso ou un investisseur immo, pas de taille pour un freelance.
-function etapes(r: Reponses): Etape[] {
-  const liste: Etape[] = [
+const REPONSES_VIDES: Reponses = { revenus: [], besoins: [] };
+
+// Les questions pour un créateur : qui, où il en est, d'où viennent ses revenus, ce qu'il attend.
+function etapes(_r: Reponses): Etape[] {
+  return [
     { id: "profil", question: "Pour commencer, vous êtes plutôt…", options: PROFILS, colonnes: true },
+    { id: "etape", question: "Où en êtes-vous ?", options: ETAPES, colonnes: true },
+    {
+      id: "revenus",
+      question: "D'où viennent vos revenus ?",
+      aide: "Plusieurs choix possibles.",
+      options: REVENUS,
+      multi: REVENUS.length,
+      colonnes: true,
+    },
+    {
+      id: "besoins",
+      question: "Qu'attendez-vous de votre comptable ?",
+      aide: "Jusqu'à 3 choix.",
+      options: BESOINS,
+      multi: 3,
+      colonnes: true,
+    },
+    { id: "cabinet", question: "À quoi ressemble votre cabinet idéal ?", options: CABINETS },
+    { id: "zone", question: "Où êtes-vous situé ?", aide: "Pour pouvoir passer au cabinet si vous le souhaitez.", options: ZONES },
+    { id: "contact" },
   ];
-  if (r.profil !== "asso" && r.profil !== "immo")
-    liste.push({ id: "secteur", question: "Dans quel secteur travaillez-vous ?", aide: "Nous cherchons ceux qui ont déjà des clients comme vous.", options: SECTEURS_OPTIONS, colonnes: true });
-  if (r.profil !== "freelance" && r.profil !== "immo" && r.profil !== "lance")
-    liste.push({ id: "taille", question: "Vous êtes combien dans l'équipe ?", options: TAILLES });
-  liste.push({
-    id: "besoins",
-    question: "Qu'attendez-vous de votre comptable ?",
-    aide: "Jusqu'à 3 choix.",
-    options: BESOINS.filter((b) => (r.profil === "immo" ? ["compta", "immo", "holding", "international"].includes(b.valeur) : b.valeur !== "subventions" || r.profil === "asso")),
-    multi: 3,
-    colonnes: true,
-  });
-  liste.push({ id: "cabinet", question: "À quoi ressemble votre cabinet idéal ?", options: CABINETS });
-  liste.push({ id: "zone", question: "Où êtes-vous situé ?", aide: "Pour pouvoir passer au cabinet si vous le souhaitez.", options: ZONES });
-  liste.push({ id: "contact" });
-  return liste;
 }
 
 const LETTRES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 // La shortlist est gardée pour l'onglet : en revenant d'un profil (bouton retour du navigateur ou lien
 // « Retour à ma shortlist »), on retrouve la liste au lieu de repartir de la première question.
-const MEMOIRE = "hellocompta:shortlist";
+const MEMOIRE = "hellocompta:selection-createurs";
 type Memoire = { r: Reponses; fini: { prenom: string; telephone: string } };
 
 function lireMemoire(): Memoire | null {
   try {
     const m = JSON.parse(sessionStorage.getItem(MEMOIRE) ?? "null") as Memoire | null;
-    return m && Array.isArray(m.r?.besoins) && m.fini?.prenom ? m : null;
+    return m && Array.isArray(m.r?.besoins) && Array.isArray(m.r?.revenus) && m.fini?.prenom ? m : null;
   } catch {
     return null;
   }
@@ -76,7 +82,7 @@ function ecrireMemoire(m: Memoire | null) {
 
 function Trouver() {
   const experts = getRouteApi("__root__").useLoaderData();
-  const [r, setR] = useState<Reponses>({ besoins: [] });
+  const [r, setR] = useState<Reponses>(REPONSES_VIDES);
   const [i, setI] = useState(0);
   const [fini, setFini] = useState<{ prenom: string; telephone: string } | null>(null);
   // Rendu masqué tant qu'on n'a pas regardé s'il y a une shortlist en mémoire (évite d'afficher la question 1 une fraction de seconde).
@@ -98,7 +104,7 @@ function Trouver() {
   const recommencer = () => {
     ecrireMemoire(null);
     setFini(null);
-    setR({ besoins: [] });
+    setR(REPONSES_VIDES);
     setI(0);
     window.scrollTo({ top: 0 });
   };
@@ -136,15 +142,15 @@ function Trouver() {
             numero={i + 1}
             valeur={r[etape.id]}
             choisir={(v) => {
-              if (etape.multi) {
-                const avant = r.besoins;
+              if (etape.multi && (etape.id === "besoins" || etape.id === "revenus")) {
+                const avant = r[etape.id];
                 const apres =
                   v === SANS_BESOIN
                     ? [SANS_BESOIN]
                     : avant.includes(v)
                       ? avant.filter((b) => b !== v)
                       : [...avant.filter((b) => b !== SANS_BESOIN), v].slice(-etape.multi);
-                setR({ ...r, besoins: apres });
+                setR({ ...r, [etape.id]: apres });
               } else {
                 setR({ ...r, [etape.id]: v });
                 setTimeout(suivant, 280);

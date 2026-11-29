@@ -1,61 +1,41 @@
-// Questionnaire « Trouver mon comptable » et calcul de la shortlist.
+// Questionnaire « Trouver mon comptable » (économie des créateurs) et calcul de la sélection.
+import { BESOINS_CREATEURS, type Besoin, besoin, couvre, min, PROFILS_CREATEURS, profilCreateur } from "./createurs";
 import type { Expert } from "./experts";
-import { SECTEURS } from "./experts";
-import type { Clientele, Expertise } from "./taxonomie";
 
 export type Reponses = {
-  profil?: string;
-  secteur?: string;
-  taille?: string;
-  besoins: string[];
+  profil?: string; // clé de PROFILS_CREATEURS
+  etape?: string; // où en est la personne
+  revenus: string[]; // d'où viennent ses revenus
+  besoins: string[]; // clés de BESOINS_CREATEURS (ou SANS_BESOIN)
   cabinet?: string;
   zone?: string;
 };
 
 export type Option = { valeur: string; texte: string; emoji: string; aide?: string };
 
-export const PROFILS: (Option & { clientele: Clientele })[] = [
-  { valeur: "lance", emoji: "", texte: "Je me lance", aide: "Création ou reprise", clientele: "Créateurs & startups" },
-  { valeur: "freelance", emoji: "", texte: "Freelance ou indépendant", clientele: "Freelances & indépendants" },
-  { valeur: "tpe", emoji: "", texte: "TPE, artisan ou commerçant", clientele: "TPE, artisans & commerçants" },
-  { valeur: "pme", emoji: "", texte: "PME qui grandit", clientele: "PME" },
-  { valeur: "groupe", emoji: "", texte: "ETI ou groupe", clientele: "ETI & groupes" },
-  { valeur: "liberal", emoji: "", texte: "Profession libérale", aide: "Santé, droit, conseil…", clientele: "Professions libérales" },
-  { valeur: "asso", emoji: "", texte: "Association", clientele: "Associations & ESS" },
-  { valeur: "immo", emoji: "", texte: "J'investis dans l'immobilier", aide: "LMNP, SCI", clientele: "Investisseurs immobiliers" },
+export const PROFILS: Option[] = PROFILS_CREATEURS.map((p) => ({ valeur: p.cle, texte: p.nom, aide: p.aide, emoji: "" }));
+
+// Où en est la personne : chaque étape appelle des besoins.
+export const ETAPES: (Option & { besoins: string[] })[] = [
+  { valeur: "lance", emoji: "", texte: "Je me lance", aide: "Premiers revenus, pas encore de statut", besoins: ["statut"] },
+  { valeur: "micro", emoji: "", texte: "Je suis en micro-entreprise", aide: "Et je me demande si c'est encore le bon statut", besoins: ["statut", "tva"] },
+  { valeur: "societe", emoji: "", texte: "J'ai une société", aide: "SASU, EURL…", besoins: ["statut"] },
+  { valeur: "equipe", emoji: "", texte: "J'ai une équipe ou plusieurs sociétés", aide: "Salariés, freelances, holding", besoins: ["equipe", "croissance"] },
 ];
 
-export const AUTRE_SECTEUR = "autre";
-export const SECTEURS_OPTIONS: Option[] = [
-  ...Object.entries(SECTEURS)
-    .filter(([s]) => s !== "Associations & ESS" && s !== "Immobilier & patrimoine")
-    .map(([s, emoji]) => ({ valeur: s, texte: s, emoji })),
-  { valeur: AUTRE_SECTEUR, texte: "Autre chose", emoji: "" },
-];
-
-export const TAILLES: Option[] = [
-  { valeur: "1", emoji: "", texte: "Juste moi" },
-  { valeur: "2-10", emoji: "", texte: "2 à 10 personnes" },
-  { valeur: "11-50", emoji: "", texte: "11 à 50 personnes" },
-  { valeur: "50+", emoji: "", texte: "Plus de 50 personnes" },
+// D'où viennent les revenus : chaque source appelle un besoin.
+export const REVENUS: (Option & { besoin: string })[] = [
+  { valeur: "plateformes", emoji: "", texte: "Les plateformes", aide: "YouTube, TikTok, Twitch, Instagram", besoin: "plateformes" },
+  { valeur: "marques", emoji: "", texte: "Les marques", aide: "Sponsoring, placements de produit", besoin: "marques" },
+  { valeur: "ventes", emoji: "", texte: "Mes ventes", aide: "Produits, formations, abonnements", besoin: "tva" },
+  { valeur: "clients", emoji: "", texte: "Des clients", aide: "Montage, production, prestations", besoin: "statut" },
+  { valeur: "droits", emoji: "", texte: "Des droits d'auteur", aide: "Illustration, photo, musique, écriture", besoin: "auteur" },
 ];
 
 export const SANS_BESOIN = "compta";
-export const BESOINS: (Option & { expertise?: Expertise })[] = [
+export const BESOINS: Option[] = [
   { valeur: SANS_BESOIN, emoji: "", texte: "Une compta propre, sans prise de tête" },
-  { valeur: "creation", emoji: "", texte: "Créer ou reprendre une boîte", expertise: "Création & reprise d'entreprise" },
-  { valeur: "remuneration", emoji: "", texte: "Me payer au mieux (salaire, dividendes)", expertise: "Rémunération & fiscalité du dirigeant" },
-  { valeur: "paie", emoji: "", texte: "Embaucher, gérer la paie", expertise: "Paie, RH & droit social" },
-  { valeur: "tresorerie", emoji: "", texte: "Piloter ma tréso, avoir un vrai DAF", expertise: "Pilotage, trésorerie & DAF externalisé" },
-  { valeur: "levee", emoji: "", texte: "Lever des fonds, trouver un financement", expertise: "Levée de fonds & financement" },
-  { valeur: "holding", emoji: "", texte: "Monter une holding", expertise: "Holding & structuration de groupe" },
-  { valeur: "immo", emoji: "", texte: "Investir dans l'immo (LMNP, SCI)", expertise: "Patrimoine & immobilier (LMNP, SCI)" },
-  { valeur: "international", emoji: "", texte: "Bosser avec l'étranger, m'expatrier", expertise: "Fiscalité internationale & expatriation" },
-  { valeur: "ecommerce", emoji: "", texte: "Vendre en ligne (TVA, marketplaces)", expertise: "TVA & e-commerce" },
-  { valeur: "cir", emoji: "", texte: "Financer ma R&D (CIR, CII)", expertise: "CIR, CII & innovation" },
-  { valeur: "transmission", emoji: "", texte: "Vendre ou transmettre ma boîte", expertise: "Transmission & cession" },
-  { valeur: "difficulte", emoji: "", texte: "Traverser une passe difficile", expertise: "Entreprises en difficulté" },
-  { valeur: "subventions", emoji: "", texte: "Gérer subventions et bénévoles", expertise: "Gestion associative & subventions" },
+  ...BESOINS_CREATEURS.map((b) => ({ valeur: b.cle, texte: b.nom, aide: b.aide, emoji: "" })),
 ];
 
 export const CABINETS: Option[] = [
@@ -84,40 +64,46 @@ function tailleCab(effectif: string | null) {
   return max <= 1 ? "solo" : max <= 10 ? "solo-humain" : max <= 50 ? "humain" : "gros";
 }
 
-// Minuscule en tête, sauf les sigles (PME, CIR…).
-const min = (s: string) => (/^[A-Z]{2}/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
-
 export type Resultat = { expert: Expert; score: number; raisons: string[] };
 
-// Une note par expert : ce qu'il a en commun avec la personne, avec la raison à afficher pour chaque point.
+// Une note par expert : ce qui le rapproche de la personne, avec la raison à afficher pour chaque point.
+// Les besoins choisis explicitement comptent plus que ceux déduits du profil, de l'étape et des revenus.
 export function shortlist(experts: Expert[], r: Reponses, n = 5): Resultat[] {
-  const profil = PROFILS.find((p) => p.valeur === r.profil);
-  const secteur =
-    r.profil === "asso" ? "Associations & ESS" : r.profil === "immo" ? "Immobilier & patrimoine" : r.secteur;
-  const besoins = BESOINS.filter((b) => r.besoins.includes(b.valeur) && b.expertise);
-  if (r.profil === "lance" && !besoins.some((b) => b.valeur === "creation"))
-    besoins.push(BESOINS.find((b) => b.valeur === "creation")!);
+  const profil = r.profil ? profilCreateur(r.profil) : undefined;
+  const explicites = r.besoins.map(besoin).filter((b): b is Besoin => !!b);
+  const deduits = [
+    ...(ETAPES.find((x) => x.valeur === r.etape)?.besoins ?? []),
+    ...r.revenus.map((v) => REVENUS.find((x) => x.valeur === v)?.besoin ?? ""),
+    ...(profil?.besoins.slice(0, 2) ?? []),
+  ]
+    .map(besoin)
+    .filter((b): b is Besoin => !!b && !explicites.includes(b));
+  const deduitsUniques = [...new Set(deduits)];
 
   const notes = experts.map((e) => {
     let score = 0;
     const raisons: string[] = [];
-    if (secteur && secteur !== AUTRE_SECTEUR && e.specialites.includes(secteur)) {
-      score += 5;
-      raisons.push(`Spécialiste ${min(secteur)}`);
+    if (e.createur) {
+      score += 6;
+      raisons.push("Spécialiste de l'économie des créateurs");
     }
-    if (profil && e.clienteles.includes(profil.clientele)) {
-      score += 3;
-      raisons.push(`Accompagne déjà des ${min(profil.clientele)}`);
-    }
-    if ((r.taille === "11-50" && e.clienteles.includes("PME")) || (r.taille === "50+" && e.clienteles.includes("ETI & groupes")))
-      score += 1;
-    for (const b of besoins) {
-      if (e.expertises.includes(b.expertise!)) {
+    for (const b of explicites) {
+      const via = couvre(e, b);
+      if (via) {
         score += 3;
-        raisons.push(`Expert en ${min(b.expertise!)}`);
-      } else if (e.expertises_deduites.includes(b.expertise!)) {
+        if (!e.createur) raisons.push(`${b.court} : ${via}`);
+      }
+    }
+    const clientele = profil?.clienteles.find((c) => e.clienteles.includes(c));
+    if (clientele) {
+      score += 2;
+      raisons.push(`Accompagne déjà des ${min(clientele)}`);
+    }
+    for (const b of deduitsUniques) {
+      const via = couvre(e, b);
+      if (via) {
         score += 1.5;
-        raisons.push(`Connaît bien : ${min(b.expertise!)}`);
+        if (!e.createur) raisons.push(`${b.court} : ${via}`);
       }
     }
     const cab = tailleCab(e.effectif);
@@ -125,14 +111,13 @@ export function shortlist(experts: Expert[], r: Reponses, n = 5): Resultat[] {
       score += 1.5;
       raisons.push(r.cabinet === "solo" ? "Un interlocuteur unique" : r.cabinet === "humain" ? "Cabinet à taille humaine" : "Une équipe large");
     }
-    if (r.taille === "50+" && cab === "solo") score -= 1;
+    if (r.etape === "equipe" && cab === "solo") score -= 1;
     if (r.zone && r.zone !== "visio" && zoneDe(e.ville) === r.zone) {
       score += 1;
       raisons.push(`Près de chez vous${e.ville && e.ville !== "Nantes Métropole" ? `, à ${e.ville}` : ""}`);
     }
     if (e.photo) score += 0.3;
-    if (e.generaliste && secteur && secteur !== AUTRE_SECTEUR) score -= 0.5;
-    return { expert: e, score, raisons: raisons.slice(0, 3) };
+    return { expert: e, score, raisons: [...new Set(raisons)].slice(0, 3) };
   });
   return notes.sort((a, b) => b.score - a.score).slice(0, n);
 }

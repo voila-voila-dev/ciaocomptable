@@ -1,22 +1,38 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Portrait } from "./components";
+import { PROFILS_CREATEURS } from "./createurs";
 import type { Expert } from "./experts";
 
-export type Filtre = { specialite?: string; clientele?: string; expertise?: string };
+export type Filtre = { profil?: string; besoin?: string };
 
-// Le mot qui tourne dans le titre.
-const MOTS = ["votre métier", "votre startup", "votre restaurant", "votre chantier", "votre levée de fonds", "votre expatriation", "votre LMNP"];
-
-// Pastilles flottantes : chacune applique un vrai filtre de l'annuaire.
-const PASTILLES: { texte: string; filtre: Filtre; place: string; teinte: string; delai: string }[] = [
-  { texte: "Startups & tech", filtre: { specialite: "Startups & tech" }, place: "left-[3%] top-[22%]", teinte: "bg-papier", delai: "0s" },
-  { texte: "Restaurants", filtre: { specialite: "Hôtellerie-restauration (CHR)" }, place: "left-[8%] top-[58%]", teinte: "bg-papier", delai: "-1.5s" },
-  { texte: "Freelances", filtre: { clientele: "Freelances & indépendants" }, place: "left-[1%] top-[84%]", teinte: "bg-papier", delai: "-3s" },
-  { texte: "Expatriation", filtre: { expertise: "Fiscalité internationale & expatriation" }, place: "right-[3%] top-[20%]", teinte: "bg-papier", delai: "-0.8s" },
-  { texte: "Levée de fonds", filtre: { expertise: "Levée de fonds & financement" }, place: "right-[7%] top-[55%]", teinte: "bg-papier", delai: "-2.2s" },
-  { texte: "LMNP & SCI", filtre: { expertise: "Patrimoine & immobilier (LMNP, SCI)" }, place: "right-[1%] top-[82%]", teinte: "bg-papier", delai: "-3.6s" },
+// Le mot qui tourne dans le titre : « L'expert-comptable qui comprend {vos revenus YouTube}. »
+const MOTS = [
+  "vos revenus YouTube",
+  "vos contrats de marque",
+  "votre statut d'artiste-auteur",
+  "vos revenus Twitch",
+  "votre studio de montage",
+  "votre TVA sur TikTok",
+  "votre agence",
 ];
+
+// Pastilles flottantes : un profil de créateur chacune, qui filtre l'annuaire.
+const PLACES = [
+  "left-[3%] top-[7%]",
+  "left-[8%] top-[58%]",
+  "left-[1%] top-[84%]",
+  "right-[3%] top-[7%]",
+  "right-[7%] top-[55%]",
+  "right-[1%] top-[82%]",
+];
+const PASTILLES = PROFILS_CREATEURS.map((p, n) => ({
+  texte: p.court,
+  filtre: { profil: p.cle } as Filtre,
+  place: PLACES[n % PLACES.length],
+  teinte: "bg-papier",
+  delai: `${-n * 0.7}s`,
+}));
 
 function MotTournant() {
   const [i, setI] = useState(0);
@@ -80,7 +96,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
             <span className="relative inline-flex size-2.5 rounded-full bg-basilic" />
           </span>
           <span>
-            <strong>Experts-comptables</strong> partout en France
+            <strong>Experts-comptables</strong> pour les créateurs de contenu
           </span>
           <span aria-hidden className="text-encre-douce">→</span>
         </a>
@@ -89,7 +105,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
           className="apparait mx-auto mt-7 max-w-5xl font-serif text-5xl leading-[1.05] font-bold tracking-tight text-balance sm:text-7xl"
           style={{ animationDelay: "80ms" }}
         >
-          Trouvez le conseiller qui connaît
+          L'expert-comptable qui comprend
           <span className="block">
             <MotTournant />
           </span>
@@ -99,7 +115,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
           className="apparait mx-auto mt-6 max-w-2xl text-lg text-encre-douce sm:text-xl"
           style={{ animationDelay: "160ms" }}
         >
-          Pas un expert-comptable au hasard : celui qui a déjà des clients comme vous. Filtrez par secteur, type de clients et expertise.
+          Influenceurs, YouTubeurs, podcasteurs, monteurs, agences : nous vous mettons en relation avec l'expert-comptable qui maîtrise vos sujets, des revenus des plateformes aux contrats de marque.
         </p>
 
         <div
