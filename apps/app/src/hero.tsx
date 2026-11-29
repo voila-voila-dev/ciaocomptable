@@ -27,9 +27,9 @@ function MotTournant() {
   }, []);
   return (
     <span className="relative inline-block whitespace-nowrap">
-      <span key={i} className="mot-entre relative isolate inline-block text-basilic italic">
+      <span key={i} className="mot-entre relative isolate inline-block text-encre italic">
         {MOTS[i]}
-        <span aria-hidden className="surligneur absolute inset-x-[-0.08em] bottom-[0.08em] -z-10 h-[0.32em] rounded-full bg-pistache" />
+        <span aria-hidden className="surligneur absolute inset-x-[-0.06em] top-1/2 -z-10 h-[0.76em] -translate-y-[46%] bg-pistache" />
       </span>
       .
     </span>
@@ -64,7 +64,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
             className={`flotte absolute hidden xl:block ${p.place}`}
           >
             <span
-              className={`${p.teinte} block rounded-full border border-encre/10 px-4 py-2 text-sm font-bold shadow-carte backdrop-blur transition hover:scale-110 hover:shadow-lg`}
+              className={`${p.teinte} block rounded-sm border border-encre/10 px-4 py-2 text-sm font-bold shadow-carte backdrop-blur transition hover:scale-110 hover:shadow-lg`}
             >
               {p.texte}
             </span>
@@ -73,7 +73,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
 
         <a
           href="#annuaire"
-          className="apparait inline-flex items-center gap-2 rounded-full border border-encre/10 bg-papier/70 py-1.5 pr-4 pl-2 text-sm font-medium shadow-sm backdrop-blur transition hover:bg-papier"
+          className="apparait inline-flex items-center gap-2 rounded-sm border border-encre/10 bg-papier/70 py-1.5 pr-4 pl-2 text-sm font-medium shadow-sm backdrop-blur transition hover:bg-papier"
         >
           <span className="relative flex size-2.5">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-basilic/60" />
@@ -109,7 +109,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
           <div className="flex flex-col items-center gap-2">
             <Link
               to="/trouver"
-              className="group inline-flex items-center gap-2 rounded-full bg-encre px-7 py-3.5 font-bold text-creme shadow-carte transition hover:-translate-y-0.5 hover:bg-basilic"
+              className="group inline-flex items-center gap-2 rounded-sm bg-pistache px-7 py-3.5 font-semibold text-encre shadow-sm transition hover:-translate-y-0.5 hover:bg-jaune-survol border border-ligne-cta"
             >
               Trouver mon comptable
               <span aria-hidden className="transition group-hover:translate-x-1">→</span>
@@ -146,7 +146,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
               key={p.texte}
               type="button"
               onClick={() => choisir(p.filtre)}
-              className={`${p.teinte} rounded-full border border-encre/10 px-3.5 py-1.5 text-sm font-bold transition active:scale-95`}
+              className={`${p.teinte} rounded-sm border border-encre/10 px-3.5 py-1.5 text-sm font-bold transition active:scale-95`}
             >
               {p.texte}
             </button>

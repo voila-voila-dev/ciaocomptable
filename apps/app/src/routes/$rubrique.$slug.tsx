@@ -117,7 +117,7 @@ function PageSection() {
                   key={v.slug}
                   to="/$rubrique/$slug"
                   params={{ rubrique: r.cle, slug: v.slug }}
-                  className={`${v.teinte} rounded-full px-4 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:shadow-carte`}
+                  className={`${v.teinte} rounded-sm px-4 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:shadow-carte`}
                 >
                   {v.emoji} {v.nom} <span className="ml-1 font-medium text-encre/60">{v.experts.length}</span>
                 </Link>
@@ -159,7 +159,7 @@ function CarteUne({ expert: e }: { expert: Expert }) {
             <img src={e.photo} alt="" className="size-full object-cover transition duration-500 group-hover:scale-105" />
           )}
           <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-encre/70 via-encre/0 to-encre/20" />
-          <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-citron px-3 py-1.5 text-xs font-extrabold text-encre shadow-sm">
+          <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-sm bg-citron px-3 py-1.5 text-xs font-extrabold text-encre shadow-sm">
             ★ À la une
           </span>
           <div className="absolute inset-x-4 bottom-4 text-creme">
@@ -186,7 +186,7 @@ function CarteUne({ expert: e }: { expert: Expert }) {
             ))}
           </div>
           <div className="mt-auto pt-4">
-            <span className="flex items-center justify-center gap-1.5 rounded-full bg-encre py-3 text-sm font-bold text-creme transition group-hover:bg-basilic">
+            <span className="flex items-center justify-center gap-1.5 rounded-sm bg-encre py-3 text-sm font-bold text-creme transition group-hover:bg-basilic">
               Voir le profil <span aria-hidden className="transition group-hover:translate-x-1">→</span>
             </span>
           </div>

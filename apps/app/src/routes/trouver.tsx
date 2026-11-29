@@ -225,7 +225,7 @@ function Question(props: {
 
       <div className="mt-8 flex items-center gap-4">
         {props.retour && (
-          <button type="button" onClick={props.retour} className="rounded-full px-4 py-3 font-bold text-encre-douce hover:text-encre">
+          <button type="button" onClick={props.retour} className="rounded-sm px-4 py-3 font-bold text-encre-douce hover:text-encre">
             ← Retour
           </button>
         )}
@@ -234,7 +234,7 @@ function Question(props: {
             type="button"
             disabled={!peutContinuer}
             onClick={props.suivant}
-            className="rounded-full bg-encre px-7 py-3.5 font-bold text-creme shadow-carte transition hover:bg-basilic disabled:opacity-30"
+            className="rounded-sm bg-pistache px-7 py-3.5 font-semibold text-encre shadow-sm transition hover:bg-jaune-survol disabled:opacity-30 border border-ligne-cta"
           >
             Continuer
           </button>
@@ -294,7 +294,7 @@ function Contact(props: {
             </div>
           ))}
         </div>
-        <span className="rounded-full bg-pistache px-3 py-1 text-sm font-bold text-basilic">✨ Shortlist prête</span>
+        <span className="rounded-sm bg-pistache px-3 py-1 text-sm font-bold text-basilic">✨ Shortlist prête</span>
       </div>
       <h1 className="mt-5 font-serif text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
         On a trouvé {top.length} comptables faits pour toi.
@@ -310,13 +310,13 @@ function Contact(props: {
         <input name="email" type="email" required autoComplete="email" placeholder="Email" className={champ} />
         {erreur && <p className="text-sm font-bold text-framboise sm:col-span-2">{erreur}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-4 sm:col-span-2">
-          <button type="button" onClick={props.retour} className="rounded-full px-4 py-3 font-bold text-encre-douce hover:text-encre">
+          <button type="button" onClick={props.retour} className="rounded-sm px-4 py-3 font-bold text-encre-douce hover:text-encre">
             ← Retour
           </button>
           <button
             type="submit"
             disabled={envoi}
-            className="group inline-flex items-center gap-2 rounded-full bg-encre px-7 py-3.5 font-bold text-creme shadow-carte transition hover:-translate-y-0.5 hover:bg-basilic disabled:opacity-50"
+            className="group inline-flex items-center gap-2 rounded-sm bg-pistache px-7 py-3.5 font-semibold text-encre shadow-sm transition hover:-translate-y-0.5 hover:bg-jaune-survol disabled:opacity-50 border border-ligne-cta"
           >
             {envoi ? "Un instant…" : "Voir ma shortlist"}
             <span aria-hidden className="transition group-hover:translate-x-1">→</span>
@@ -345,7 +345,7 @@ function Shortlist({
   if (!premier) return null;
   return (
     <section className="apparait">
-      <span className="rounded-full bg-pistache px-3 py-1 text-sm font-bold text-basilic">✓ C'est noté, {prenom} !</span>
+      <span className="rounded-sm bg-pistache px-3 py-1 text-sm font-bold text-basilic">✓ C'est noté, {prenom} !</span>
       <h1 className="mt-4 font-serif text-4xl leading-tight font-bold tracking-tight sm:text-5xl">Ta shortlist</h1>
       <p className="mt-3 text-lg text-encre-douce">
         On t'appelle au <strong className="text-encre">{telephone}</strong> sous 24 h pour caler tes premiers rendez-vous avec eux.
@@ -410,7 +410,7 @@ function Fiche({ resultat: { expert: e, raisons }, grande, rang }: { resultat: R
         </p>
         <ul className={`mt-3 flex flex-wrap gap-1.5 ${grande ? "" : "max-sm:hidden"}`}>
           {raisons.map((t) => (
-            <li key={t} className="rounded-full bg-pistache-clair px-2.5 py-1 text-xs font-bold text-basilic">
+            <li key={t} className="rounded-sm bg-pistache-clair px-2.5 py-1 text-xs font-bold text-basilic">
               ✓ {t}
             </li>
           ))}

@@ -108,7 +108,7 @@ function Cabinets() {
               value={q ?? ""}
               onChange={(ev) => filtrer({ q: ev.target.value || undefined })}
               placeholder="Cabinet, expert, ville, métier… (ex. : restaurant, LMNP, médecin)"
-              className="w-full rounded-full border border-trait bg-creme py-3 pr-5 pl-12 outline-none focus:border-basilic"
+              className="w-full rounded-sm border border-trait bg-creme py-3 pr-5 pl-12 outline-none focus:border-basilic"
             />
           </label>
         </div>
@@ -159,7 +159,7 @@ function Cabinets() {
           <button
             type="button"
             onClick={() => setNb(nb + PAR_PAGE * 2)}
-            className="rounded-full bg-basilic px-6 py-3 font-bold text-creme"
+            className="rounded-sm bg-basilic px-6 py-3 font-bold text-creme"
           >
             Voir plus ({resultats.length - nb} restants)
           </button>
@@ -227,12 +227,12 @@ function CarteCabinet({ cabinet: c, dep }: { cabinet: Cabinet; dep: string }) {
           <Etiquette key={s}>{s}</Etiquette>
         ))}
         {c.expertises.slice(0, 3).map((x) => (
-          <span key={x} className="shrink-0 rounded-full bg-creme px-3 py-1 text-xs font-medium whitespace-nowrap">
+          <span key={x} className="shrink-0 rounded-sm bg-creme px-3 py-1 text-xs font-medium whitespace-nowrap">
             {EXPERTISES[x as Expertise]} {x}
           </span>
         ))}
         {c.reseau && (
-          <span className="shrink-0 rounded-full border border-trait px-3 py-1 text-xs font-bold whitespace-nowrap text-encre-douce">
+          <span className="shrink-0 rounded-sm border border-trait px-3 py-1 text-xs font-bold whitespace-nowrap text-encre-douce">
             🏙️ Réseau
           </span>
         )}
@@ -254,7 +254,7 @@ function Choix(props: {
       <select
         value={props.valeur ?? ""}
         onChange={(ev) => props.onChange(ev.target.value || undefined)}
-        className={`w-full appearance-none rounded-full border py-3 pr-11 pl-5 font-medium ${
+        className={`w-full appearance-none rounded-sm border py-3 pr-11 pl-5 font-medium ${
           props.valeur && props.tous ? "border-basilic bg-pistache-clair" : "border-trait bg-creme"
         }`}
       >

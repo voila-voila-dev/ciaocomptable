@@ -62,7 +62,7 @@ export function Navigation() {
   return (
     <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={fermerBientot} onMouseEnter={() => clearTimeout(fermeture.current)}>
       <div
-        className={`transition-colors duration-300 ${plein ? "border-b border-encre/5 bg-creme/85 backdrop-blur-xl" : "border-b border-transparent"}`}
+        className={`border-b border-trait transition-colors duration-300 ${plein ? "bg-pistache-clair/95 backdrop-blur-xl" : "bg-pistache-clair"}`}
       >
         <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5">
           <Link to="/" aria-label="HelloCompta, accueil" onClick={fermer} className="shrink-0">
@@ -70,10 +70,10 @@ export function Navigation() {
           </Link>
 
           {/* Onglets (ordinateur) */}
-          <div className="relative hidden items-center rounded-full border border-encre/10 bg-papier/70 p-1 shadow-sm backdrop-blur md:flex">
+          <div className="relative hidden items-center gap-0.5 p-1 md:flex">
             <span
               aria-hidden
-              className="absolute top-1 bottom-1 rounded-full bg-encre transition-all duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+              className="absolute top-1 bottom-1 rounded-sm border border-trait bg-papier shadow-sm transition-all duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
               style={{ left: pastille?.x ?? 0, width: pastille?.l ?? 0, opacity: ouvert ? 1 : 0 }}
             />
             {RUBRIQUES.map((r) => (
@@ -88,8 +88,8 @@ export function Navigation() {
                 onMouseEnter={() => ouvrir(r.cle)}
                 onFocus={() => ouvrir(r.cle)}
                 onClick={() => (ouvert === r.cle ? setOuvert(null) : ouvrir(r.cle))}
-                className={`relative flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition-colors duration-300 ${
-                  ouvert === r.cle ? "text-creme" : "text-encre hover:text-basilic"
+                className={`relative flex items-center gap-1.5 rounded-sm px-3.5 py-2 text-[13px] font-medium transition-colors duration-300 ${
+                  ouvert === r.cle ? "text-encre" : "text-encre-douce hover:text-encre"
                 }`}
               >
                 {r.libelle}
@@ -116,7 +116,7 @@ export function Navigation() {
             aria-expanded={mobile}
             aria-label="Menu"
             onClick={() => setMobile((m) => !m)}
-            className="flex size-11 items-center justify-center rounded-full border border-encre/10 bg-papier/80 md:hidden"
+            className="flex size-11 items-center justify-center rounded-sm border border-trait bg-papier md:hidden"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
               {mobile ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h10" />}
@@ -277,7 +277,7 @@ function Apercu({ rubrique, section: s, fermer }: { rubrique: CleRubrique; secti
             to="/$rubrique/$slug"
             params={{ rubrique, slug: s.slug }}
             onClick={fermer}
-            className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-encre px-4 py-2.5 text-sm font-bold text-creme transition hover:bg-basilic"
+            className="group inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-pistache px-4 py-2.5 text-sm font-semibold text-encre transition hover:bg-jaune-survol border border-ligne-cta"
           >
             Voir la page
             <span aria-hidden className="transition group-hover:translate-x-0.5">→</span>

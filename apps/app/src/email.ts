@@ -22,19 +22,20 @@ export type ConfigEmail = {
 
 const SITE = "https://hellocomptable.hellocompta1.workers.dev";
 
-// Couleurs du thème HelloCompta (src/styles.css), inspiré de langfuse.com.
+// Couleurs du design system HelloCompta (src/styles.css).
 const C = {
   creme: "#f6f6f3",
-  papier: "#ffffff",
+  papier: "#fcfcfa",
   trait: "#cfcfc9",
   encre: "#222220",
-  encreDouce: "#6b6b66",
+  encreDouce: "#63635e",
   jaune: "#fbff81",
-  beige: "#f1ede1",
+  ligneCta: "#b8b6a0",
+  beige: "#edede8",
   violet: "#4f39f6",
 };
 // Les polices web passent mal dans les messageries : Inter/Geist Mono quand elles sont installées, sinon les équivalents système.
-const SERIF = "Georgia, 'Times New Roman', serif";
+const SERIF = "Newsreader, Georgia, 'Times New Roman', serif";
 const SANS = "Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 const MONO = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
@@ -54,7 +55,7 @@ function raisons(r: Resultat) {
   return r.raisons
     .map(
       (t) =>
-        `<span style="display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:6px;background:${C.beige};color:${C.encre};font-family:${SANS};font-size:12px;font-weight:600;">✓ ${esc(t)}</span>`,
+        `<span style="display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:2px;border:1px solid ${C.trait};background:${C.beige};color:${C.encre};font-family:${SANS};font-size:12px;font-weight:500;">✓ ${esc(t)}</span>`,
     )
     .join("");
 }
@@ -66,19 +67,20 @@ function carteMeilleur(r: Resultat, site: string) {
   const taille = tailleCabinet(e.effectif);
   const url = `${site}/experts/${e.id}`;
   return `
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:12px;overflow:hidden;background:${C.papier};border:2px solid ${C.encre};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:4px;overflow:hidden;background:${C.papier};border:1px solid ${C.trait};">
+  <tr><td height="4" style="height:4px;line-height:4px;font-size:0;background:${C.jaune};border-bottom:1px solid ${C.ligneCta};">&nbsp;</td></tr>
   <tr><td style="padding:24px;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
       <td valign="middle" style="padding-right:18px;">${portrait(r, site, 88)}</td>
       <td valign="middle">
-        <div style="font-family:${SERIF};font-size:26px;line-height:1.15;font-weight:600;letter-spacing:-0.3px;color:${C.encre};">${esc(`${e.prenom} ${e.nom}`)}</div>
+        <div style="font-family:${SERIF};font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-0.3px;color:${C.encre};">${esc(`${e.prenom} ${e.nom}`)}</div>
         <div style="margin-top:4px;font-family:${SANS};font-size:14px;color:${C.encreDouce};">${esc(lieu(r))}${taille ? esc(` · ${taille.emoji} ${taille.libelle}`) : ""}</div>
       </td>
     </tr></table>
     <div style="margin-top:16px;">${raisons(r)}</div>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;"><tr>
-      <td style="border-radius:8px;background:${C.encre};">
-        <a href="${esc(url)}" style="display:inline-block;padding:12px 22px;font-family:${SANS};font-size:15px;font-weight:600;color:${C.creme};text-decoration:none;border-radius:8px;">Voir le profil →</a>
+      <td style="border-radius:2px;background:${C.jaune};border:1px solid ${C.ligneCta};">
+        <a href="${esc(url)}" style="display:inline-block;padding:10px 18px;font-family:${SANS};font-size:14px;font-weight:500;color:${C.encre};text-decoration:none;border-radius:2px;">Voir le profil →</a>
       </td>
     </tr></table>
   </td></tr>
@@ -89,13 +91,13 @@ function ligneAutre(r: Resultat, rang: number, site: string) {
   const e = r.expert;
   const url = `${site}/experts/${e.id}`;
   return `
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;border-radius:12px;background:${C.papier};border:1px solid ${C.trait};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;border-radius:4px;background:${C.papier};border:1px solid ${C.trait};">
   <tr>
     <td valign="middle" width="64" style="padding:14px 0 14px 14px;">${portrait(r, site, 52)}</td>
     <td valign="middle" style="padding:14px;">
       <a href="${esc(url)}" style="text-decoration:none;color:${C.encre};">
         <span style="font-family:${MONO};font-size:12px;color:${C.encreDouce};">#${rang}</span>
-        <span style="font-family:${SERIF};font-size:19px;font-weight:600;color:${C.encre};"> ${esc(`${e.prenom} ${e.nom}`)}</span>
+        <span style="font-family:${SERIF};font-size:20px;font-weight:500;color:${C.encre};"> ${esc(`${e.prenom} ${e.nom}`)}</span>
       </a>
       <div style="margin-top:2px;font-family:${SANS};font-size:13px;color:${C.encreDouce};">${esc(lieu(r))}</div>
       ${r.raisons.length ? `<div style="margin-top:8px;">${raisons({ ...r, raisons: r.raisons.slice(0, 2) })}</div>` : ""}
@@ -124,19 +126,19 @@ export function emailShortlist(d: { prenom: string; telephone: string; resultats
   <tr><td align="center" style="padding:32px 16px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
       <tr><td style="padding:0 4px 24px;">
-        <a href="${site}" style="text-decoration:none;color:${C.encre};"><span style="display:inline-block;width:30px;height:30px;line-height:30px;border-radius:7px;background:${C.encre};color:${C.jaune};text-align:center;font-family:${SERIF};font-size:20px;font-weight:700;vertical-align:middle;">H</span><span style="font-family:${SERIF};font-size:22px;font-weight:700;color:${C.encre};vertical-align:middle;padding-left:8px;">Hello<span style="font-style:italic;font-weight:400;">Compta</span></span></a>
+        <a href="${site}" style="text-decoration:none;color:${C.encre};"><span style="display:inline-block;width:30px;height:30px;line-height:30px;border-radius:4px;background:${C.encre};color:${C.jaune};text-align:center;font-family:${SERIF};font-size:20px;font-weight:700;vertical-align:middle;">H</span><span style="font-family:${SERIF};font-size:22px;font-weight:700;color:${C.encre};vertical-align:middle;padding-left:8px;">Hello<span style="font-style:italic;font-weight:400;">Compta</span></span></a>
       </td></tr>
 
       <tr><td>
-        <span style="display:inline-block;padding:5px 12px;border-radius:6px;background:${C.jaune};font-family:${SANS};font-size:13px;font-weight:600;color:${C.encre};">✓ C'est noté, ${esc(d.prenom)} !</span>
-        <h1 style="margin:16px 0 0;font-family:${SERIF};font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-0.6px;color:${C.encre};">Ta shortlist</h1>
+        <span style="display:inline-block;padding:5px 12px;border-radius:2px;border:1px solid ${C.ligneCta};background:${C.jaune};font-family:${SANS};font-size:13px;font-weight:500;color:${C.encre};">✓ C'est noté, ${esc(d.prenom)} !</span>
+        <h1 style="margin:16px 0 0;font-family:${SERIF};font-size:42px;line-height:1.05;font-weight:500;letter-spacing:-0.8px;color:${C.encre};">Ta shortlist</h1>
         <p style="margin:12px 0 0;font-family:${SANS};font-size:17px;line-height:1.5;color:${C.encreDouce};">On t'appelle au <strong style="color:${C.encre};">${esc(d.telephone)}</strong> sous 24 h pour caler tes premiers rendez-vous avec eux.</p>
       </td></tr>
 
       ${
         premier
           ? `<tr><td style="padding-top:32px;">
-        <div style="margin-bottom:10px;font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:${C.encreDouce};"><span style="background:${C.jaune};padding:2px 6px;border-radius:4px;color:${C.encre};">🥇 Ton meilleur match</span></div>
+        <div style="margin-bottom:10px;font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:${C.encreDouce};"><span style="background:${C.jaune};padding:2px 6px;border-radius:2px;color:${C.encre};">🥇 Ton meilleur match</span></div>
         ${carteMeilleur(premier, site)}
       </td></tr>`
           : ""

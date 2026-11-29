@@ -19,7 +19,7 @@ export function Portrait({ expert, taille }: { expert: Expert; taille: "xs" | "s
 
 export function Etiquette({ children }: { children: string }) {
   return (
-    <span className={`${teinte(children)} shrink-0 rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap text-encre`}>
+    <span className={`${teinte(children)} shrink-0 rounded-sm px-3 py-1 text-xs font-bold whitespace-nowrap text-encre`}>
       <span className="mr-1">{emoji(children)}</span>
       {children}
     </span>
@@ -77,7 +77,7 @@ export function Carte({ expert: e }: { expert: Expert }) {
         <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-encre/25 to-transparent" />
         {/* Taille de la structure : dans quoi je m'embarque */}
         {taille && (
-          <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-papier/90 px-3 py-1.5 text-xs font-bold text-encre shadow-sm backdrop-blur">
+          <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-sm bg-papier/90 px-3 py-1.5 text-xs font-bold text-encre shadow-sm backdrop-blur">
             <span className="mr-1.5">{taille.emoji}</span>
             {taille.libelle}
           </span>
@@ -124,7 +124,7 @@ export function Carte({ expert: e }: { expert: Expert }) {
           {e.specialites.length > 0 ? (
             e.specialites.map((s) => <Etiquette key={s}>{s}</Etiquette>)
           ) : (
-            <span className="shrink-0 rounded-full border border-trait px-3 py-1 text-xs font-bold text-encre-douce">
+            <span className="shrink-0 rounded-sm border border-trait px-3 py-1 text-xs font-bold text-encre-douce">
               🧮 Généraliste
             </span>
           )}
@@ -135,7 +135,7 @@ export function Carte({ expert: e }: { expert: Expert }) {
           {e.clienteles.map((c) => (
             <span
               key={c}
-              className="flex shrink-0 items-center gap-1 rounded-full border border-trait px-2.5 py-1 text-xs font-medium whitespace-nowrap text-encre"
+              className="flex shrink-0 items-center gap-1 rounded-sm border border-trait px-2.5 py-1 text-xs font-medium whitespace-nowrap text-encre"
             >
               <span>{CLIENTELES[c as Clientele]}</span>
               {c === "TPE, artisans & commerçants" ? "TPE & artisans" : c}

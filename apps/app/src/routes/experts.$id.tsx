@@ -81,7 +81,7 @@ function Fiche() {
                   key={c}
                   to="/"
                   search={{ clientele: c }}
-                  className="rounded-full border border-trait px-3 py-1 text-sm font-medium hover:border-encre/40"
+                  className="rounded-sm border border-trait px-3 py-1 text-sm font-medium hover:border-encre/40"
                 >
                   {CLIENTELES[c as Clientele]} {c}
                 </Link>
@@ -118,7 +118,7 @@ function Fiche() {
                 href={e.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-basilic px-5 py-3 font-bold text-creme"
+                className="rounded-sm bg-basilic px-5 py-3 font-bold text-creme"
               >
                 Voir son LinkedIn
               </a>
@@ -128,7 +128,7 @@ function Fiche() {
                 href={e.site_web}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-encre/20 px-5 py-3 font-bold"
+                className="rounded-sm border border-encre/20 px-5 py-3 font-bold"
               >
                 Site du cabinet
               </a>

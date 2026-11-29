@@ -1,42 +1,56 @@
 @import "tailwindcss";
 
-/* Polices et couleurs HelloCompta : thème sobre inspiré de langfuse.com
-   (fond papier chaud, encre presque noire, filets gris, accent violet, surlignage jaune). */
+/* Polices et couleurs HelloCompta : design system « Hello Comptable »
+   (papier chaud, encre presque noire, filets gris, angles nets, bouton jaune, accent violet). */
+@font-face { font-family: "Newsreader"; src: url("/fonts/newsreader-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/newsreader-latin-wght-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-600-normal.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-700-normal.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-600-italic.woff2") format("woff2"); font-weight: 500 800; font-style: italic; font-display: swap; }
 
 /* Les noms des couleurs (creme, encre, basilic…) restent ceux du code ; seules les valeurs changent. */
 @theme {
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-creme: #f6f6f3; /* fond de page */
-  --color-papier: #ffffff; /* cartes */
+  --color-papier: #fcfcfa; /* cartes (surface relevée) */
   --color-trait: #cfcfc9; /* filets */
+  --color-pointilles: #bebeb6; /* filets pointillés */
   --color-encre: #222220; /* texte */
-  --color-encre-douce: #6b6b66; /* texte secondaire */
-  --color-pistache: #fbff81; /* surlignage jaune (badges, mise en avant) */
-  --color-pistache-clair: #f1ede1; /* beige (puces, fonds doux) */
-  --color-basilic: #4f39f6; /* accent violet (liens, boutons au survol) */
+  --color-encre-douce: #63635e; /* texte tertiaire */
+  --color-pistache: #fbff81; /* jaune : bouton principal, surligneur */
+  --color-jaune-survol: #f2f76a;
+  --color-ligne-cta: #b8b6a0; /* bordure du bouton jaune */
+  --color-pistache-clair: #edede8; /* surface grise (barre de navigation, étiquettes) */
+  --color-basilic: #4f39f6; /* violet : liens, accent */
   --color-framboise: #d05376;
   --color-framboise-clair: #f6e6ea;
   --color-abricot: #c17e2e;
-  --color-abricot-clair: #f3eadc;
+  --color-abricot-clair: #f4e8cc;
   --color-citron: #fbff81;
   --color-citron-clair: #fbfcd9;
   --color-lavande: #e5e1fb;
-  --color-ciel: #dcebf0;
-  --shadow-carte: 0 1px 2px rgba(34, 34, 32, 0.05), 0 0 0 1px rgba(34, 34, 32, 0.07);
+  --color-ciel: #e5e5e1;
+  /* Cartes : un filet, pas d'ombre portée. */
+  --shadow-carte: 0 0 0 1px #cfcfc9;
+  --shadow-sm: 0 4px 8px 0 rgba(0, 0, 0, 0.05), 0 4px 4px 0 rgba(0, 0, 0, 0.03);
+  /* Angles nets : 2 px pour les boutons et étiquettes, 4 px pour les cartes. */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
 }
 
 body {
   @apply bg-creme font-sans text-encre antialiased;
 }
+/* Titres en Newsreader, graisse moyenne (hors @layer : passe devant font-bold / font-semibold). */
 h1, h2, h3, .font-serif { letter-spacing: -0.015em; }
+.font-serif { font-weight: 500; }
+body { font-size: 15px; letter-spacing: -0.005em; }
 .uppercase.tracking-wider, .uppercase.tracking-widest { font-family: var(--font-mono); font-weight: 500; }
 
 :focus-visible {
@@ -88,8 +102,8 @@ h1, h2, h3, .font-serif { letter-spacing: -0.015em; }
 .fondu { animation: fondu 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes fondu { from { opacity: 0; transform: translateX(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 
-/* Experts à la une : cadre net couleur encre (à la place de l'ancienne bordure arc-en-ciel animée). */
-.bordure-une { background: var(--color-encre); }
+/* Experts à la une / meilleur match : filet gris fin et bandeau jaune en haut (hors @layer : passe devant p-[2px]). */
+.bordure-une { background: var(--color-trait); padding: 1px; border-top: 4px solid var(--color-pistache); }
 
 @media (prefers-reduced-motion: reduce) {
   .cascade, .fondu, .bordure-une { animation: none; }

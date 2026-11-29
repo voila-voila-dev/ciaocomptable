@@ -91,7 +91,7 @@ function Fiche() {
           <Bloc titre="Ses clients">
             <div className="flex flex-wrap gap-2">
               {c.clienteles.map((x) => (
-                <Link key={x} to="/cabinets/$dep" params={{ dep }} search={{ clientele: x }} className="rounded-full border border-trait px-3 py-1 text-sm font-medium hover:border-encre/40">
+                <Link key={x} to="/cabinets/$dep" params={{ dep }} search={{ clientele: x }} className="rounded-sm border border-trait px-3 py-1 text-sm font-medium hover:border-encre/40">
                   {CLIENTELES[x as Clientele]} {x}
                 </Link>
               ))}
@@ -127,17 +127,17 @@ function Fiche() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           {c.site_web && (
-            <a href={c.site_web} target="_blank" rel="noreferrer" className="rounded-full bg-basilic px-5 py-3 font-bold text-creme">
+            <a href={c.site_web} target="_blank" rel="noreferrer" className="rounded-sm bg-basilic px-5 py-3 font-bold text-creme">
               Site du cabinet
             </a>
           )}
           {c.telephone && (
-            <a href={`tel:${c.telephone.replace(/\s/g, "")}`} className="rounded-full border border-encre/20 px-5 py-3 font-bold">
+            <a href={`tel:${c.telephone.replace(/\s/g, "")}`} className="rounded-sm border border-encre/20 px-5 py-3 font-bold">
               📞 {c.telephone}
             </a>
           )}
           {c.linkedin && (
-            <a href={c.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-encre/20 px-5 py-3 font-bold">
+            <a href={c.linkedin} target="_blank" rel="noreferrer" className="rounded-sm border border-encre/20 px-5 py-3 font-bold">
               LinkedIn
             </a>
           )}

@@ -85,7 +85,7 @@ function Annuaire() {
                 value={q ?? ""}
                 onChange={(ev) => filtrer({ q: ev.target.value || undefined })}
                 placeholder="Nom, cabinet, expertise… (ex. : expatriation, LMNP, restaurant)"
-                className="w-full rounded-full border border-trait bg-creme py-3 pr-5 pl-12 outline-none focus:border-basilic"
+                className="w-full rounded-sm border border-trait bg-creme py-3 pr-5 pl-12 outline-none focus:border-basilic"
               />
             </label>
           </div>
@@ -165,7 +165,7 @@ function Choix(props: {
       <select
         value={props.valeur ?? ""}
         onChange={(ev) => props.onChange(ev.target.value || undefined)}
-        className={`w-full appearance-none rounded-full border py-3 pr-11 pl-5 font-medium ${
+        className={`w-full appearance-none rounded-sm border py-3 pr-11 pl-5 font-medium ${
           props.valeur ? "border-basilic bg-pistache-clair" : "border-trait bg-creme"
         }`}
       >
