@@ -20,7 +20,7 @@ export type ConfigEmail = {
   SITE_URL?: string;
 };
 
-const SITE = "https://hellocompta.hellocompta1.workers.dev";
+const SITE = "https://hellocomptable.hellocompta1.workers.dev";
 
 // Couleurs du thème HelloCompta (src/styles.css), inspiré de langfuse.com.
 const C = {

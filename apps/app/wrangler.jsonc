@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hellocompta",
+  "name": "hellocomptable",
   "account_id": "9e8975f7233a043944d6a99447528389",
   "main": "@tanstack/react-start/server-entry",
   "compatibility_date": "2026-11-01",
