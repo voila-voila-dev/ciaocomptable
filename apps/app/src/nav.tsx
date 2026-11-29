@@ -65,10 +65,10 @@ export function Navigation() {
         className={`border-b border-trait transition-colors duration-300 ${plein ? "bg-pistache-clair/95 backdrop-blur-xl" : "bg-pistache-clair"}`}
       >
         <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5">
-          <Link to="/" aria-label="HelloCompta, accueil" onClick={fermer} className="shrink-0">
+          <Link to="/" aria-label="HelloComptable, accueil" onClick={fermer} className="shrink-0">
             <span className="flex items-center gap-2">
               <img src="/logo.svg" alt="" className="size-8" />
-              <span className="font-serif text-[22px] leading-none font-medium tracking-tight">HelloCompta</span>
+              <span className="font-serif text-[22px] leading-none font-medium tracking-tight">HelloComptable</span>
             </span>
           </Link>
 
@@ -114,7 +114,7 @@ export function Navigation() {
           {/* Pendant du logo, pour garder les onglets au centre */}
           <span aria-hidden className="invisible hidden items-center gap-2 md:flex">
             <span className="size-8" />
-            <span className="font-serif text-[22px] leading-none font-medium tracking-tight">HelloCompta</span>
+            <span className="font-serif text-[22px] leading-none font-medium tracking-tight">HelloComptable</span>
           </span>
 
           <button

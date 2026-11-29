@@ -1,10 +1,9 @@
-import { createFileRoute, getRouteApi, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Carte } from "../components";
 import { BESOINS_CREATEURS, besoinsDe, PROFILS_CREATEURS, profilsDe } from "../createurs";
 import type { Expert } from "../experts";
 import { Hero } from "../hero";
-import { slug } from "../sections";
 
 type Recherche = { q?: string; profil?: string; besoin?: string; ville?: string };
 
@@ -17,7 +16,7 @@ export const Route = createFileRoute("/")({
     besoin: texte(s.besoin),
     ville: texte(s.ville),
   }),
-  head: () => ({ meta: [{ title: "Experts-comptables pour créateurs de contenu, HelloCompta" }] }),
+  head: () => ({ meta: [{ title: "Experts-comptables pour créateurs de contenu, HelloComptable" }] }),
   component: Annuaire,
 });
 
@@ -72,7 +71,6 @@ function Annuaire() {
   return (
     <>
       <Hero experts={experts} filtrer={filtrer} />
-      <Sujets />
       <main id="annuaire" className="mx-auto max-w-7xl scroll-mt-6 px-5 pb-20">
         <div className="rounded-lg bg-papier p-5 shadow-carte">
           <div>
@@ -181,34 +179,5 @@ function Choix(props: {
         <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </label>
-  );
-}
-
-// Les sujets d'un créateur que l'expert-comptable doit maîtriser : chacun mène à sa page.
-function Sujets() {
-  return (
-    <section aria-labelledby="sujets" className="mx-auto max-w-7xl px-5 pb-16">
-      <p className="text-[11px] tracking-wider text-encre-douce uppercase">Économie des créateurs</p>
-      <h2 id="sujets" className="mt-2 font-serif text-3xl leading-tight sm:text-4xl">
-        Vos sujets de créateur, enfin compris
-      </h2>
-      <ul className="mt-6 grid gap-px overflow-hidden rounded-lg border border-trait bg-trait sm:grid-cols-2 lg:grid-cols-4">
-        {BESOINS_CREATEURS.map((b) => (
-          <li key={b.cle} className="bg-papier">
-            <Link
-              to="/$rubrique/$slug"
-              params={{ rubrique: "besoins", slug: slug(b.nom) }}
-              className="group flex h-full flex-col gap-2 p-5 transition hover:bg-creme"
-            >
-              <span className="font-serif text-xl leading-snug">{b.nom}</span>
-              <span className="text-sm text-encre-douce">{b.aide}</span>
-              <span aria-hidden className="mt-auto pt-2 text-sm text-basilic transition group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

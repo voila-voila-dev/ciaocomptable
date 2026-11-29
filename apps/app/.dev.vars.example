@@ -15,5 +15,5 @@ GMAIL_MOT_DE_PASSE_APP=xxxx xxxx xxxx xxxx
 # EMAIL_EXPEDITEUR=bonjour@votre-domaine.fr
 
 # --- Facultatif ---
-EMAIL_NOM_EXPEDITEUR=HelloCompta
+EMAIL_NOM_EXPEDITEUR=HelloComptable
 SITE_URL=https://hellocomptable.hellocompta1.workers.dev

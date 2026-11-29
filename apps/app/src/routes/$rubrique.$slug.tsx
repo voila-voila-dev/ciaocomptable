@@ -15,7 +15,7 @@ export const Route = createFileRoute("/$rubrique/$slug")({
     return { cle: r.cle, nom };
   },
   head: ({ loaderData: d }) => ({
-    meta: [{ title: d ? `${d.nom} : les experts-comptables, HelloCompta` : "HelloCompta" }],
+    meta: [{ title: d ? `${d.nom} : les experts-comptables, HelloComptable` : "HelloComptable" }],
   }),
   notFoundComponent: () => (
     <main className="mx-auto max-w-3xl px-5 pt-40 pb-20 text-center">

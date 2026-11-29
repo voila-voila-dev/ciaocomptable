@@ -13,7 +13,7 @@ export const Route = createFileRoute("/experts/$id")({
     return expert;
   },
   head: ({ loaderData: e }) => ({
-    meta: [{ title: e ? `${e.prenom} ${e.nom}, expert-comptable, HelloCompta` : "HelloCompta" }],
+    meta: [{ title: e ? `${e.prenom} ${e.nom}, expert-comptable, HelloComptable` : "HelloComptable" }],
   }),
   notFoundComponent: () => (
     <>

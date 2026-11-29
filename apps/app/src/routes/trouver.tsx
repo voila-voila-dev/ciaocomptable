@@ -18,7 +18,7 @@ import {
 } from "../matching";
 
 export const Route = createFileRoute("/trouver")({
-  head: () => ({ meta: [{ title: "Trouver mon comptable, HelloCompta" }] }),
+  head: () => ({ meta: [{ title: "Trouver mon comptable, HelloComptable" }] }),
   component: Trouver,
 });
 

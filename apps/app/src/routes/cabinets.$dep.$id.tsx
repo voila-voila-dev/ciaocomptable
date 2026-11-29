@@ -5,7 +5,7 @@ import { CLIENTELES, type Clientele, EXPERTISES, type Expertise } from "../taxon
 import { useDepartement, Vignette } from "./cabinets.$dep.index";
 
 export const Route = createFileRoute("/cabinets/$dep/$id")({
-  head: () => ({ meta: [{ title: "Cabinet d'expertise comptable, HelloCompta" }] }),
+  head: () => ({ meta: [{ title: "Cabinet d'expertise comptable, HelloComptable" }] }),
   component: Fiche,
 });
 
@@ -29,7 +29,7 @@ function Fiche() {
   const toutes = [...c.expertises, ...c.expertises_deduites];
   return (
     <main className="mx-auto max-w-3xl px-5 pt-26 pb-20">
-      <title>{`${c.nom}, expert-comptable à ${c.ville}, HelloCompta`}</title>
+      <title>{`${c.nom}, expert-comptable à ${c.ville}, HelloComptable`}</title>
       {retour}
       <article className="mt-6 rounded-xl bg-papier p-6 shadow-carte sm:p-10">
         <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">

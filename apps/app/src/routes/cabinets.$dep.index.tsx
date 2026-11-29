@@ -18,7 +18,7 @@ export const Route = createFileRoute("/cabinets/$dep/")({
     expertise: texte(s.expertise),
     ville: texte(s.ville),
   }),
-  head: () => ({ meta: [{ title: "Tous les cabinets d'expertise comptable de France, HelloCompta" }] }),
+  head: () => ({ meta: [{ title: "Tous les cabinets d'expertise comptable de France, HelloComptable" }] }),
   component: Cabinets,
 });
 

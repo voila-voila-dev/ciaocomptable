@@ -22,7 +22,7 @@ export type ConfigEmail = {
 
 const SITE = "https://hellocomptable.hellocompta1.workers.dev";
 
-// Couleurs du design system HelloCompta (src/styles.css).
+// Couleurs du design system HelloComptable (src/styles.css).
 const C = {
   creme: "#f6f6f3",
   papier: "#fcfcfa",
@@ -127,7 +127,7 @@ export function emailShortlist(d: { prenom: string; telephone: string; resultats
   <tr><td align="center" style="padding:32px 16px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
       <tr><td style="padding:0 4px 24px;">
-        <a href="${site}" style="text-decoration:none;color:${C.encre};"><span style="display:inline-block;vertical-align:middle;width:24px;height:24px;background:${C.jaune};border:1.5px solid ${C.encre};border-radius:2px;"><span style="display:block;margin:7px 5px 0;height:2px;background:${C.encre};font-size:0;line-height:0;">&nbsp;</span><span style="display:block;margin:4px 5px 0;height:2px;background:${C.encre};font-size:0;line-height:0;">&nbsp;</span></span><span style="font-family:${SERIF};font-size:22px;font-weight:500;color:${C.encre};vertical-align:middle;padding-left:8px;">HelloCompta</span></a>
+        <a href="${site}" style="text-decoration:none;color:${C.encre};"><span style="display:inline-block;vertical-align:middle;width:24px;height:24px;background:${C.jaune};border:1.5px solid ${C.encre};border-radius:2px;"><span style="display:block;margin:7px 5px 0;height:2px;background:${C.encre};font-size:0;line-height:0;">&nbsp;</span><span style="display:block;margin:4px 5px 0;height:2px;background:${C.encre};font-size:0;line-height:0;">&nbsp;</span></span><span style="font-family:${SERIF};font-size:22px;font-weight:500;color:${C.encre};vertical-align:middle;padding-left:8px;">HelloComptable</span></a>
       </td></tr>
 
       <tr><td>
@@ -159,7 +159,7 @@ export function emailShortlist(d: { prenom: string; telephone: string; resultats
       </td></tr>
 
       <tr><td style="padding-top:32px;border-top:1px solid ${C.trait};font-family:${SANS};font-size:12px;line-height:1.5;color:${C.encreDouce};">
-        <br>Vous recevez cet email parce que vous avez rempli le questionnaire « Trouver mon comptable » sur <a href="${site}" style="color:${C.encreDouce};">HelloCompta</a>.
+        <br>Vous recevez cet email parce que vous avez rempli le questionnaire « Trouver mon comptable » sur <a href="${site}" style="color:${C.encreDouce};">HelloComptable</a>.
         Vos coordonnées servent uniquement à vous recontacter au sujet de votre recherche. Jamais revendues, pas de spam.
       </td></tr>
     </table>
@@ -211,7 +211,7 @@ async function envoyerGmail(config: ConfigEmail, a: Destinataire, contenu: Conte
         credentials: { username: config.GMAIL_ADRESSE!, password: config.GMAIL_MOT_DE_PASSE_APP!.replace(/\s/g, "") },
       },
       {
-        from: { email: config.GMAIL_ADRESSE!, name: config.EMAIL_NOM_EXPEDITEUR || "HelloCompta" },
+        from: { email: config.GMAIL_ADRESSE!, name: config.EMAIL_NOM_EXPEDITEUR || "HelloComptable" },
         to: { email: a.email, name: a.nom },
         subject: contenu.sujet,
         text: contenu.texte,
@@ -232,7 +232,7 @@ async function envoyerSendGrid(config: ConfigEmail, a: Destinataire, contenu: Co
       headers: { Authorization: `Bearer ${config.SENDGRID_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         personalizations: [{ to: [{ email: a.email, name: a.nom }] }],
-        from: { email: config.EMAIL_EXPEDITEUR, name: config.EMAIL_NOM_EXPEDITEUR || "HelloCompta" },
+        from: { email: config.EMAIL_EXPEDITEUR, name: config.EMAIL_NOM_EXPEDITEUR || "HelloComptable" },
         subject: contenu.sujet,
         content: [
           { type: "text/plain", value: contenu.texte },
