@@ -19,7 +19,7 @@ export const RUBRIQUES: Rubrique[] = [
   {
     cle: "secteurs",
     libelle: "Secteurs",
-    accroche: "Des experts qui connaissent déjà ton métier",
+    accroche: "Des experts qui connaissent déjà votre métier",
     intro: (n) => `Les experts-comptables qui ont déjà des clients dans le secteur « ${n} ».`,
     champ: (e) => e.specialites,
     sections: SECTEURS,
@@ -35,7 +35,7 @@ export const RUBRIQUES: Rubrique[] = [
   {
     cle: "clients",
     libelle: "Clients",
-    accroche: "Ceux qui ont déjà des clients comme toi",
+    accroche: "Ceux qui ont déjà des clients comme vous",
     intro: (n) => `Les experts-comptables dont la clientèle, ce sont des « ${n} ».`,
     champ: (e) => e.clienteles,
     sections: CLIENTELES,
@@ -56,10 +56,20 @@ export const sectionDuSlug = (r: Rubrique, s: string) => Object.keys(r.sections)
 
 export type Section = { nom: string; emoji: string; slug: string; teinte: string; experts: Expert[] };
 
+// Monogramme d'une section (design system : pas d'emoji) : initiales des deux premiers mots porteurs.
+const MOTS_VIDES = new Set(["de", "du", "des", "la", "le", "les", "et", "d", "l", "&", "à", "en"]);
+export function sigle(nom: string) {
+  const mots = nom
+    .replace(/[(),'’]/g, " ")
+    .split(/\s+/)
+    .filter((m) => m && !MOTS_VIDES.has(m.toLowerCase()));
+  return (mots.length > 1 ? mots[0][0] + mots[1][0] : (mots[0] ?? "").slice(0, 2)).toUpperCase();
+}
+
 // Les sections d'une rubrique qui ont au moins un expert, les plus fournies d'abord.
 export function sections(r: Rubrique, experts: Expert[]): Section[] {
   return Object.entries(r.sections)
-    .map(([nom, emoji]) => ({ nom, emoji, slug: slug(nom), teinte: teinte(nom), experts: experts.filter((e) => r.champ(e).includes(nom)) }))
+    .map(([nom]) => ({ nom, emoji: sigle(nom), slug: slug(nom), teinte: teinte(nom), experts: experts.filter((e) => r.champ(e).includes(nom)) }))
     .filter((s) => s.experts.length > 0)
     .sort((a, b) => b.experts.length - a.experts.length);
 }

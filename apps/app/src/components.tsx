@@ -20,8 +20,7 @@ export function Portrait({ expert, taille }: { expert: Expert; taille: "xs" | "s
 export function Etiquette({ children }: { children: string }) {
   return (
     <span className={`${teinte(children)} shrink-0 rounded-sm px-3 py-1 text-xs font-bold whitespace-nowrap text-encre`}>
-      <span className="mr-1">{emoji(children)}</span>
-      {children}
+            {children}
     </span>
   );
 }
@@ -74,12 +73,11 @@ export function Carte({ expert: e }: { expert: Expert }) {
             </span>
           </div>
         )}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-encre/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-black/25 to-transparent" />
         {/* Taille de la structure : dans quoi je m'embarque */}
         {taille && (
           <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-sm bg-papier/90 px-3 py-1.5 text-xs font-bold text-encre shadow-sm backdrop-blur">
-            <span className="mr-1.5">{taille.emoji}</span>
-            {taille.libelle}
+                        {taille.libelle}
           </span>
         )}
       </div>
@@ -125,7 +123,7 @@ export function Carte({ expert: e }: { expert: Expert }) {
             e.specialites.map((s) => <Etiquette key={s}>{s}</Etiquette>)
           ) : (
             <span className="shrink-0 rounded-sm border border-trait px-3 py-1 text-xs font-bold text-encre-douce">
-              🧮 Généraliste
+              Généraliste
             </span>
           )}
         </div>
@@ -137,8 +135,7 @@ export function Carte({ expert: e }: { expert: Expert }) {
               key={c}
               className="flex shrink-0 items-center gap-1 rounded-sm border border-trait px-2.5 py-1 text-xs font-medium whitespace-nowrap text-encre"
             >
-              <span>{CLIENTELES[c as Clientele]}</span>
-              {c === "TPE, artisans & commerçants" ? "TPE & artisans" : c}
+                            {c === "TPE, artisans & commerçants" ? "TPE & artisans" : c}
             </span>
           ))}
         </div>
@@ -146,7 +143,7 @@ export function Carte({ expert: e }: { expert: Expert }) {
         <div className="mt-auto pt-4">
           <div className="flex items-center justify-between gap-2 border-t border-trait pt-3">
             <span className="truncate text-xs font-bold text-encre-douce">
-              {nbExpertises > 0 ? `✨ ${nbExpertises} expertises` : ""}
+              {nbExpertises > 0 ? `${nbExpertises} expertises` : ""}
             </span>
             <span className="flex shrink-0 items-center gap-1 text-sm font-bold text-basilic">
               Voir le profil

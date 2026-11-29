@@ -59,25 +59,12 @@ export function hash(s: string) {
 }
 
 // Une couleur de la marque par spécialité, pour que les étiquettes se reconnaissent d'un coup d'œil.
-const teintes = [
-  "bg-pistache-clair",
-  "bg-framboise-clair",
-  "bg-abricot-clair",
-  "bg-citron-clair",
-  "bg-lavande",
-  "bg-ciel",
-];
+// Design system : peu de couleur, des gris chauds. Toutes les étiquettes et sections sur surface-1.
+const teintes = ["bg-pistache-clair"];
 export const teinte = (s: string) => teintes[hash(s) % teintes.length];
 
-// Visuel de couverture quand il n'y a pas de photo : dégradé + couleur des initiales.
-const couvertures = [
-  "from-pistache-clair to-pistache text-basilic",
-  "from-framboise-clair to-framboise text-encre",
-  "from-abricot-clair to-abricot text-encre",
-  "from-citron-clair to-citron text-encre",
-  "from-lavande to-ciel text-encre",
-  "from-creme to-pistache text-basilic",
-];
+// Visuel de couverture quand il n'y a pas de photo : aplat surface-2 (pas de dégradé) et initiales.
+const couvertures = ["from-ciel to-ciel text-encre"];
 export const couverture = (s: string) => couvertures[hash(s) % couvertures.length];
 
 // Les titres LinkedIn sont libres ("EXPERT COMPTABLE associé et Président") : on en tire des rôles propres.
@@ -93,31 +80,31 @@ export function roles(titre: string | null): string[] {
 export function tailleCabinet(effectif: string | null): { emoji: string; libelle: string } | null {
   if (!effectif) return null;
   const max = Number(effectif.split("-").pop());
-  if (max <= 1) return { emoji: "🙋", libelle: "À son compte" };
-  if (max <= 10) return { emoji: "🏡", libelle: `Petit cabinet · ${effectif} pers.` };
-  if (max <= 50) return { emoji: "🏠", libelle: `Cabinet indépendant · ${effectif} pers.` };
-  if (max <= 200) return { emoji: "🏢", libelle: `Cabinet régional · ${effectif} pers.` };
-  return { emoji: "🏙️", libelle: `Grand réseau · ${effectif.split("-")[0]}+ pers.` };
+  if (max <= 1) return { emoji: "", libelle: "À son compte" };
+  if (max <= 10) return { emoji: "", libelle: `Petit cabinet · ${effectif} pers.` };
+  if (max <= 50) return { emoji: "", libelle: `Cabinet indépendant · ${effectif} pers.` };
+  if (max <= 200) return { emoji: "", libelle: `Cabinet régional · ${effectif} pers.` };
+  return { emoji: "", libelle: `Grand réseau · ${effectif.split("-")[0]}+ pers.` };
 }
 
 export const SECTEURS: Record<string, string> = {
-  "BTP & artisans": "🏗️",
-  "Associations & ESS": "🤝",
-  "Immobilier & patrimoine": "🏠",
-  "Commerce de détail & franchises": "🛍️",
-  "Hôtellerie-restauration (CHR)": "🍽️",
-  "Startups & tech": "🚀",
-  "Industrie & PME manufacturières": "🏭",
-  "Santé (médical & paramédical)": "🩺",
-  "Agriculture & viticulture": "🍇",
-  "Services B2B & conseil": "💼",
-  "Groupes & filiales internationales": "🌍",
-  "Sport, culture & loisirs": "🎭",
-  "Professions libérales du droit & du chiffre": "⚖️",
-  "E-commerce & digital": "🛒",
-  "Maritime, nautisme & pêche": "⛵",
-  "Pharmacie": "💊",
-  "Automobile & garages": "🚗",
-  "Transport & logistique": "🚚",
+  "BTP & artisans": "",
+  "Associations & ESS": "",
+  "Immobilier & patrimoine": "",
+  "Commerce de détail & franchises": "",
+  "Hôtellerie-restauration (CHR)": "",
+  "Startups & tech": "",
+  "Industrie & PME manufacturières": "",
+  "Santé (médical & paramédical)": "",
+  "Agriculture & viticulture": "",
+  "Services B2B & conseil": "",
+  "Groupes & filiales internationales": "",
+  "Sport, culture & loisirs": "",
+  "Professions libérales du droit & du chiffre": "",
+  "E-commerce & digital": "",
+  "Maritime, nautisme & pêche": "",
+  "Pharmacie": "",
+  "Automobile & garages": "",
+  "Transport & logistique": "",
 };
-export const emoji = (specialite: string) => SECTEURS[specialite] ?? "📊";
+export const emoji = (specialite: string) => SECTEURS[specialite] ?? "";

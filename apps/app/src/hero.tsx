@@ -6,16 +6,16 @@ import type { Expert } from "./experts";
 export type Filtre = { specialite?: string; clientele?: string; expertise?: string };
 
 // Le mot qui tourne dans le titre.
-const MOTS = ["ton métier", "ta startup", "ton resto", "ton chantier", "ta levée de fonds", "ton expatriation", "ton LMNP"];
+const MOTS = ["votre métier", "votre startup", "votre restaurant", "votre chantier", "votre levée de fonds", "votre expatriation", "votre LMNP"];
 
 // Pastilles flottantes : chacune applique un vrai filtre de l'annuaire.
 const PASTILLES: { texte: string; filtre: Filtre; place: string; teinte: string; delai: string }[] = [
-  { texte: "🚀 Startups & tech", filtre: { specialite: "Startups & tech" }, place: "left-[3%] top-[22%] -rotate-6", teinte: "bg-lavande", delai: "0s" },
-  { texte: "🍽️ Restaurants", filtre: { specialite: "Hôtellerie-restauration (CHR)" }, place: "left-[8%] top-[58%] rotate-3", teinte: "bg-abricot-clair", delai: "-1.5s" },
-  { texte: "🧑‍💻 Freelances", filtre: { clientele: "Freelances & indépendants" }, place: "left-[1%] top-[84%] -rotate-2", teinte: "bg-citron-clair", delai: "-3s" },
-  { texte: "🌍 Expatriation", filtre: { expertise: "Fiscalité internationale & expatriation" }, place: "right-[3%] top-[20%] rotate-6", teinte: "bg-ciel/60", delai: "-0.8s" },
-  { texte: "💸 Levée de fonds", filtre: { expertise: "Levée de fonds & financement" }, place: "right-[7%] top-[55%] -rotate-3", teinte: "bg-pistache-clair", delai: "-2.2s" },
-  { texte: "🏠 LMNP & SCI", filtre: { expertise: "Patrimoine & immobilier (LMNP, SCI)" }, place: "right-[1%] top-[82%] rotate-2", teinte: "bg-framboise-clair", delai: "-3.6s" },
+  { texte: "Startups & tech", filtre: { specialite: "Startups & tech" }, place: "left-[3%] top-[22%]", teinte: "bg-papier", delai: "0s" },
+  { texte: "Restaurants", filtre: { specialite: "Hôtellerie-restauration (CHR)" }, place: "left-[8%] top-[58%]", teinte: "bg-papier", delai: "-1.5s" },
+  { texte: "Freelances", filtre: { clientele: "Freelances & indépendants" }, place: "left-[1%] top-[84%]", teinte: "bg-papier", delai: "-3s" },
+  { texte: "Expatriation", filtre: { expertise: "Fiscalité internationale & expatriation" }, place: "right-[3%] top-[20%]", teinte: "bg-papier", delai: "-0.8s" },
+  { texte: "Levée de fonds", filtre: { expertise: "Levée de fonds & financement" }, place: "right-[7%] top-[55%]", teinte: "bg-papier", delai: "-2.2s" },
+  { texte: "LMNP & SCI", filtre: { expertise: "Patrimoine & immobilier (LMNP, SCI)" }, place: "right-[1%] top-[82%]", teinte: "bg-papier", delai: "-3.6s" },
 ];
 
 function MotTournant() {
@@ -89,7 +89,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
           className="apparait mx-auto mt-7 max-w-5xl font-serif text-5xl leading-[1.05] font-bold tracking-tight text-balance sm:text-7xl"
           style={{ animationDelay: "80ms" }}
         >
-          Trouve le conseiller qui connaît
+          Trouvez le conseiller qui connaît
           <span className="block">
             <MotTournant />
           </span>
@@ -99,7 +99,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
           className="apparait mx-auto mt-6 max-w-2xl text-lg text-encre-douce sm:text-xl"
           style={{ animationDelay: "160ms" }}
         >
-          Pas un expert-comptable au hasard : celui qui a déjà des clients comme toi. Filtre par secteur, type de clients et expertise.
+          Pas un expert-comptable au hasard : celui qui a déjà des clients comme vous. Filtrez par secteur, type de clients et expertise.
         </p>
 
         <div

@@ -1,4 +1,4 @@
-// Email « Ta shortlist » envoyé après le questionnaire.
+// Email « Votre sélection » envoyé après le questionnaire.
 // Utilisé uniquement côté serveur (depuis le handler de enregistrerDemande).
 //
 // Deux façons d'envoyer (secrets Cloudflare, ou .dev.vars en local, jamais dans le dépôt) :
@@ -33,6 +33,8 @@ const C = {
   ligneCta: "#b8b6a0",
   beige: "#edede8",
   violet: "#4f39f6",
+  positif: "#3f6b12",
+  positifDoux: "#e4efd3",
 };
 // Les polices web passent mal dans les messageries : Inter/Geist Mono quand elles sont installées, sinon les équivalents système.
 const SERIF = "Newsreader, Georgia, 'Times New Roman', serif";
@@ -67,14 +69,13 @@ function carteMeilleur(r: Resultat, site: string) {
   const taille = tailleCabinet(e.effectif);
   const url = `${site}/experts/${e.id}`;
   return `
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:4px;overflow:hidden;background:${C.papier};border:1px solid ${C.trait};">
-  <tr><td height="4" style="height:4px;line-height:4px;font-size:0;background:${C.jaune};border-bottom:1px solid ${C.ligneCta};">&nbsp;</td></tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:4px;overflow:hidden;background:${C.papier};border:1px solid ${C.ligneCta};">
   <tr><td style="padding:24px;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
       <td valign="middle" style="padding-right:18px;">${portrait(r, site, 88)}</td>
       <td valign="middle">
         <div style="font-family:${SERIF};font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-0.3px;color:${C.encre};">${esc(`${e.prenom} ${e.nom}`)}</div>
-        <div style="margin-top:4px;font-family:${SANS};font-size:14px;color:${C.encreDouce};">${esc(lieu(r))}${taille ? esc(` · ${taille.emoji} ${taille.libelle}`) : ""}</div>
+        <div style="margin-top:4px;font-family:${SANS};font-size:14px;color:${C.encreDouce};">${esc(lieu(r))}${taille ? esc(` · ${taille.libelle}`) : ""}</div>
       </td>
     </tr></table>
     <div style="margin-top:16px;">${raisons(r)}</div>
@@ -110,7 +111,7 @@ function ligneAutre(r: Resultat, rang: number, site: string) {
 export function emailShortlist(d: { prenom: string; telephone: string; resultats: Resultat[]; site?: string }) {
   const site = (d.site || SITE).replace(/\/$/, "");
   const [premier, ...autres] = d.resultats;
-  const sujet = `${d.prenom}, ta shortlist de comptables est prête ✨`;
+  const sujet = `${d.prenom}, votre sélection de comptables est prête`;
 
   const html = `<!doctype html>
 <html lang="fr">
@@ -121,24 +122,24 @@ export function emailShortlist(d: { prenom: string; telephone: string; resultats
 <title>${esc(sujet)}</title>
 </head>
 <body style="margin:0;padding:0;background:${C.creme};">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Ton meilleur match${premier ? ` : ${esc(`${premier.expert.prenom} ${premier.expert.nom}`)}` : ""}. On t'appelle sous 24 h.</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Votre meilleur match${premier ? ` : ${esc(`${premier.expert.prenom} ${premier.expert.nom}`)}` : ""}. Nous vous appelons sous 24 h.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.creme};">
   <tr><td align="center" style="padding:32px 16px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
       <tr><td style="padding:0 4px 24px;">
-        <a href="${site}" style="text-decoration:none;color:${C.encre};"><span style="display:inline-block;width:30px;height:30px;line-height:30px;border-radius:4px;background:${C.encre};color:${C.jaune};text-align:center;font-family:${SERIF};font-size:20px;font-weight:700;vertical-align:middle;">H</span><span style="font-family:${SERIF};font-size:22px;font-weight:700;color:${C.encre};vertical-align:middle;padding-left:8px;">Hello<span style="font-style:italic;font-weight:400;">Compta</span></span></a>
+        <a href="${site}" style="text-decoration:none;color:${C.encre};"><span style="display:inline-block;vertical-align:middle;width:24px;height:24px;background:${C.jaune};border:1.5px solid ${C.encre};border-radius:2px;"><span style="display:block;margin:7px 5px 0;height:2px;background:${C.encre};font-size:0;line-height:0;">&nbsp;</span><span style="display:block;margin:4px 5px 0;height:2px;background:${C.encre};font-size:0;line-height:0;">&nbsp;</span></span><span style="font-family:${SERIF};font-size:22px;font-weight:500;color:${C.encre};vertical-align:middle;padding-left:8px;">HelloCompta</span></a>
       </td></tr>
 
       <tr><td>
-        <span style="display:inline-block;padding:5px 12px;border-radius:2px;border:1px solid ${C.ligneCta};background:${C.jaune};font-family:${SANS};font-size:13px;font-weight:500;color:${C.encre};">✓ C'est noté, ${esc(d.prenom)} !</span>
-        <h1 style="margin:16px 0 0;font-family:${SERIF};font-size:42px;line-height:1.05;font-weight:500;letter-spacing:-0.8px;color:${C.encre};">Ta shortlist</h1>
-        <p style="margin:12px 0 0;font-family:${SANS};font-size:17px;line-height:1.5;color:${C.encreDouce};">On t'appelle au <strong style="color:${C.encre};">${esc(d.telephone)}</strong> sous 24 h pour caler tes premiers rendez-vous avec eux.</p>
+        <span style="display:inline-block;padding:4px 8px;border-radius:2px;background:${C.positifDoux};font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:${C.positif};">● C'est noté, ${esc(d.prenom)}.</span>
+        <h1 style="margin:16px 0 0;font-family:${SERIF};font-size:42px;line-height:1.05;font-weight:500;letter-spacing:-0.8px;color:${C.encre};">Votre sélection</h1>
+        <p style="margin:12px 0 0;font-family:${SANS};font-size:17px;line-height:1.5;color:${C.encreDouce};">Nous vous appelons au <strong style="color:${C.encre};">${esc(d.telephone)}</strong> sous 24 h pour fixer vos premiers rendez-vous avec eux.</p>
       </td></tr>
 
       ${
         premier
           ? `<tr><td style="padding-top:32px;">
-        <div style="margin-bottom:10px;font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:${C.encreDouce};"><span style="background:${C.jaune};padding:2px 6px;border-radius:2px;color:${C.encre};">🥇 Ton meilleur match</span></div>
+        <div style="margin-bottom:10px;font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:${C.encreDouce};">Votre meilleur match</div>
         ${carteMeilleur(premier, site)}
       </td></tr>`
           : ""
@@ -147,19 +148,19 @@ export function emailShortlist(d: { prenom: string; telephone: string; resultats
       ${
         autres.length
           ? `<tr><td style="padding-top:32px;">
-        <div style="font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:${C.encreDouce};">Aussi dans ta shortlist</div>
+        <div style="font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:${C.encreDouce};">Aussi dans votre sélection</div>
         ${autres.map((r, n) => ligneAutre(r, n + 2, site)).join("")}
       </td></tr>`
           : ""
       }
 
       <tr><td align="center" style="padding:32px 0;font-family:${SANS};font-size:14px;color:${C.encreDouce};">
-        Envie de fouiller toi-même ? <a href="${site}/#annuaire" style="font-weight:600;color:${C.violet};">Explorer tout l'annuaire</a>
+        Envie de chercher vous-même ? <a href="${site}/#annuaire" style="font-weight:600;color:${C.violet};">Explorer tout l'annuaire</a>
       </td></tr>
 
       <tr><td style="padding-top:32px;border-top:1px solid ${C.trait};font-family:${SANS};font-size:12px;line-height:1.5;color:${C.encreDouce};">
-        <br>Tu reçois cet email parce que tu as rempli le questionnaire « Trouver mon comptable » sur <a href="${site}" style="color:${C.encreDouce};">HelloCompta</a>.
-        Tes coordonnées servent uniquement à te recontacter au sujet de ta recherche. Jamais revendues, pas de spam.
+        <br>Vous recevez cet email parce que vous avez rempli le questionnaire « Trouver mon comptable » sur <a href="${site}" style="color:${C.encreDouce};">HelloCompta</a>.
+        Vos coordonnées servent uniquement à vous recontacter au sujet de votre recherche. Jamais revendues, pas de spam.
       </td></tr>
     </table>
   </td></tr>
@@ -169,13 +170,13 @@ export function emailShortlist(d: { prenom: string; telephone: string; resultats
 
   // Version texte : pour les messageries sans HTML, et elle aide la délivrabilité.
   const texte = [
-    `C'est noté, ${d.prenom} !`,
+    `C'est noté, ${d.prenom}.`,
     "",
-    `Ta shortlist : on t'appelle au ${d.telephone} sous 24 h pour caler tes premiers rendez-vous.`,
+    `Votre sélection : nous vous appelons au ${d.telephone} sous 24 h pour fixer vos premiers rendez-vous.`,
     "",
     ...d.resultats.map(
       (r, n) =>
-        `${n === 0 ? "🥇 Ton meilleur match" : `#${n + 1}`} : ${r.expert.prenom} ${r.expert.nom}${lieu(r) ? ` (${lieu(r)})` : ""}\n${r.raisons.map((t) => `  ✓ ${t}`).join("\n")}\n  ${site}/experts/${r.expert.id}`,
+        `${n === 0 ? "Votre meilleur match" : `#${n + 1}`} : ${r.expert.prenom} ${r.expert.nom}${lieu(r) ? ` (${lieu(r)})` : ""}\n${r.raisons.map((t) => `  ✓ ${t}`).join("\n")}\n  ${site}/experts/${r.expert.id}`,
     ),
     "",
     `Explorer tout l'annuaire : ${site}/#annuaire`,

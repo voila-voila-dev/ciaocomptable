@@ -43,7 +43,7 @@ function Fiche() {
                 {c.cp} {c.ville}
               </span>
             </p>
-            {c.reseau && <p className="mt-1 text-sm text-encre-douce">🏙️ Bureau d'un réseau national</p>}
+            {c.reseau && <p className="mt-1 text-sm text-encre-douce">Bureau d'un réseau national</p>}
           </div>
         </div>
 
@@ -92,7 +92,7 @@ function Fiche() {
             <div className="flex flex-wrap gap-2">
               {c.clienteles.map((x) => (
                 <Link key={x} to="/cabinets/$dep" params={{ dep }} search={{ clientele: x }} className="rounded-sm border border-trait px-3 py-1 text-sm font-medium hover:border-encre/40">
-                  {CLIENTELES[x as Clientele]} {x}
+                  {x}
                 </Link>
               ))}
             </div>
@@ -110,8 +110,7 @@ function Fiche() {
                     search={{ expertise: x }}
                     className="flex items-center gap-2 rounded-lg bg-creme px-4 py-2.5"
                   >
-                    <span>{EXPERTISES[x as Expertise]}</span>
-                    <span className="font-medium">{x}</span>
+                                        <span className="font-medium">{x}</span>
                   </Link>
                 </li>
               ))}
@@ -127,13 +126,13 @@ function Fiche() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           {c.site_web && (
-            <a href={c.site_web} target="_blank" rel="noreferrer" className="rounded-sm bg-basilic px-5 py-3 font-bold text-creme">
+            <a href={c.site_web} target="_blank" rel="noreferrer" className="rounded-sm px-5 py-3 bg-pistache font-medium text-encre border border-ligne-cta transition hover:bg-jaune-survol">
               Site du cabinet
             </a>
           )}
           {c.telephone && (
             <a href={`tel:${c.telephone.replace(/\s/g, "")}`} className="rounded-sm border border-encre/20 px-5 py-3 font-bold">
-              📞 {c.telephone}
+              {c.telephone}
             </a>
           )}
           {c.linkedin && (

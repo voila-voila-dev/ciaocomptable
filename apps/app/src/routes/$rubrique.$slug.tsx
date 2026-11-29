@@ -2,7 +2,7 @@ import { createFileRoute, getRouteApi, Link, notFound } from "@tanstack/react-ro
 import { useMemo } from "react";
 import { Carte, Etiquette } from "../components";
 import { type Expert, roles, tailleCabinet } from "../experts";
-import { aLaUne, rubrique as trouverRubrique, sectionDuSlug, sections } from "../sections";
+import { aLaUne, sectionDuSlug, sections, sigle, rubrique as trouverRubrique } from "../sections";
 
 const racine = getRouteApi("__root__");
 
@@ -59,8 +59,8 @@ function PageSection() {
           </nav>
           <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="apparait max-w-3xl" style={{ animationDelay: "80ms" }}>
-              <span className="flotte inline-flex size-20 items-center justify-center rounded-xl bg-papier text-5xl shadow-carte">
-                {r.sections[nom]}
+              <span className="hc-corners inline-flex size-16 items-center justify-center rounded-sm border border-trait bg-papier font-mono text-lg font-medium">
+                {sigle(nom)}
               </span>
               <h1 className="mt-6 font-serif text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-6xl">
                 {nom}
@@ -79,7 +79,7 @@ function PageSection() {
         {une.length > 0 && (
           <section aria-labelledby="une">
             <h2 id="une" className="flex items-center gap-2 font-serif text-2xl font-bold">
-              <span className="text-abricot">★</span> À la une
+              À la une
               <span className="ml-1 font-sans text-sm font-medium text-encre-douce">Les experts recommandés pour {nom.toLowerCase()}</span>
             </h2>
             <ul className="mt-5 grid gap-5 lg:grid-cols-3">
@@ -119,7 +119,7 @@ function PageSection() {
                   params={{ rubrique: r.cle, slug: v.slug }}
                   className={`${v.teinte} rounded-sm px-4 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:shadow-carte`}
                 >
-                  {v.emoji} {v.nom} <span className="ml-1 font-medium text-encre/60">{v.experts.length}</span>
+                  {v.nom} <span className="ml-1 font-medium text-encre/60">{v.experts.length}</span>
                 </Link>
               ))}
             </div>
@@ -158,15 +158,15 @@ function CarteUne({ expert: e }: { expert: Expert }) {
           {e.photo && (
             <img src={e.photo} alt="" className="size-full object-cover transition duration-500 group-hover:scale-105" />
           )}
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-encre/70 via-encre/0 to-encre/20" />
-          <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-sm bg-citron px-3 py-1.5 text-xs font-extrabold text-encre shadow-sm">
-            ★ À la une
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/70 via-black/0 to-black/20" />
+          <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-sm border border-ligne-cta bg-citron px-2 py-1 font-mono text-[11px] font-medium tracking-wider uppercase text-encre shadow-sm">
+            À la une
           </span>
-          <div className="absolute inset-x-4 bottom-4 text-creme">
+          <div className="absolute inset-x-4 bottom-4 text-white">
             <h3 className="font-serif text-2xl leading-tight font-bold">
               {e.prenom} {e.nom}
             </h3>
-            <p className="text-sm text-creme/85">
+            <p className="text-sm text-white/85">
               Expert-comptable{badges.length > 0 && <> · {badges.join(" · ")}</>}
             </p>
           </div>
@@ -177,7 +177,7 @@ function CarteUne({ expert: e }: { expert: Expert }) {
           </p>
           {taille && (
             <p className="mt-0.5 text-sm text-encre-douce">
-              {taille.emoji} {taille.libelle}
+              {taille.libelle}
             </p>
           )}
           <div className="mt-3 flex gap-1.5 overflow-hidden [mask-image:linear-gradient(to_right,black_85%,transparent)]">
@@ -186,7 +186,7 @@ function CarteUne({ expert: e }: { expert: Expert }) {
             ))}
           </div>
           <div className="mt-auto pt-4">
-            <span className="flex items-center justify-center gap-1.5 rounded-sm bg-encre py-3 text-sm font-bold text-creme transition group-hover:bg-basilic">
+            <span className="flex items-center justify-center gap-1.5 rounded-sm border border-trait bg-creme py-2.5 text-sm font-medium text-encre shadow-sm transition group-hover:border-ligne-cta">
               Voir le profil <span aria-hidden className="transition group-hover:translate-x-1">→</span>
             </span>
           </div>

@@ -66,7 +66,10 @@ export function Navigation() {
       >
         <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5">
           <Link to="/" aria-label="HelloCompta, accueil" onClick={fermer} className="shrink-0">
-            <img src="/logo.svg" alt="HelloCompta" className="h-9 w-auto" />
+            <span className="flex items-center gap-2">
+              <img src="/logo.svg" alt="" className="size-8" />
+              <span className="font-serif text-[22px] leading-none font-medium tracking-tight">HelloCompta</span>
+            </span>
           </Link>
 
           {/* Onglets (ordinateur) */}
@@ -109,7 +112,10 @@ export function Navigation() {
 
 
           {/* Pendant du logo, pour garder les onglets au centre */}
-          <img src="/logo.svg" alt="" aria-hidden className="invisible hidden h-9 w-auto md:block" />
+          <span aria-hidden className="invisible hidden items-center gap-2 md:flex">
+            <span className="size-8" />
+            <span className="font-serif text-[22px] leading-none font-medium tracking-tight">HelloCompta</span>
+          </span>
 
           <button
             type="button"
@@ -153,8 +159,8 @@ export function Navigation() {
                         }`}
                       >
                         <span
-                          className={`${s.teinte} flex size-10 shrink-0 items-center justify-center rounded-xl text-lg transition duration-300 ${
-                            apercu.slug === s.slug ? "scale-110 -rotate-6" : ""
+                          className={`${s.teinte} flex size-10 shrink-0 items-center justify-center rounded-sm border border-trait font-mono text-xs font-medium transition duration-300 ${
+                            apercu.slug === s.slug ? "border-ligne-cta" : ""
                           }`}
                         >
                           {s.emoji}
@@ -184,7 +190,7 @@ export function Navigation() {
             <details key={r.cle} className="group border-b border-trait py-2" open={r.cle === "secteurs"}>
               <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-serif text-2xl font-bold">
                 {r.libelle}
-                <span className="text-base transition group-open:rotate-180">⌄</span>
+                <svg aria-hidden viewBox="0 0 24 24" className="size-4 transition group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m6 9 6 6 6-6" /></svg>
               </summary>
               <ul className="grid gap-1 pb-3">
                 {parRubrique[r.cle].map((s) => (
@@ -195,7 +201,7 @@ export function Navigation() {
                       onClick={fermer}
                       className="flex items-center gap-3 rounded-lg px-2 py-2 active:bg-papier"
                     >
-                      <span className={`${s.teinte} flex size-9 items-center justify-center rounded-xl`}>{s.emoji}</span>
+                      <span className={`${s.teinte} flex size-9 shrink-0 items-center justify-center rounded-sm border border-trait font-mono text-xs font-medium`}>{s.emoji}</span>
                       <span className="flex-1 font-bold">{s.nom}</span>
                       <span className="text-sm text-encre-douce">{s.experts.length}</span>
                     </Link>
@@ -216,10 +222,9 @@ function Apercu({ rubrique, section: s, fermer }: { rubrique: CleRubrique; secti
   const autres = s.experts.filter((e) => !une.includes(e));
   return (
     <div className={`${s.teinte} relative overflow-hidden p-6 lg:p-8`}>
-      <div aria-hidden className="absolute -top-16 -right-16 size-56 rounded-full bg-white/40 blur-2xl" />
-      <div key={s.slug} className="fondu relative flex h-full flex-col">
+            <div key={s.slug} className="fondu relative flex h-full flex-col">
         <div className="flex items-center gap-3">
-          <span className="flex size-14 items-center justify-center rounded-lg bg-papier text-3xl shadow-carte">{s.emoji}</span>
+          <span className="flex size-14 items-center justify-center rounded-sm border border-trait bg-papier font-mono text-base font-medium">{s.emoji}</span>
           <div className="min-w-0">
             <p className="font-serif text-2xl leading-tight font-bold text-balance">{s.nom}</p>
             <p className="text-sm text-encre/70">
@@ -231,7 +236,7 @@ function Apercu({ rubrique, section: s, fermer }: { rubrique: CleRubrique; secti
         {une.length > 0 && (
           <>
             <p className="mt-6 flex items-center gap-1.5 text-[11px] font-extrabold tracking-widest text-encre/60 uppercase">
-              <span className="text-citron drop-shadow-[0_0_1px_rgba(34,34,32,0.6)]">★</span> À la une
+              À la une
             </p>
             <ul className="mt-2 grid gap-2">
               {une.map((e) => (

@@ -101,7 +101,7 @@ function Cabinets() {
           <label className="relative block">
             <span className="sr-only">Rechercher</span>
             <span aria-hidden className="pointer-events-none absolute top-1/2 left-5 -translate-y-1/2">
-              🔎
+              <svg viewBox="0 0 24 24" className="size-4 text-encre-douce" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" strokeLinecap="round" /></svg>
             </span>
             <input
               type="search"
@@ -113,22 +113,22 @@ function Cabinets() {
           </label>
         </div>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Choix libelle="Secteur" valeur={secteur} tous="🧭 Tous les secteurs" options={secteurs.map((v) => [v, `${v}`])} onChange={(v) => filtrer({ secteur: v })} />
+          <Choix libelle="Secteur" valeur={secteur} tous="Tous les secteurs" options={secteurs.map((v) => [v, `${v}`])} onChange={(v) => filtrer({ secteur: v })} />
           <Choix
             libelle="Type de clients"
             valeur={clientele}
-            tous="👥 Tous les clients"
-            options={clienteles.map((v) => [v, `${CLIENTELES[v as Clientele] ?? ""} ${v}`])}
+            tous="Tous les clients"
+            options={clienteles.map((v) => [v, v])}
             onChange={(v) => filtrer({ clientele: v })}
           />
           <Choix
             libelle="Expertise"
             valeur={expertise}
-            tous="✨ Toutes les expertises"
-            options={expertises.map((v) => [v, `${EXPERTISES[v as Expertise] ?? ""} ${v}`])}
+            tous="Toutes les expertises"
+            options={expertises.map((v) => [v, v])}
             onChange={(v) => filtrer({ expertise: v })}
           />
-          <Choix libelle="Ville" valeur={ville} tous="📍 Toutes les villes" options={villes.map((v) => [v, v])} onChange={(v) => filtrer({ ville: v })} />
+          <Choix libelle="Ville" valeur={ville} tous="Toutes les villes" options={villes.map((v) => [v, v])} onChange={(v) => filtrer({ ville: v })} />
         </div>
       </div>
 
@@ -159,7 +159,7 @@ function Cabinets() {
           <button
             type="button"
             onClick={() => setNb(nb + PAR_PAGE * 2)}
-            className="rounded-sm bg-basilic px-6 py-3 font-bold text-creme"
+            className="rounded-sm px-6 py-3 bg-pistache font-medium text-encre border border-ligne-cta transition hover:bg-jaune-survol"
           >
             Voir plus ({resultats.length - nb} restants)
           </button>
@@ -167,7 +167,7 @@ function Cabinets() {
       )}
       {cabinets !== null && resultats.length === 0 && (
         <p className="rounded-lg bg-papier p-10 text-center text-encre-douce">
-          Aucun cabinet ne correspond. Essaie un autre mot ou enlève un filtre.
+          Aucun cabinet ne correspond. Essayez un autre mot ou retirez un filtre.
         </p>
       )}
     </main>
@@ -210,7 +210,7 @@ function CarteCabinet({ cabinet: c, dep }: { cabinet: Cabinet; dep: string }) {
               {c.nom}
             </Link>
           </h2>
-          <p className="mt-0.5 truncate text-sm text-encre-douce">📍 {c.ville}</p>
+          <p className="mt-0.5 truncate text-sm text-encre-douce">{c.ville}</p>
           {experts.length > 0 && (
             <p className="mt-0.5 truncate text-sm text-encre">
               {experts.slice(0, 2).join(", ")}
@@ -228,12 +228,12 @@ function CarteCabinet({ cabinet: c, dep }: { cabinet: Cabinet; dep: string }) {
         ))}
         {c.expertises.slice(0, 3).map((x) => (
           <span key={x} className="shrink-0 rounded-sm bg-creme px-3 py-1 text-xs font-medium whitespace-nowrap">
-            {EXPERTISES[x as Expertise]} {x}
+            {x}
           </span>
         ))}
         {c.reseau && (
           <span className="shrink-0 rounded-sm border border-trait px-3 py-1 text-xs font-bold whitespace-nowrap text-encre-douce">
-            🏙️ Réseau
+            Réseau
           </span>
         )}
       </div>

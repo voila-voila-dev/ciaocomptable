@@ -23,7 +23,9 @@
   --color-jaune-survol: #f2f76a;
   --color-ligne-cta: #b8b6a0; /* bordure du bouton jaune */
   --color-pistache-clair: #edede8; /* surface grise (barre de navigation, étiquettes) */
-  --color-basilic: #4f39f6; /* violet : liens, accent */
+  --color-basilic: #4f39f6; /* violet : liens, focus */
+  --color-positif: #3f6b12; /* état positif (envoi réussi) */
+  --color-positif-doux: #e4efd3;
   --color-framboise: #d05376;
   --color-framboise-clair: #f6e6ea;
   --color-abricot: #c17e2e;
@@ -33,7 +35,7 @@
   --color-lavande: #e5e1fb;
   --color-ciel: #e5e5e1;
   /* Cartes : un filet, pas d'ombre portée. */
-  --shadow-carte: 0 0 0 1px #cfcfc9;
+  --shadow-carte: 0 0 0 1px var(--color-trait);
   --shadow-sm: 0 4px 8px 0 rgba(0, 0, 0, 0.05), 0 4px 4px 0 rgba(0, 0, 0, 0.03);
   /* Angles nets : 2 px pour les boutons et étiquettes, 4 px pour les cartes. */
   --radius-sm: 2px;
@@ -102,8 +104,96 @@ body { font-size: 15px; letter-spacing: -0.005em; }
 .fondu { animation: fondu 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes fondu { from { opacity: 0; transform: translateX(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 
-/* Experts à la une / meilleur match : filet gris fin et bandeau jaune en haut (hors @layer : passe devant p-[2px]). */
-.bordure-une { background: var(--color-trait); padding: 1px; border-top: 4px solid var(--color-pistache); }
+/* Coins en équerre (signature du design system) : quatre angles de 8 px couleur ligne-cta. */
+.hc-corners { position: relative; }
+.hc-corners::before {
+  content: ""; position: absolute; inset: var(--hc-inset, -1px); pointer-events: none; z-index: 2;
+  --c: var(--color-ligne-cta);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left top / 1px 8px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 1px 8px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 1px 8px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 1px 8px no-repeat;
+}
+
+/* Carte mise en avant (À la une, meilleur match) : filet fin + coins en équerre décalés de 5 px.
+   Hors @layer : passe devant le p-[2px] des cartes. */
+.bordure-une { position: relative; background: var(--color-trait); padding: 1px; --hc-inset: -6px; }
+.bordure-une::before {
+  content: ""; position: absolute; inset: var(--hc-inset); pointer-events: none; z-index: 2;
+  --c: var(--color-ligne-cta);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left top / 1px 8px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 1px 8px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 1px 8px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 1px 8px no-repeat;
+}
+
+/* Bouton principal jaune : au survol, coins en équerre autour (comme le cadre de bouton du design system). */
+.bg-pistache.border-ligne-cta { position: relative; }
+.bg-pistache.border-ligne-cta::after {
+  content: ""; position: absolute; inset: -5px; pointer-events: none; opacity: 0; transition: opacity .2s;
+  --c: var(--color-ligne-cta);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left top / 1px 8px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 1px 8px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 1px 8px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 8px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 1px 8px no-repeat;
+}
+.bg-pistache.border-ligne-cta:hover::after, .bg-pistache.border-ligne-cta:focus-visible::after { opacity: 1; }
+
+/* La page est un cadre : deux filets verticaux de part et d'autre du contenu (grands écrans). */
+@media (min-width: 1340px) {
+  body::after {
+    content: ""; position: fixed; inset: 0; margin: 0 auto; max-width: 80rem; pointer-events: none; z-index: 40;
+    border-left: 1px solid var(--color-trait); border-right: 1px solid var(--color-trait);
+  }
+}
+
+/* Thème sombre (tokens « Sombre » du design system), selon le réglage de l'appareil. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-creme: #171714;
+    --color-papier: #1b1b18;
+    --color-trait: #2c2c29;
+    --color-pointilles: #34342f;
+    --color-encre: #e8e8e4;
+    --color-encre-douce: #8f8f89;
+    --color-pistache: #4c4d23;
+    --color-jaune-survol: #5a5b2a;
+    --color-ligne-cta: #4a4a42;
+    --color-pistache-clair: #1e1e1b;
+    --color-basilic: #8f9cf9;
+    --color-positif: #a3d86a;
+    --color-positif-doux: #26301b;
+    --color-framboise: #f2938b;
+    --color-framboise-clair: #3a2220;
+    --color-abricot: #e8b04a;
+    --color-abricot-clair: #342b1a;
+    --color-citron: #4c4d23;
+    --color-citron-clair: #2a2b1c;
+    --color-lavande: #25233a;
+    --color-ciel: #252522;
+  }
+  .grille {
+    background-image:
+      linear-gradient(to right, rgb(232 232 228 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(232 232 228 / 0.05) 1px, transparent 1px);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .cascade, .fondu, .bordure-une { animation: none; }

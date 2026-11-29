@@ -30,22 +30,22 @@ type Etape =
 // Les questions s'adaptent : pas de secteur pour une asso ou un investisseur immo, pas de taille pour un freelance.
 function etapes(r: Reponses): Etape[] {
   const liste: Etape[] = [
-    { id: "profil", question: "Pour commencer, tu es plutôt…", options: PROFILS, colonnes: true },
+    { id: "profil", question: "Pour commencer, vous êtes plutôt…", options: PROFILS, colonnes: true },
   ];
   if (r.profil !== "asso" && r.profil !== "immo")
-    liste.push({ id: "secteur", question: "Tu bosses dans quel secteur ?", aide: "On cherche ceux qui ont déjà des clients comme toi.", options: SECTEURS_OPTIONS, colonnes: true });
+    liste.push({ id: "secteur", question: "Dans quel secteur travaillez-vous ?", aide: "Nous cherchons ceux qui ont déjà des clients comme vous.", options: SECTEURS_OPTIONS, colonnes: true });
   if (r.profil !== "freelance" && r.profil !== "immo" && r.profil !== "lance")
     liste.push({ id: "taille", question: "Vous êtes combien dans l'équipe ?", options: TAILLES });
   liste.push({
     id: "besoins",
-    question: "Qu'est-ce que tu attends de ton comptable ?",
+    question: "Qu'attendez-vous de votre comptable ?",
     aide: "Jusqu'à 3 choix.",
     options: BESOINS.filter((b) => (r.profil === "immo" ? ["compta", "immo", "holding", "international"].includes(b.valeur) : b.valeur !== "subventions" || r.profil === "asso")),
     multi: 3,
     colonnes: true,
   });
-  liste.push({ id: "cabinet", question: "Ton cabinet idéal, il ressemble à quoi ?", options: CABINETS });
-  liste.push({ id: "zone", question: "Et tu es où ?", aide: "Pour pouvoir passer au cabinet si tu en as envie.", options: ZONES });
+  liste.push({ id: "cabinet", question: "À quoi ressemble votre cabinet idéal ?", options: CABINETS });
+  liste.push({ id: "zone", question: "Où êtes-vous situé ?", aide: "Pour pouvoir passer au cabinet si vous le souhaitez.", options: ZONES });
   liste.push({ id: "contact" });
   return liste;
 }
@@ -212,8 +212,7 @@ function Question(props: {
               >
                 {LETTRES[n]}
               </span>
-              <span className="text-xl">{o.emoji}</span>
-              <span className="min-w-0 flex-1">
+                            <span className="min-w-0 flex-1">
                 <span className="block leading-tight">{o.texte}</span>
                 {o.aide && <span className="block text-sm text-encre-douce">{o.aide}</span>}
               </span>
@@ -239,7 +238,7 @@ function Question(props: {
             Continuer
           </button>
         )}
-        {peutContinuer && <span className="hidden text-sm text-encre-douce sm:inline">ou appuie sur <strong>Entrée ↵</strong></span>}
+        {peutContinuer && <span className="hidden text-sm text-encre-douce sm:inline">ou appuyez sur <strong>Entrée ↵</strong></span>}
       </div>
     </section>
   );
@@ -274,7 +273,7 @@ function Contact(props: {
       props.onFini({ prenom: f.prenom.trim(), telephone: f.telephone.trim() });
       window.scrollTo({ top: 0 });
     } catch {
-      setErreur("Oups, ça n'est pas passé. Vérifie ton email et ton téléphone, puis réessaie.");
+      setErreur("L'envoi n'a pas abouti. Vérifiez votre email et votre téléphone, puis réessayez.");
     } finally {
       setEnvoi(false);
     }
@@ -294,13 +293,13 @@ function Contact(props: {
             </div>
           ))}
         </div>
-        <span className="rounded-sm bg-pistache px-3 py-1 text-sm font-bold text-basilic">✨ Shortlist prête</span>
+        <span className="inline-flex items-center rounded-sm border border-trait bg-pistache-clair px-2 py-1 font-mono text-[11px] font-medium tracking-wider text-encre-douce uppercase">Sélection prête</span>
       </div>
       <h1 className="mt-5 font-serif text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
-        On a trouvé {top.length} comptables faits pour toi.
+        Nous avons trouvé {top.length} comptables faits pour vous.
       </h1>
       <p className="mt-3 text-lg text-encre-douce">
-        Dis-nous qui tu es pour voir ta shortlist. On te rappelle ensuite pour organiser les premiers échanges, sans engagement.
+        Indiquez vos coordonnées pour voir votre sélection. Nous vous rappelons ensuite pour organiser les premiers échanges, sans engagement.
       </p>
 
       <form onSubmit={envoyer} className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -318,12 +317,12 @@ function Contact(props: {
             disabled={envoi}
             className="group inline-flex items-center gap-2 rounded-sm bg-pistache px-7 py-3.5 font-semibold text-encre shadow-sm transition hover:-translate-y-0.5 hover:bg-jaune-survol disabled:opacity-50 border border-ligne-cta"
           >
-            {envoi ? "Un instant…" : "Voir ma shortlist"}
+            {envoi ? "Un instant…" : "Voir ma sélection"}
             <span aria-hidden className="transition group-hover:translate-x-1">→</span>
           </button>
         </div>
         <p className="text-xs text-encre-douce sm:col-span-2">
-          🔒 Tes coordonnées servent uniquement à te recontacter au sujet de ta recherche. Jamais revendues, pas de spam.
+          Vos coordonnées servent uniquement à vous recontacter au sujet de votre recherche. Jamais revendues, pas de spam.
         </p>
       </form>
     </section>
@@ -345,20 +344,20 @@ function Shortlist({
   if (!premier) return null;
   return (
     <section className="apparait">
-      <span className="rounded-sm bg-pistache px-3 py-1 text-sm font-bold text-basilic">✓ C'est noté, {prenom} !</span>
-      <h1 className="mt-4 font-serif text-4xl leading-tight font-bold tracking-tight sm:text-5xl">Ta shortlist</h1>
+      <span className="inline-flex items-center gap-1.5 rounded-sm bg-positif-doux px-2 py-1 font-mono text-[11px] font-medium tracking-wider text-positif uppercase"><span aria-hidden className="size-1.5 rounded-full bg-current" />C'est noté, {prenom}.</span>
+      <h1 className="mt-4 font-serif text-4xl leading-tight font-bold tracking-tight sm:text-5xl">Votre sélection</h1>
       <p className="mt-3 text-lg text-encre-douce">
-        On t'appelle au <strong className="text-encre">{telephone}</strong> sous 24 h pour caler tes premiers rendez-vous avec eux.
+        Nous vous appelons au <strong className="text-encre">{telephone}</strong> sous 24 h pour fixer vos premiers rendez-vous avec eux.
       </p>
 
-      <p className="mt-10 mb-3 text-[11px] font-bold tracking-wider text-encre-douce uppercase">🥇 Ton meilleur match</p>
+      <p className="mt-10 mb-3 text-[11px] font-bold tracking-wider text-encre-douce uppercase">Votre meilleur match</p>
       <div className="bordure-une rounded-xl p-[3px] shadow-carte">
         <Fiche resultat={premier} grande />
       </div>
 
       {autres.length > 0 && (
         <>
-          <p className="mt-10 mb-3 text-[11px] font-bold tracking-wider text-encre-douce uppercase">Aussi dans ta shortlist</p>
+          <p className="mt-10 mb-3 text-[11px] font-bold tracking-wider text-encre-douce uppercase">Aussi dans votre sélection</p>
           <div className="grid gap-3">
             {autres.map((x, n) => (
               <div key={x.expert.id} className="cascade rounded-xl shadow-[0_0_0_1px_rgba(34,34,32,0.08)]" style={{ animationDelay: `${n * 80}ms` }}>
@@ -370,7 +369,7 @@ function Shortlist({
       )}
 
       <p className="mt-10 text-center text-sm text-encre-douce">
-        Envie de fouiller toi-même ?{" "}
+        Envie de chercher vous-même ?{" "}
         <Link to="/" hash="annuaire" className="font-bold text-basilic underline">
           Explorer tout l'annuaire
         </Link>
@@ -406,11 +405,11 @@ function Fiche({ resultat: { expert: e, raisons }, grande, rang }: { resultat: R
         </p>
         <p className="mt-0.5 truncate text-sm text-encre-douce">
           {[e.cabinet, e.ville].filter(Boolean).join(" · ")}
-          {taille && grande && <> · {taille.emoji} {taille.libelle}</>}
+          {taille && grande && <> · {taille.libelle}</>}
         </p>
         <ul className={`mt-3 flex flex-wrap gap-1.5 ${grande ? "" : "max-sm:hidden"}`}>
           {raisons.map((t) => (
-            <li key={t} className="rounded-sm bg-pistache-clair px-2.5 py-1 text-xs font-bold text-basilic">
+            <li key={t} className="rounded-sm border border-trait bg-pistache-clair px-2.5 py-1 text-xs font-medium text-encre">
               ✓ {t}
             </li>
           ))}

@@ -78,7 +78,7 @@ function Annuaire() {
             <label className="relative block">
               <span className="sr-only">Rechercher</span>
               <span aria-hidden className="pointer-events-none absolute top-1/2 left-5 -translate-y-1/2">
-                🔎
+                <svg viewBox="0 0 24 24" className="size-4 text-encre-douce" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" strokeLinecap="round" /></svg>
               </span>
               <input
                 type="search"
@@ -93,28 +93,28 @@ function Annuaire() {
             <Choix
               libelle="Secteur"
               valeur={specialite}
-              tous="🧭 Tous les secteurs"
-              options={specialites.map(([v]) => [v, `${emoji(v)} ${v}`])}
+              tous="Tous les secteurs"
+              options={specialites.map(([v]) => [v, v])}
               onChange={(v) => filtrer({ specialite: v })}
             />
             <Choix
               libelle="Type de clients"
               valeur={clientele}
-              tous="👥 Tous les clients"
-              options={clienteles.map(([v]) => [v, `${CLIENTELES[v as Clientele] ?? ""} ${v}`])}
+              tous="Tous les clients"
+              options={clienteles.map(([v]) => [v, v])}
               onChange={(v) => filtrer({ clientele: v })}
             />
             <Choix
               libelle="Expertise"
               valeur={expertise}
-              tous="✨ Toutes les expertises"
-              options={expertises.map(([v]) => [v, `${EXPERTISES[v as Expertise] ?? ""} ${v}`])}
+              tous="Toutes les expertises"
+              options={expertises.map(([v]) => [v, v])}
               onChange={(v) => filtrer({ expertise: v })}
             />
             <Choix
               libelle="Ville"
               valeur={ville}
-              tous="📍 Toutes les villes"
+              tous="Toutes les villes"
               options={villes.map(([v]) => [v, v])}
               onChange={(v) => filtrer({ ville: v })}
             />
@@ -144,7 +144,7 @@ function Annuaire() {
         </ul>
         {resultats.length === 0 && (
           <p className="rounded-lg bg-papier p-10 text-center text-encre-douce">
-            Aucun expert-comptable ne correspond. Essaie un autre mot ou enlève un filtre.
+            Aucun expert-comptable ne correspond. Essayez un autre mot ou retirez un filtre.
           </p>
         )}
       </main>

@@ -37,7 +37,7 @@ function Fiche() {
       <main className="mx-auto max-w-3xl px-5 pt-26 pb-20">
         {depuis === "shortlist" ? (
           <Link to="/trouver" className="text-sm font-bold text-basilic">
-            ← Retour à ma shortlist
+            ← Retour à ma sélection
           </Link>
         ) : (
           <Link to="/" className="text-sm font-bold text-basilic">
@@ -83,7 +83,7 @@ function Fiche() {
                   search={{ clientele: c }}
                   className="rounded-sm border border-trait px-3 py-1 text-sm font-medium hover:border-encre/40"
                 >
-                  {CLIENTELES[c as Clientele]} {c}
+                  {c}
                 </Link>
               ))}
             </div>
@@ -95,8 +95,7 @@ function Fiche() {
                 {e.expertises.map((x) => (
                   <li key={x}>
                     <Link to="/" search={{ expertise: x }} className="flex items-center gap-2 rounded-lg bg-creme px-4 py-2.5">
-                      <span>{EXPERTISES[x as Expertise]}</span>
-                      <span className="font-medium">{x}</span>
+                                            <span className="font-medium">{x}</span>
                     </Link>
                   </li>
                 ))}
@@ -106,8 +105,7 @@ function Fiche() {
 
           <Bloc titre="Le cabinet">
             <p>
-              {taille && <span className="mr-2">{taille.emoji}</span>}
-              <span className="font-bold">{e.cabinet}</span>
+                            <span className="font-bold">{e.cabinet}</span>
               {taille && <span className="text-encre-douce"> · {taille.libelle}</span>}
             </p>
           </Bloc>
@@ -118,7 +116,7 @@ function Fiche() {
                 href={e.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-sm bg-basilic px-5 py-3 font-bold text-creme"
+                className="rounded-sm px-5 py-3 bg-pistache font-medium text-encre border border-ligne-cta transition hover:bg-jaune-survol"
               >
                 Voir son LinkedIn
               </a>
