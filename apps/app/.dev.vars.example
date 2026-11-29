@@ -1,5 +1,5 @@
 # Copier ce fichier en .dev.vars (ignoré par Git) pour tester l'envoi d'emails en local.
-# En production, ces valeurs sont des secrets Cloudflare (Workers & Pages > ciaocomptable-voila-dev >
+# En production, ces valeurs sont des secrets Cloudflare (Workers & Pages > hellocompta >
 # Settings > Variables and Secrets, type « Secret »).
 # Gmail est utilisé s'il est configuré ; sinon SendGrid ; sinon aucun email n'est envoyé.
 
@@ -16,4 +16,4 @@ GMAIL_MOT_DE_PASSE_APP=xxxx xxxx xxxx xxxx
 
 # --- Facultatif ---
 EMAIL_NOM_EXPEDITEUR=HelloCompta
-SITE_URL=https://ciaocomptable.voila.dev
+SITE_URL=https://hellocompta.hellocompta1.workers.dev

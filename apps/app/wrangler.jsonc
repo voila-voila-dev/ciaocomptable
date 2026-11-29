@@ -1,22 +1,22 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ciaocomptable-voila-dev",
-  "account_id": "3d9e9632be236005903c677f4e571f62",
+  "name": "hellocompta",
+  "account_id": "9e8975f7233a043944d6a99447528389",
   "main": "@tanstack/react-start/server-entry",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
-  "routes": [{ "pattern": "ciaocomptable.voila.dev", "custom_domain": true }],
-  "workers_dev": false,
+  // Adresse gratuite <nom>.<sous-domaine>.workers.dev (pas encore de nom de domaine).
+  "workers_dev": true,
   "observability": { "enabled": true },
   // Base D1 hébergée dans l'UE (juridiction eu), accessible via env.DB.
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "ciaocomptable-db",
-      "database_id": "fb8ebba4-ad48-4c2a-9a1c-b1c93a166563",
+      "database_name": "hellocompta-db",
+      "database_id": "6b98886f-40b1-4c09-9ae4-692725369536",
       "migrations_dir": "migrations"
     }
   ],
-  // Audios des interviews, accessibles via env.AUDIO.
-  "r2_buckets": [{ "binding": "AUDIO", "bucket_name": "ciaocomptable-audio" }]
+  // Photos et cabinets (données nominatives, hors dépôt), stockés dans l'UE ; accessibles via env.AUDIO.
+  "r2_buckets": [{ "binding": "AUDIO", "bucket_name": "hellocompta-assets", "jurisdiction": "eu" }]
 }

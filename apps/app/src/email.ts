@@ -20,7 +20,7 @@ export type ConfigEmail = {
   SITE_URL?: string;
 };
 
-const SITE = "https://ciaocomptable.voila.dev";
+const SITE = "https://hellocompta.hellocompta1.workers.dev";
 
 // Couleurs du thème HelloCompta (src/styles.css), inspiré de langfuse.com.
 const C = {
@@ -156,7 +156,7 @@ export function emailShortlist(d: { prenom: string; telephone: string; resultats
       </td></tr>
 
       <tr><td style="padding-top:32px;border-top:1px solid ${C.trait};font-family:${SANS};font-size:12px;line-height:1.5;color:${C.encreDouce};">
-        <br>Tu reçois cet email parce que tu as rempli le questionnaire « Trouver mon comptable » sur <a href="${site}" style="color:${C.encreDouce};">ciaocomptable.voila.dev</a>.
+        <br>Tu reçois cet email parce que tu as rempli le questionnaire « Trouver mon comptable » sur <a href="${site}" style="color:${C.encreDouce};">HelloCompta</a>.
         Tes coordonnées servent uniquement à te recontacter au sujet de ta recherche. Jamais revendues, pas de spam.
       </td></tr>
     </table>
@@ -235,7 +235,7 @@ async function envoyerSendGrid(config: ConfigEmail, a: Destinataire, contenu: Co
           { type: "text/plain", value: contenu.texte },
           { type: "text/html", value: contenu.html },
         ],
-        // Pas de réécriture des liens par SendGrid : les liens restent sur ciaocomptable.voila.dev.
+        // Pas de réécriture des liens par SendGrid : les liens restent sur le site.
         tracking_settings: { click_tracking: { enable: false, enable_text: false } },
       }),
     });

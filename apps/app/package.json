@@ -7,13 +7,13 @@
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "vite build && wrangler deploy",
-    "db:migrate:local": "wrangler d1 migrations apply ciaocomptable-db --local",
-    "db:migrate": "wrangler d1 migrations apply ciaocomptable-db --remote",
+    "db:migrate:local": "wrangler d1 migrations apply hellocompta-db --local",
+    "db:migrate": "wrangler d1 migrations apply hellocompta-db --remote",
     "import:experts": "bun scripts/import-experts.ts && bun run assets:push",
-    "assets:push": "tar czf .seed/assets-prives.tgz -C public photos cabinets && wrangler r2 object put ciaocomptable-audio/prive/assets.tgz --file .seed/assets-prives.tgz --remote",
-    "assets:pull": "wrangler r2 object get ciaocomptable-audio/prive/assets.tgz --file assets-prives.tgz --remote && tar xzf assets-prives.tgz -C public && rm assets-prives.tgz",
-    "db:seed:local": "wrangler d1 execute ciaocomptable-db --local --file .seed/experts.sql",
-    "db:seed": "wrangler d1 execute ciaocomptable-db --remote --file .seed/experts.sql"
+    "assets:push": "tar czf .seed/assets-prives.tgz -C public photos cabinets && wrangler r2 object put hellocompta-assets/prive/assets.tgz --file .seed/assets-prives.tgz --jurisdiction eu --remote",
+    "assets:pull": "wrangler r2 object get hellocompta-assets/prive/assets.tgz --file assets-prives.tgz --jurisdiction eu --remote && tar xzf assets-prives.tgz -C public && rm assets-prives.tgz",
+    "db:seed:local": "wrangler d1 execute hellocompta-db --local --file .seed/experts.sql",
+    "db:seed": "wrangler d1 execute hellocompta-db --remote --file .seed/experts.sql"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.170.46",

@@ -1,6 +1,6 @@
 name: App
 
-# Construit et déploie ciaocomptable.voila.dev à chaque push qui touche l'app.
+# Construit et déploie HelloCompta (hellocompta.hellocompta1.workers.dev) à chaque push qui touche l'app.
 on:
   push:
     branches: [main]
