@@ -1,8 +1,6 @@
 import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
 import { type FormEvent, useEffect, useMemo, useState } from "react";
-import { Portrait } from "../components";
 import { enregistrerDemande } from "../demandes";
-import { tailleCabinet } from "../experts";
 import {
   BESOINS,
   CABINETS,
@@ -18,6 +16,9 @@ import {
 } from "../matching";
 
 export const Route = createFileRoute("/trouver")({
+  // ?profil=influence (depuis une pastille de l'accueil) : la première question est déjà répondue.
+  validateSearch: (s: Record<string, unknown>): { profil?: string } =>
+    typeof s.profil === "string" && PROFILS.some((p) => p.valeur === s.profil) ? { profil: s.profil } : {},
   head: () => ({ meta: [{ title: "Trouver mon comptable, HelloComptable" }] }),
   component: Trouver,
 });
@@ -88,14 +89,18 @@ function Trouver() {
   // Rendu masqué tant qu'on n'a pas regardé s'il y a une shortlist en mémoire (évite d'afficher la question 1 une fraction de seconde).
   const [pret, setPret] = useState(false);
 
+  const { profil: profilDemande } = Route.useSearch();
   useEffect(() => {
     const m = lireMemoire();
-    if (m) {
+    if (m && !profilDemande) {
       setR(m.r);
       setFini(m.fini);
+    } else if (profilDemande) {
+      setR({ ...REPONSES_VIDES, profil: profilDemande });
+      setI(1);
     }
     setPret(true);
-  }, []);
+  }, [profilDemande]);
 
   const terminer = (f: { prenom: string; telephone: string }) => {
     ecrireMemoire({ r, fini: f });
@@ -132,7 +137,7 @@ function Trouver() {
 
       <main className={`mx-auto flex min-h-svh max-w-3xl flex-col px-5 pt-30 pb-16 ${pret ? "" : "invisible"}`}>
         {fini ? (
-          <Shortlist resultats={resultats} prenom={fini.prenom} telephone={fini.telephone} recommencer={recommencer} />
+          <Confirmation prenom={fini.prenom} telephone={fini.telephone} recommencer={recommencer} />
         ) : etape.id === "contact" ? (
           <Contact resultats={resultats} reponses={r} retour={precedent} onFini={terminer} />
         ) : (
@@ -258,7 +263,6 @@ function Contact(props: {
 }) {
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
-  const top = props.resultats.slice(0, 3);
 
   const envoyer = async (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
@@ -290,22 +294,14 @@ function Contact(props: {
 
   return (
     <section className="apparait my-auto">
-      {/* L'aperçu flouté de la shortlist : la récompense est juste là. */}
-      <div className="flex items-center gap-4">
-        <div className="flex -space-x-4">
-          {top.map((x, n) => (
-            <div key={x.expert.id} className="rounded-full ring-4 ring-creme blur-[3px]" style={{ zIndex: 3 - n }}>
-              <Portrait expert={x.expert} taille="s" />
-            </div>
-          ))}
-        </div>
-        <span className="inline-flex items-center rounded-sm border border-trait bg-pistache-clair px-2 py-1 font-mono text-[11px] font-medium tracking-wider text-encre-douce uppercase">Sélection prête</span>
-      </div>
+      <span className="inline-flex items-center rounded-sm border border-trait bg-pistache-clair px-2 py-1 font-mono text-[11px] font-medium tracking-wider text-encre-douce uppercase">
+        Dernière étape
+      </span>
       <h1 className="mt-5 font-serif text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
-        Nous avons trouvé {top.length} comptables faits pour vous.
+        Où pouvons-nous vous joindre ?
       </h1>
       <p className="mt-3 text-lg text-encre-douce">
-        Indiquez vos coordonnées pour voir votre sélection. Nous vous rappelons ensuite pour organiser les premiers échanges, sans engagement.
+        Nous étudions votre situation et vous appelons sous 24 h pour vous présenter les experts-comptables adaptés à votre activité, sans engagement.
       </p>
 
       <form onSubmit={envoyer} className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -323,7 +319,7 @@ function Contact(props: {
             disabled={envoi}
             className="group inline-flex items-center gap-2 rounded-sm bg-pistache px-7 py-3.5 font-semibold text-encre shadow-sm transition hover:-translate-y-0.5 hover:bg-jaune-survol disabled:opacity-50 border border-ligne-cta"
           >
-            {envoi ? "Un instant…" : "Voir ma sélection"}
+            {envoi ? "Un instant…" : "Envoyer ma demande"}
             <span aria-hidden className="transition group-hover:translate-x-1">→</span>
           </button>
         </div>
@@ -335,95 +331,32 @@ function Contact(props: {
   );
 }
 
-function Shortlist({
-  resultats,
-  prenom,
-  telephone,
-  recommencer,
-}: {
-  resultats: Resultat[];
-  prenom: string;
-  telephone: string;
-  recommencer: () => void;
-}) {
-  const [premier, ...autres] = resultats;
-  if (!premier) return null;
+// Écran final : la demande est prise en compte, l'équipe rappelle (pas de sélection affichée).
+function Confirmation({ prenom, telephone, recommencer }: { prenom: string; telephone: string; recommencer: () => void }) {
   return (
-    <section className="apparait">
-      <span className="inline-flex items-center gap-1.5 rounded-sm bg-positif-doux px-2 py-1 font-mono text-[11px] font-medium tracking-wider text-positif uppercase"><span aria-hidden className="size-1.5 rounded-full bg-current" />C'est noté, {prenom}.</span>
-      <h1 className="mt-4 font-serif text-4xl leading-tight font-bold tracking-tight sm:text-5xl">Votre sélection</h1>
-      <p className="mt-3 text-lg text-encre-douce">
-        Nous vous appelons au <strong className="text-encre">{telephone}</strong> sous 24 h pour fixer vos premiers rendez-vous avec eux.
-      </p>
-
-      <p className="mt-10 mb-3 text-[11px] font-bold tracking-wider text-encre-douce uppercase">Votre meilleur match</p>
-      <div className="bordure-une rounded-xl p-[3px] shadow-carte">
-        <Fiche resultat={premier} grande />
-      </div>
-
-      {autres.length > 0 && (
-        <>
-          <p className="mt-10 mb-3 text-[11px] font-bold tracking-wider text-encre-douce uppercase">Aussi dans votre sélection</p>
-          <div className="grid gap-3">
-            {autres.map((x, n) => (
-              <div key={x.expert.id} className="cascade rounded-xl shadow-[0_0_0_1px_rgba(34,34,32,0.08)]" style={{ animationDelay: `${n * 80}ms` }}>
-                <Fiche resultat={x} rang={n + 2} />
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-
-      <p className="mt-10 text-center text-sm text-encre-douce">
-        Envie de chercher vous-même ?{" "}
-        <Link to="/" hash="annuaire" className="font-bold text-basilic underline">
-          Explorer tout l'annuaire
-        </Link>
-        <span className="mx-2" aria-hidden>·</span>
-        <button type="button" onClick={recommencer} className="font-bold text-basilic underline">
-          Refaire le questionnaire
-        </button>
-      </p>
-    </section>
-  );
-}
-
-function Fiche({ resultat: { expert: e, raisons }, grande, rang }: { resultat: Resultat; grande?: boolean; rang?: number }) {
-  const taille = tailleCabinet(e.effectif);
-  return (
-    <Link
-      to="/experts/$id"
-      params={{ id: String(e.id) }}
-      search={{ depuis: "shortlist" }}
-      className={`group flex gap-4 rounded-xl bg-papier transition hover:bg-creme/40 ${grande ? "flex-col p-6 sm:flex-row sm:items-center sm:p-7" : "items-center p-4"}`}
-    >
-      <div className="relative shrink-0">
-        <Portrait expert={e} taille={grande ? "l" : "s"} />
-        {rang && (
-          <span className="absolute -top-1 -left-1 flex size-6 items-center justify-center rounded-full bg-encre text-xs font-bold text-creme ring-2 ring-papier">
-            {rang}
-          </span>
-        )}
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className={`font-serif font-semibold leading-tight ${grande ? "text-3xl" : "text-xl"}`}>
-          {e.prenom} {e.nom}
-        </p>
-        <p className="mt-0.5 truncate text-sm text-encre-douce">
-          {[e.cabinet, e.ville].filter(Boolean).join(" · ")}
-          {taille && grande && <> · {taille.libelle}</>}
-        </p>
-        <ul className={`mt-3 flex flex-wrap gap-1.5 ${grande ? "" : "max-sm:hidden"}`}>
-          {raisons.map((t) => (
-            <li key={t} className="rounded-sm border border-trait bg-pistache-clair px-2.5 py-1 text-xs font-medium text-encre">
-              ✓ {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <span className={`shrink-0 font-bold text-basilic transition group-hover:translate-x-1 ${grande ? "self-start sm:self-center" : ""}`}>
-        {grande ? "Voir le profil →" : "→"}
+    <section className="apparait my-auto">
+      <span className="inline-flex items-center gap-1.5 rounded-sm bg-positif-doux px-2 py-1 font-mono text-[11px] font-medium tracking-wider text-positif uppercase">
+        <span aria-hidden className="size-1.5 rounded-full bg-current" />
+        Demande bien reçue
       </span>
-    </Link>
+      <h1 className="mt-5 font-serif text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
+        Merci {prenom}, votre demande est prise en compte.
+      </h1>
+      <p className="mt-4 text-lg text-encre-douce">
+        Nous étudions votre situation et vous appelons au <strong className="text-encre">{telephone}</strong> sous 24 h pour vous
+        présenter les experts-comptables les plus adaptés à votre activité. Un email de confirmation vient de vous être envoyé.
+      </p>
+      <div className="mt-10 flex flex-wrap items-center gap-4">
+        <Link
+          to="/"
+          className="rounded-sm border border-trait bg-creme px-5 py-3 font-medium text-encre shadow-sm transition hover:border-ligne-cta"
+        >
+          Retour à l'accueil
+        </Link>
+        <button type="button" onClick={recommencer} className="font-medium text-basilic underline">
+          Faire une nouvelle demande
+        </button>
+      </div>
+    </section>
   );
 }

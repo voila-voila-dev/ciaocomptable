@@ -1,4 +1,5 @@
-// Email « Votre sélection » envoyé après le questionnaire.
+// Email de confirmation envoyé après le questionnaire : la demande est prise en compte, on rappelle sous 24 h.
+// Pas de recommandation d'expert dans l'email : l'équipe s'en charge au téléphone.
 // Utilisé uniquement côté serveur (depuis le handler de enregistrerDemande).
 //
 // Deux façons d'envoyer (secrets Cloudflare, ou .dev.vars en local, jamais dans le dépôt) :
@@ -8,8 +9,8 @@
 // Si Gmail est configuré, il est utilisé ; sinon SendGrid ; sinon l'email n'est pas envoyé
 // et le questionnaire continue de fonctionner.
 
-import { tailleCabinet } from "./experts";
-import type { Resultat } from "./matching";
+import { besoin, profilCreateur } from "./createurs";
+import { ETAPES, type Reponses, REVENUS } from "./matching";
 
 export type ConfigEmail = {
   GMAIL_ADRESSE?: string;
@@ -44,74 +45,24 @@ const MONO = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monos
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-const absolu = (site: string, chemin: string) => (/^https?:\/\//.test(chemin) ? chemin : `${site}${chemin.startsWith("/") ? "" : "/"}${chemin}`);
-
-function portrait(r: Resultat, site: string, taille: number) {
-  const e = r.expert;
-  if (e.photo)
-    return `<img src="${esc(absolu(site, e.photo))}" width="${taille}" height="${taille}" alt="" style="display:block;width:${taille}px;height:${taille}px;border-radius:50%;object-fit:cover;border:0;">`;
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="${taille}" height="${taille}" align="center" valign="middle" style="width:${taille}px;height:${taille}px;border-radius:50%;background:${C.beige};color:${C.encre};font-family:${SERIF};font-style:italic;font-weight:700;font-size:${Math.round(taille / 2.6)}px;">${esc((e.prenom[0] ?? "") + (e.nom[0] ?? ""))}</td></tr></table>`;
+// Récapitulatif lisible des réponses au questionnaire.
+function recap(r: Reponses) {
+  const lignes: [string, string][] = [];
+  const profil = r.profil ? profilCreateur(r.profil)?.nom : undefined;
+  if (profil) lignes.push(["Vous êtes", profil]);
+  const etape = ETAPES.find((x) => x.valeur === r.etape)?.texte;
+  if (etape) lignes.push(["Où vous en êtes", etape]);
+  const revenus = r.revenus.map((v) => REVENUS.find((x) => x.valeur === v)?.texte).filter(Boolean);
+  if (revenus.length) lignes.push(["Vos revenus", revenus.join(", ")]);
+  const besoins = r.besoins.map((c) => (c === "compta" ? "Une compta propre, sans prise de tête" : besoin(c)?.nom)).filter(Boolean);
+  if (besoins.length) lignes.push(["Vos besoins", besoins.join(", ")]);
+  return lignes;
 }
 
-function raisons(r: Resultat) {
-  return r.raisons
-    .map(
-      (t) =>
-        `<span style="display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:2px;border:1px solid ${C.trait};background:${C.beige};color:${C.encre};font-family:${SANS};font-size:12px;font-weight:500;">✓ ${esc(t)}</span>`,
-    )
-    .join("");
-}
-
-const lieu = (r: Resultat) => [r.expert.cabinet, r.expert.ville].filter(Boolean).join(" · ");
-
-function carteMeilleur(r: Resultat, site: string) {
-  const e = r.expert;
-  const taille = tailleCabinet(e.effectif);
-  const url = `${site}/experts/${e.id}`;
-  return `
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:4px;overflow:hidden;background:${C.papier};border:1px solid ${C.ligneCta};">
-  <tr><td style="padding:24px;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-      <td valign="middle" style="padding-right:18px;">${portrait(r, site, 88)}</td>
-      <td valign="middle">
-        <div style="font-family:${SERIF};font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-0.3px;color:${C.encre};">${esc(`${e.prenom} ${e.nom}`)}</div>
-        <div style="margin-top:4px;font-family:${SANS};font-size:14px;color:${C.encreDouce};">${esc(lieu(r))}${taille ? esc(` · ${taille.libelle}`) : ""}</div>
-      </td>
-    </tr></table>
-    <div style="margin-top:16px;">${raisons(r)}</div>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;"><tr>
-      <td style="border-radius:2px;background:${C.jaune};border:1px solid ${C.ligneCta};">
-        <a href="${esc(url)}" style="display:inline-block;padding:10px 18px;font-family:${SANS};font-size:14px;font-weight:500;color:${C.encre};text-decoration:none;border-radius:2px;">Voir le profil →</a>
-      </td>
-    </tr></table>
-  </td></tr>
-</table>`;
-}
-
-function ligneAutre(r: Resultat, rang: number, site: string) {
-  const e = r.expert;
-  const url = `${site}/experts/${e.id}`;
-  return `
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;border-radius:4px;background:${C.papier};border:1px solid ${C.trait};">
-  <tr>
-    <td valign="middle" width="64" style="padding:14px 0 14px 14px;">${portrait(r, site, 52)}</td>
-    <td valign="middle" style="padding:14px;">
-      <a href="${esc(url)}" style="text-decoration:none;color:${C.encre};">
-        <span style="font-family:${MONO};font-size:12px;color:${C.encreDouce};">#${rang}</span>
-        <span style="font-family:${SERIF};font-size:20px;font-weight:500;color:${C.encre};"> ${esc(`${e.prenom} ${e.nom}`)}</span>
-      </a>
-      <div style="margin-top:2px;font-family:${SANS};font-size:13px;color:${C.encreDouce};">${esc(lieu(r))}</div>
-      ${r.raisons.length ? `<div style="margin-top:8px;">${raisons({ ...r, raisons: r.raisons.slice(0, 2) })}</div>` : ""}
-    </td>
-    <td valign="middle" width="36" style="padding-right:16px;font-family:${SANS};font-size:18px;font-weight:700;"><a href="${esc(url)}" style="color:${C.violet};text-decoration:none;">→</a></td>
-  </tr>
-</table>`;
-}
-
-export function emailShortlist(d: { prenom: string; telephone: string; resultats: Resultat[]; site?: string }) {
+export function emailConfirmation(d: { prenom: string; telephone: string; reponses: Reponses; site?: string }) {
   const site = (d.site || SITE).replace(/\/$/, "");
-  const [premier, ...autres] = d.resultats;
-  const sujet = `${d.prenom}, votre sélection de comptables est prête`;
+  const sujet = `${d.prenom}, votre demande est bien prise en compte`;
+  const lignes = recap(d.reponses);
 
   const html = `<!doctype html>
 <html lang="fr">
@@ -122,7 +73,7 @@ export function emailShortlist(d: { prenom: string; telephone: string; resultats
 <title>${esc(sujet)}</title>
 </head>
 <body style="margin:0;padding:0;background:${C.creme};">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Votre meilleur match${premier ? ` : ${esc(`${premier.expert.prenom} ${premier.expert.nom}`)}` : ""}. Nous vous appelons sous 24 h.</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Nous vous appelons sous 24 h pour vous présenter les experts-comptables adaptés.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.creme};">
   <tr><td align="center" style="padding:32px 16px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
@@ -131,35 +82,35 @@ export function emailShortlist(d: { prenom: string; telephone: string; resultats
       </td></tr>
 
       <tr><td>
-        <span style="display:inline-block;padding:4px 8px;border-radius:2px;background:${C.positifDoux};font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:${C.positif};">● C'est noté, ${esc(d.prenom)}.</span>
-        <h1 style="margin:16px 0 0;font-family:${SERIF};font-size:42px;line-height:1.05;font-weight:500;letter-spacing:-0.8px;color:${C.encre};">Votre sélection</h1>
-        <p style="margin:12px 0 0;font-family:${SANS};font-size:17px;line-height:1.5;color:${C.encreDouce};">Nous vous appelons au <strong style="color:${C.encre};">${esc(d.telephone)}</strong> sous 24 h pour fixer vos premiers rendez-vous avec eux.</p>
+        <span style="display:inline-block;padding:4px 8px;border-radius:2px;background:${C.positifDoux};font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:${C.positif};">● Demande bien reçue</span>
+        <h1 style="margin:16px 0 0;font-family:${SERIF};font-size:40px;line-height:1.08;font-weight:500;letter-spacing:-0.8px;color:${C.encre};">Merci ${esc(d.prenom)}, votre demande est prise en compte.</h1>
+        <p style="margin:16px 0 0;font-family:${SANS};font-size:17px;line-height:1.55;color:${C.encreDouce};">Nous étudions votre situation et vous appelons au <strong style="color:${C.encre};">${esc(d.telephone)}</strong> sous 24 h pour vous présenter les experts-comptables les plus adaptés à votre activité de créateur.</p>
       </td></tr>
 
       ${
-        premier
-          ? `<tr><td style="padding-top:32px;">
-        <div style="margin-bottom:10px;font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:${C.encreDouce};">Votre meilleur match</div>
-        ${carteMeilleur(premier, site)}
+        lignes.length
+          ? `<tr><td style="padding-top:28px;">
+        <div style="margin-bottom:10px;font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:${C.encreDouce};">Votre demande</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:4px;background:${C.papier};border:1px solid ${C.trait};">
+          ${lignes
+            .map(
+              ([titre, valeur], n) => `<tr>
+            <td valign="top" width="150" style="padding:12px 16px;${n ? `border-top:1px dashed ${C.trait};` : ""}font-family:${MONO};font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:${C.encreDouce};">${esc(titre)}</td>
+            <td valign="top" style="padding:12px 16px 12px 0;${n ? `border-top:1px dashed ${C.trait};` : ""}font-family:${SANS};font-size:15px;line-height:1.45;color:${C.encre};">${esc(valeur)}</td>
+          </tr>`,
+            )
+            .join("")}
+        </table>
       </td></tr>`
           : ""
       }
 
-      ${
-        autres.length
-          ? `<tr><td style="padding-top:32px;">
-        <div style="font-family:${MONO};font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:${C.encreDouce};">Aussi dans votre sélection</div>
-        ${autres.map((r, n) => ligneAutre(r, n + 2, site)).join("")}
-      </td></tr>`
-          : ""
-      }
-
-      <tr><td align="center" style="padding:32px 0;font-family:${SANS};font-size:14px;color:${C.encreDouce};">
-        Envie de chercher vous-même ? <a href="${site}/#annuaire" style="font-weight:600;color:${C.violet};">Explorer tout l'annuaire</a>
+      <tr><td style="padding:28px 0 32px;font-family:${SANS};font-size:15px;line-height:1.55;color:${C.encreDouce};">
+        Une question d'ici là ? Répondez simplement à cet email.
       </td></tr>
 
-      <tr><td style="padding-top:32px;border-top:1px solid ${C.trait};font-family:${SANS};font-size:12px;line-height:1.5;color:${C.encreDouce};">
-        <br>Vous recevez cet email parce que vous avez rempli le questionnaire « Trouver mon comptable » sur <a href="${site}" style="color:${C.encreDouce};">HelloComptable</a>.
+      <tr><td style="padding-top:24px;border-top:1px solid ${C.trait};font-family:${SANS};font-size:12px;line-height:1.5;color:${C.encreDouce};">
+        Vous recevez cet email parce que vous avez rempli le questionnaire « Trouver mon comptable » sur <a href="${site}" style="color:${C.encreDouce};">HelloComptable</a>.
         Vos coordonnées servent uniquement à vous recontacter au sujet de votre recherche. Jamais revendues, pas de spam.
       </td></tr>
     </table>
@@ -168,18 +119,15 @@ export function emailShortlist(d: { prenom: string; telephone: string; resultats
 </body>
 </html>`;
 
-  // Version texte : pour les messageries sans HTML, et elle aide la délivrabilité.
   const texte = [
-    `C'est noté, ${d.prenom}.`,
+    `Merci ${d.prenom}, votre demande est prise en compte.`,
     "",
-    `Votre sélection : nous vous appelons au ${d.telephone} sous 24 h pour fixer vos premiers rendez-vous.`,
+    `Nous étudions votre situation et vous appelons au ${d.telephone} sous 24 h pour vous présenter les experts-comptables les plus adaptés à votre activité de créateur.`,
     "",
-    ...d.resultats.map(
-      (r, n) =>
-        `${n === 0 ? "Votre meilleur match" : `#${n + 1}`} : ${r.expert.prenom} ${r.expert.nom}${lieu(r) ? ` (${lieu(r)})` : ""}\n${r.raisons.map((t) => `  ✓ ${t}`).join("\n")}\n  ${site}/experts/${r.expert.id}`,
-    ),
+    ...(lignes.length ? ["Votre demande :", ...lignes.map(([t, v]) => `  ${t} : ${v}`), ""] : []),
+    "Une question d'ici là ? Répondez simplement à cet email.",
     "",
-    `Explorer tout l'annuaire : ${site}/#annuaire`,
+    `HelloComptable · ${site}`,
   ].join("\n");
 
   return { sujet, html, texte };

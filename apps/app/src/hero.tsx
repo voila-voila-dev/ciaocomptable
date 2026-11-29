@@ -4,8 +4,6 @@ import { Portrait } from "./components";
 import { PROFILS_CREATEURS } from "./createurs";
 import type { Expert } from "./experts";
 
-export type Filtre = { profil?: string; besoin?: string };
-
 // Le mot qui tourne dans le titre : « L'expert-comptable qui comprend {vos revenus YouTube}. »
 const MOTS = [
   "vos revenus YouTube",
@@ -17,7 +15,7 @@ const MOTS = [
   "votre agence",
 ];
 
-// Pastilles flottantes : un profil de créateur chacune, qui filtre l'annuaire.
+// Pastilles flottantes : un profil de créateur chacune, qui ouvre le questionnaire avec ce profil déjà choisi.
 const PLACES = [
   "left-[3%] top-[7%]",
   "left-[8%] top-[58%]",
@@ -28,7 +26,7 @@ const PLACES = [
 ];
 const PASTILLES = PROFILS_CREATEURS.map((p, n) => ({
   texte: p.court,
-  filtre: { profil: p.cle } as Filtre,
+  profil: p.cle,
   place: PLACES[n % PLACES.length],
   teinte: "bg-papier",
   delai: `${-n * 0.7}s`,
@@ -52,12 +50,8 @@ function MotTournant() {
   );
 }
 
-export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Filtre) => void }) {
+export function Hero({ experts }: { experts: Expert[] }) {
   const visages = experts.filter((e) => e.photo).slice(0, 5);
-  const choisir = (f: Filtre) => {
-    filtrer(f);
-    document.getElementById("annuaire")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
 
   return (
     <div className="relative isolate overflow-hidden pt-18">
@@ -72,10 +66,10 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
 
       <section className="relative mx-auto max-w-7xl px-5 pt-14 pb-20 text-center sm:pt-20 sm:pb-28">
         {PASTILLES.map((p) => (
-          <button
+          <Link
             key={p.texte}
-            type="button"
-            onClick={() => choisir(p.filtre)}
+            to="/trouver"
+            search={{ profil: p.profil }}
             style={{ animationDelay: p.delai }}
             className={`flotte absolute hidden xl:block ${p.place}`}
           >
@@ -84,11 +78,11 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
             >
               {p.texte}
             </span>
-          </button>
+          </Link>
         ))}
 
-        <a
-          href="#annuaire"
+        <Link
+          to="/trouver"
           className="apparait inline-flex items-center gap-2 rounded-sm border border-encre/10 bg-papier/70 py-1.5 pr-4 pl-2 text-sm font-medium shadow-sm backdrop-blur transition hover:bg-papier"
         >
           <span className="relative flex size-2.5">
@@ -99,7 +93,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
             <strong>Experts-comptables</strong> pour les créateurs de contenu
           </span>
           <span aria-hidden className="text-encre-douce">→</span>
-        </a>
+        </Link>
 
         <h1
           className="apparait mx-auto mt-7 max-w-5xl font-serif text-5xl leading-[1.05] font-bold tracking-tight text-balance sm:text-7xl"
@@ -131,10 +125,7 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
               <span aria-hidden className="transition group-hover:translate-x-1">→</span>
             </Link>
             <span className="text-xs text-encre-douce">
-              6 questions · 1 minute ·{" "}
-              <a href="#annuaire" className="font-bold underline hover:text-encre">
-                ou explorer l'annuaire
-              </a>
+              6 questions · 1 minute · sans engagement
             </span>
           </div>
           {visages.length > 0 && (
@@ -158,14 +149,14 @@ export function Hero({ experts, filtrer }: { experts: Expert[]; filtrer: (f: Fil
         {/* Mobile et tablette : les pastilles en ligne */}
         <div className="apparait mt-10 flex flex-wrap justify-center gap-2 xl:hidden" style={{ animationDelay: "320ms" }}>
           {PASTILLES.map((p) => (
-            <button
+            <Link
               key={p.texte}
-              type="button"
-              onClick={() => choisir(p.filtre)}
+              to="/trouver"
+              search={{ profil: p.profil }}
               className={`${p.teinte} rounded-sm border border-encre/10 px-3.5 py-1.5 text-sm font-bold transition active:scale-95`}
             >
               {p.texte}
-            </button>
+            </Link>
           ))}
         </div>
       </section>

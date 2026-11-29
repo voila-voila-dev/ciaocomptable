@@ -1,8 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
-import { emailShortlist, envoyerEmail } from "./email";
-import { type Ligne, SQL_EXPERTS, versExpert } from "./experts";
-import { type Reponses, shortlist } from "./matching";
+import { emailConfirmation, envoyerEmail } from "./email";
+import type { Reponses } from "./matching";
 
 export type Demande = {
   prenom: string;
@@ -52,13 +51,11 @@ export const enregistrerDemande = createServerFn({ method: "POST" })
       .bind(d.prenom, d.nom, d.telephone, d.email, JSON.stringify(d.reponses ?? {}).slice(0, 5000), JSON.stringify(d.shortlist))
       .run();
 
-    // Email « Ta shortlist » : recalculée ici à partir des réponses, pour n'envoyer que des données de la base.
-    const { results } = await env.DB.prepare(SQL_EXPERTS).all<Ligne>();
-    const resultats = shortlist(results.map(versExpert), d.reponses);
+    // Email de confirmation : la demande est prise en compte (pas de recommandation, l'équipe rappelle).
     const email = await envoyerEmail(
       env,
       { email: d.email, nom: `${d.prenom} ${d.nom}` },
-      emailShortlist({ prenom: d.prenom, telephone: d.telephone, resultats, site: env.SITE_URL }),
+      emailConfirmation({ prenom: d.prenom, telephone: d.telephone, reponses: d.reponses, site: env.SITE_URL }),
     );
     return { ok: true, email };
   });
