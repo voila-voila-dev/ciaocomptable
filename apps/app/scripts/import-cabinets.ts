@@ -66,7 +66,9 @@ function phraseClients(texte: string): string | null {
   return null;
 }
 
-const garder = <T,>(m: Map<T, number>, seuil: number) => [...m].filter(([, n]) => n >= seuil).map(([v]) => v);
+// Les plus cités d'abord, au-dessus du seuil, dans la limite de max : un site généraliste cite tout son catalogue.
+const garder = <T,>(m: Map<T, number>, seuil: number, max: number) =>
+  [...m].filter(([, n]) => n >= seuil).sort((a, b) => b[1] - a[1]).slice(0, max).map(([v]) => v);
 const ordre = <T extends string>(l: T[], ref: Record<string, unknown>) =>
   unique(l).sort((a, b) => Object.keys(ref).indexOf(a) - Object.keys(ref).indexOf(b));
 
@@ -83,18 +85,18 @@ for (const f of fiches) {
   const declare = [f.specialites, f.accroche].filter(Boolean).join(" | ");
   const texteSite = site ? [site.titre, site.description, site.texte].filter(Boolean).join("\n") : "";
   // Site d'un réseau : on exige plus de citations pour ne pas donner à chaque bureau tout le catalogue du siège.
-  const seuil = reseau ? 4 : 2;
+  const seuil = reseau ? 5 : 3;
 
-  const secteurs = unique([...trouver(reglesSecteurs, declare), ...garder(compterRegles(reglesSecteurs, texteSite), seuil + 1)]);
+  const secteurs = unique([...trouver(reglesSecteurs, declare), ...garder(compterRegles(reglesSecteurs, texteSite), seuil, 3)]);
   const expertises = ordre(
-    [...trouver(reglesExpertises, declare), ...garder(compterRegles(reglesExpertises, texteSite), seuil)] as Expertise[],
+    [...trouver(reglesExpertises, declare), ...garder(compterRegles(reglesExpertises, texteSite), seuil, 5)] as Expertise[],
     EXPERTISES,
   );
   const deduites = unique(secteurs.flatMap((s) => expertisesParSecteur[s] ?? [])).filter((e) => !expertises.includes(e));
   const clienteles = ordre(
     [
       ...trouver(reglesClienteles, declare),
-      ...garder(compterRegles(reglesClienteles, texteSite), seuil),
+      ...garder(compterRegles(reglesClienteles, texteSite), seuil - 1, 4),
       ...secteurs.flatMap((s) => clientelesParSecteur[s] ?? []),
     ] as Clientele[],
     CLIENTELES,

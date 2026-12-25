@@ -1,11 +1,12 @@
 import { createFileRoute, getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Carte } from "../components";
+import { CARTES, PISTES } from "../cartes";
 import { Hero } from "../hero";
 import { emoji, type Expert } from "../experts";
 import { CLIENTELES, type Clientele, EXPERTISES, type Expertise } from "../taxonomie";
 
-type Recherche = { q?: string; specialite?: string; clientele?: string; expertise?: string; ville?: string };
+type Recherche = { q?: string; specialite?: string; clientele?: string; expertise?: string; ville?: string; carte?: number };
 
 const texte = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/")({
     clientele: texte(s.clientele),
     expertise: texte(s.expertise),
     ville: texte(s.ville),
+    carte: [1, 2, 3, 4, 5, 6].includes(Number(s.carte)) ? Number(s.carte) : undefined,
   }),
   head: () => ({ meta: [{ title: "Annuaire des experts-comptables, Ciao Comptable" }] }),
   component: Annuaire,
@@ -32,7 +34,7 @@ function compter(experts: Expert[], cle: (e: Expert) => string[]) {
 
 function Annuaire() {
   const experts = getRouteApi("__root__").useLoaderData();
-  const { q, specialite, clientele, expertise, ville } = Route.useSearch();
+  const { q, specialite, clientele, expertise, ville, carte } = Route.useSearch();
   const naviguer = useNavigate({ from: "/" });
   const filtrer = (r: Recherche) =>
     naviguer({ search: (s) => ({ ...s, ...r }), replace: true, resetScroll: false });
@@ -68,6 +70,20 @@ function Annuaire() {
       return mots.every((m) => texte.includes(m));
     });
   }, [experts, q, specialite, clientele, expertise, ville]);
+
+  // Ce qui colle à la recherche ressort sur les cartes.
+  const actif = (v: string) => {
+    if (v === specialite || v === clientele || v === expertise) return true;
+    const t = sansAccents(v);
+    return sansAccents(q ?? "").split(/\s+/).some((m) => m.length >= 3 && t.includes(m));
+  };
+  const Piste = carte ? CARTES[carte as keyof typeof CARTES] : null;
+  const grille =
+    carte === 3
+      ? "grid grid-cols-1 gap-3"
+      : carte === 6
+        ? "grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"
+        : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 
   return (
     <>
@@ -135,10 +151,10 @@ function Annuaire() {
           )}
         </p>
 
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className={grille}>
           {resultats.map((e) => (
             <li key={e.id} className="min-w-0">
-              <Carte expert={e} />
+              {Piste ? <Piste expert={e} actif={actif} /> : <Carte expert={e} />}
             </li>
           ))}
         </ul>
@@ -148,6 +164,21 @@ function Annuaire() {
           </p>
         )}
       </main>
+
+      {/* Comparateur de pistes de carte (temporaire) */}
+      <nav className="fixed bottom-4 left-1/2 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 gap-1 overflow-x-auto rounded-full bg-encre p-1.5 text-sm text-papier shadow-carte">
+        {[{ n: undefined, nom: "Actuelle" }, ...PISTES].map((p) => (
+          <button
+            key={p.nom}
+            type="button"
+            onClick={() => filtrer({ carte: p.n })}
+            className={`shrink-0 rounded-full px-3 py-1.5 font-bold whitespace-nowrap ${carte === p.n ? "bg-pistache text-encre" : "hover:bg-papier/15"}`}
+          >
+            {p.n ? `${p.n}. ` : ""}
+            {p.nom}
+          </button>
+        ))}
+      </nav>
     </>
   );
 }
